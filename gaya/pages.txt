@@ -1,0 +1,62 @@
+Architecture des Pages de GAYA
+1. Accès & Sécurité (Authentification)
+
+    Page de Connexion : Interface épurée pour entrer dans la "Tour de Contrôle".
+
+    Page d'Inscription : Création du profil recruteur et de l'entité Entreprise (liaison DB Companies).
+
+    Mot de passe oublié : Workflow de récupération via Mailgun.
+
+2. Pilotage : Dashboard Global (Vue Hélicoptère)
+
+    KPIs Dynamiques : Compteurs (Total candidatures, en attente, score moyen).
+
+    Graphique d'activité : Visualisation du flux (Volume emails/7 jours).
+
+    Flux Temps Réel : Liste des 5 derniers CV "frais" arrivés dans le système.
+
+3. Organisation : Gestion des Offres (Le "Folder System")
+
+    Galerie des Dossiers : Grille/Liste des fiches de postes actives.
+
+    Configurateur d'Offre (Modal) :
+
+        Métadonnées (Titre, Dép, Loc).
+
+        Setup Mailgun : Définition de la "Clé Objet" (ex: MARKETING-2026).
+
+        Benchmark IA : Upload de la fiche de poste pour calibrer le futur scoring.
+
+    Switch de Statut : On/Off pour activer ou désactiver l'ingestion sur cette offre.
+
+4. Excellence : Liste des Candidats (Le Classement)
+
+    Tableau Intelligent : * Colonnes : Identité, Score (Badge Vert/Orange/Gris), Années d'EXP, Statut.
+
+        Tri automatique par Score d'IA descendant (l'excellence en haut).
+
+    Filtres & Actions : Recherche interne et export groupé des meilleurs profils.
+
+5. Analyse : Vue Détail Candidat (Le Side-Panel)
+
+    Dual View : Visualiseur PDF (original) à gauche / Analyse IA à droite.
+
+    Rapport GAYA : * Cercle de progression du Score.
+
+        Section Matchs (Vert) vs Gaps (Rouge).
+
+        Résumé "Pourquoi ce candidat ?".
+
+    Boutons Décisionnels : Approuver, Rejeter, Entretien.
+
+⚙️ Les "Moteurs" (Pipeline NestJS & Workflow)
+
+Voici comment tes fonctionnalités "Core" s'articulent dans l'ombre :
+
+    Ingestion (Mail-Parser) : Réception du Webhook Mailgun ➔ Identification de l'offre par l'objet ➔ Nettoyage des données (corps du mail, signature).
+
+    Traitement (Background Worker) : Conversion du PDF en texte ➔ Envoi au LLM (DeepSeek/Claude) ➔ Calcul du score par comparaison sémantique.
+
+    Persistance (PostgreSQL) : Sauvegarde structurée de l'analyse dans la table Applications.
+
+    Signalement (Notifications) : Trigger automatique si un score dépasse 90% (Alerte Push ou Email).

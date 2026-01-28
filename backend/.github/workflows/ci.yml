@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: gaya
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Wait for DB
+        run: |
+          for i in {1..30}; do
+            pg_isready -h localhost -p 5432 -U postgres && break
+            echo "Waiting for Postgres..."
+            sleep 2
+          done
+
+      - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/gaya?schema=public
+        run: npx prisma generate
+
+      - name: Apply migrations
+        env:
+          DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/gaya?schema=public
+        run: npx prisma migrate deploy
+
+      - name: Run tests
+        env:
+          DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/gaya?schema=public
+          REDIS_URL: redis://127.0.0.1:6379
+          MAILGUN_API_KEY_TEST: test_mailgun_key_123
+        run: npm test --silent
+
+      - name: Optional: enforce secrets present (opt-in)
+        if: secrets.ENFORCE_SECRETS == 'true'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          echo "Checking required secrets..."
+          if [ -z "$OPENROUTER_API_KEY" ]; then echo "Missing OPENROUTER_API_KEY"; exit 1; fi
+          if [ -z "$JWT_SECRET" ]; then echo "Missing JWT_SECRET"; exit 1; fi
+
+      - name: Validate OpenAPI spec is up-to-date
+        if: success()
+        env:
+          NODE_ENV: test
+        run: |
+          echo "Validating OpenAPI spec is up-to-date"
+          # run the generator in safe mode, then fail if docs/openapi.json has changed
+          OPENAPI_MODE=true npx ts-node scripts/generate-openapi.ts
+          if ! git --no-pager diff --exit-code -- docs/openapi.json; then
+            echo "docs/openapi.json is out of date. Run 'npx ts-node scripts/generate-openapi.ts' and commit the changes."
+            git --no-pager diff -- docs/openapi.json
+            exit 1
+          fi
+
+      - name: Upload coverage artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+
+      - name: Generate OpenAPI (attempt, mark success)
+        if: success()
+        env:
+          NODE_ENV: test
+        run: |
+          echo "Attempting to generate OpenAPI spec with ts-node..."
+          if npx ts-node scripts/generate-openapi.ts; then
+            echo "GENERATED" > .openapi_generated
+          else
+            echo "Generation failed, continuing with existing docs/openapi.json"
+          fi
+
+      - name: Commit generated OpenAPI if changed
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f .openapi_generated ]; then
+            echo "OpenAPI generated successfully — checking for changes..."
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add docs/openapi.json
+            # Only commit/push if there are staged changes
+            if git diff --staged --quiet; then
+              echo "No changes to OpenAPI spec"
+            else
+              git commit -m "ci: update generated OpenAPI spec"
+              git push
+            fi
+          else
+            echo "No generated OpenAPI artifact; skipping commit"
+          fi
+
+      - name: Upload OpenAPI artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi
+          path: docs/openapi.json

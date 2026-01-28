@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: gaya
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: .
+    command: npm run start:dev
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_URL=postgresql://postgres:password@db:5432/gaya?schema=public
+      - REDIS_URL=redis://redis:6379
+      - OPENROUTER_API_KEY=
+      - JWT_SECRET=dev_secret_change_me
+      - ENABLE_BULL_BOARD=true
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./:/app
+      - /app/node_modules
+
+  frontend:
+    build:
+      context: ../gaya-frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4200:4200"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - backend
+    volumes:
+      - ../gaya-frontend:/app:delegated
+      - /app/node_modules
+
+volumes:
+  db_data:

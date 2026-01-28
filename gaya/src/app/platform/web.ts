@@ -1,0 +1,10 @@
+import { Provider } from "@angular/core";
+import { PLATFORM_ADAPTER } from "./index";
+
+export const WebPlatformProvider: Provider = {
+  provide: PLATFORM_ADAPTER,
+  useValue: {
+    name: "web",
+    isDesktop: false,
+  },
+};

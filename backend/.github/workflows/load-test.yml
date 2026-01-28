@@ -1,0 +1,53 @@
+name: Load Test (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: gaya
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install deps
+        run: npm ci
+      - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/gaya?schema=public
+        run: npx prisma generate
+      - name: Apply migrations
+        env:
+          DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/gaya?schema=public
+        run: npx prisma migrate deploy
+      - name: Run load enqueuer
+        env:
+          REDIS_URL: redis://127.0.0.1:6379
+          LOAD_TEST_JOBS: 500
+          LOAD_TEST_BATCH: 50
+        run: node -r ts-node/register scripts/load-test-worker.ts
+      - name: Wait for processing (30s)
+        run: sleep 30
+      - name: Export minimal metrics snapshot
+        run: |
+          curl -sS http://127.0.0.1:3000/metrics | head -n 200 > load-test-metrics.txt
+      - name: Upload metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-metrics
+          path: load-test-metrics.txt

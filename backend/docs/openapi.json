@@ -1,0 +1,69 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GAYA ATS API",
+    "version": "1.0.0",
+    "description": "Minimal OpenAPI spec for frontend development"
+  },
+  "servers": [ { "url": "http://localhost:3000" } ],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "email": { "type": "string" }, "password": { "type": "string" } }, "required": ["email","password"] } } } },
+        "responses": { "201": { "description": "Tokens", "content": { "application/json": { "schema": { "type": "object", "properties": { "accessToken": { "type": "string" }, "refreshToken": { "type": "string" }, "recruiter": { "type": "object", "properties": { "id": { "type": "string" }, "email": { "type": "string" }, "role": { "type": "string" } } } } } } } }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Refresh access token",
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "refreshToken": { "type": "string" } }, "required": ["refreshToken"] } } } },
+        "responses": { "201": { "description": "New tokens", "content": { "application/json": { "schema": { "type": "object", "properties": { "accessToken": { "type": "string" }, "refreshToken": { "type": "string" } } } } } }
+      }
+    },
+    "/applications": {
+      "get": { "summary": "List applications", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "page", "in": "query", "schema": { "type": "integer" } }, { "name": "status", "in": "query", "schema": { "type": "string" } }, { "name": "minScore", "in": "query", "schema": { "type": "number" } }], "responses": { "200": { "description": "array" } } },
+      "post": { "summary": "(Not implemented)" }
+    },
+    "/applications/{id}": {
+      "get": { "summary": "Get application", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "object" } } },
+      "patch": { "summary": "Update application", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "updated" } } }
+    },
+    "/candidates": { "get": { "summary": "List candidates", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "page", "in": "query", "schema": { "type": "integer" } }, { "name": "email", "in": "query", "schema": { "type": "string" } }], "responses": { "200": { "description": "array" } } } ,
+    "/candidates/{id}": { "get": { "summary": "Get candidate", "security": [{ "bearerAuth": [] }] } },
+    "/jobs/{id}/status": { "get": { "summary": "Job status", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "job status" } } } ,
+    "/files/{id}": { "get": { "summary": "Get / stream CV file by application id (auth)", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "file stream / redirect" }, "404": { "description": "not found" } } } ,
+    "/webhooks/mailgun": { "post": { "summary": "Mailgun webhook (signed)", "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } }, "responses": { "202": { "description": "accepted" }, "401": { "description": "unauthorized" } } },
+    "/admin/dlq": { "get": { "summary": "List DLQ entries", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "array" } } } ,
+    "/metrics": { "get": { "summary": "Prometheus metrics" } },
+    "/admin/refresh-tokens": { "get": { "summary": "List refresh tokens (admin only)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "array" } } } },
+    "/admin/refresh-tokens/{id}/revoke": { "post": { "summary": "Revoke refresh token by id (admin)", "security": [{ "bearerAuth": [] }], "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "revoked" } } } },
+    "/openapi.json": { "get": { "summary": "OpenAPI JSON" } },
+    "/docs": { "get": { "summary": "Swagger UI" } }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "AuthLoginRequest": {
+        "type": "object",
+        "properties": { "email": { "type": "string" }, "password": { "type": "string" } },
+        "required": ["email","password"]
+      },
+      "AuthTokens": {
+        "type": "object",
+        "properties": { "accessToken": { "type": "string" }, "refreshToken": { "type": "string" }, "recruiter": { "$ref": "#/components/schemas/Recruiter" } }
+      },
+      "Recruiter": { "type": "object", "properties": { "id": { "type": "string" }, "email": { "type": "string" }, "role": { "type": "string" } } },
+      "Candidate": { "type": "object", "properties": { "id": { "type": "string" }, "email": { "type": "string" }, "firstName": { "type": "string" }, "lastName": { "type": "string" } } },
+      "Application": { "type": "object", "properties": { "id": { "type": "string" }, "candidate": { "$ref": "#/components/schemas/Candidate" }, "score": { "type": "number" }, "status": { "type": "string" }, "aiAnalysisReport": { "type": "object" } } },
+      "JobStatus": { "type": "object", "properties": { "jobId": { "type": "string" }, "status": { "type": "string" }, "progress": { "type": "number" }, "aiResult": { "type": "object" } } }
+    },
+    "examples": {
+      "AuthExample": { "value": { "accessToken": "<token>", "refreshToken": "<refresh>", "recruiter": { "id": "r1", "email": "seed@seed.co", "role": "ADMIN" } } },
+      "CandidateList": { "value": [ { "id": "cand-1", "email": "alice@example.com", "firstName": "Alice", "lastName": "Dupont" } ] },
+      "ApplicationList": { "value": [ { "id": "app-1", "candidate": { "id": "cand-1", "email": "alice@example.com" }, "score": 85.5, "status": "TO_REVIEW" } ] }
+    }
+  }
+}

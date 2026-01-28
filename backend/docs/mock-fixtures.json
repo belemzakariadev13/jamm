@@ -1,0 +1,32 @@
+{
+  "recruiters": [
+    { "id": "r1", "email": "recruiter@example.com", "name": "Gaya Recruiter" }
+  ],
+  "candidates": [
+    { "id": "c1", "name": "Jean Dupont", "email": "jean.dupont@example.com", "experienceYears": 5 },
+    { "id": "c2", "name": "Marie Curie", "email": "marie.curie@example.com", "experienceYears": 8 },
+    { "id": "c3", "name": "Alex Durand", "email": "alex.durand@example.com", "experienceYears": 3 },
+    { "id": "c4", "name": "Sophie Martin", "email": "sophie.martin@example.com", "experienceYears": 6 },
+    { "id": "c5", "name": "Luc Moreau", "email": "luc.moreau@example.com", "experienceYears": 10 }
+  ],
+  "applications": [
+    { "id": "a1", "candidateId": "c1", "jobId": "job-123", "status": "NEW", "score": 92, "createdAt": "2026-01-23T09:12:00.000Z" },
+    { "id": "a2", "candidateId": "c2", "jobId": "job-123", "status": "REVIEW", "score": 86, "createdAt": "2026-01-23T04:30:00.000Z" },
+    { "id": "a3", "candidateId": "c3", "jobId": "job-124", "status": "NEW", "score": 72, "createdAt": "2026-01-22T14:00:00.000Z" },
+    { "id": "a4", "candidateId": "c4", "jobId": "job-124", "status": "REJECTED", "score": 45, "createdAt": "2026-01-21T11:15:00.000Z" },
+    { "id": "a5", "candidateId": "c5", "jobId": "job-125", "status": "NEW", "score": 81, "createdAt": "2026-01-20T16:45:00.000Z" },
+    { "id": "a6", "candidateId": "c3", "jobId": "job-125", "status": "INTERVIEW", "score": 77, "createdAt": "2026-01-19T10:00:00.000Z" },
+    { "id": "a7", "candidateId": "c1", "jobId": "job-126", "status": "NEW", "score": 88, "createdAt": "2026-01-18T09:30:00.000Z" },
+    { "id": "a8", "candidateId": "c2", "jobId": "job-126", "status": "NEW", "score": 69, "createdAt": "2026-01-17T15:20:00.000Z" }
+  ],
+  "files": {
+    "f1": "https://example.com/cv/jean-dupont.pdf",
+    "f2": "https://example.com/cv/marie-curie.pdf",
+    "f3": "https://example.com/cv/alex-durand.pdf"
+  },
+  "jobStatus": {
+    "job-123": { "jobId": "job-123", "status": "ACTIVE", "processed": 12 },
+    "job-124": { "jobId": "job-124", "status": "PAUSED", "processed": 5 },
+    "job-125": { "jobId": "job-125", "status": "ACTIVE", "processed": 8 }
+  }
+}

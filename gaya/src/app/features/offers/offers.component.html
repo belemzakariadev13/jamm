@@ -1,0 +1,105 @@
+<div class="page-container">
+  
+  <header class="page-header">
+    <div class="header-content">
+      <h1 class="h1">Offres d'emploi</h1>
+      <p class="subtitle">Gérez vos recrutements et suivez les flux de candidatures.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        Exporter
+      </button>
+      <button class="btn btn-primary" routerLink="/offers/create">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        Nouvelle offre
+      </button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+      <input type="text" placeholder="Rechercher un poste, une référence..." class="search-input">
+    </div>
+    
+    <div class="filters-group">
+      <select class="select-input">
+        <option value="">Tous les statuts</option>
+        <option value="OPEN">Active</option>
+        <option value="CLOSED">Clôturée</option>
+      </select>
+      <select class="select-input">
+        <option value="">Toutes les équipes</option>
+        <option value="tech">Tech</option>
+        <option value="sales">Sales</option>
+        <option value="product">Produit</option>
+      </select>
+      <select class="select-input">
+        <option value="date_desc">Plus récents</option>
+        <option value="pop_desc">Popularité</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th class="w-40">Intitulé du poste</th>
+            <th>Équipe & Type</th>
+            <th>Statut</th>
+            <th>Candidatures</th>
+            <th>Création</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let offer of offers" class="offer-row">
+            <td>
+              <div class="offer-title-cell">
+                <span class="title">{{ offer.title }}</span>
+                <span class="location">{{ offer.recruiterEmail }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="tags-cell">
+                <span class="tag">{{ offer.company?.name || 'Entreprise' }}</span>
+                <span class="tag-outline">{{ offer.status }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(offer.status)">
+                {{ getStatusText(offer.status) }}
+              </span>
+            </td>
+            <td>
+              <div class="stats-cell">
+                <span class="count">{{ getCandidatesCount(offer) }}</span>
+              </div>
+            </td>
+            <td class="text-muted">{{ offer.createdAt | date:'dd/MM/yyyy' }}</td>
+            <td class="text-right">
+              <a [routerLink]="['/offers', offer.id]" class="btn-link">Gérer</a>
+            </td>
+          </tr>
+          <tr *ngIf="offers.length === 0">
+            <td colspan="6" class="text-center text-muted">
+              Aucune offre d'emploi trouvée. <a routerLink="/offers/create">Créer la première offre</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span class="pagination-info">Affichage de 1 à 4 sur 12 résultats</span>
+      <div class="pagination-controls">
+        <button class="btn-nav" disabled>Précédent</button>
+        <button class="btn-nav">Suivant</button>
+      </div>
+    </div>
+  </div>
+
+</div>

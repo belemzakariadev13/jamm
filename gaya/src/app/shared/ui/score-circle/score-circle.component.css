@@ -1,0 +1,3 @@
+.score-circle { width: 56px; height: 56px; display: block; }
+.score-circle .fg { transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset .4s ease; }
+.score-circle text { fill: var(--black); font-family: var(--font-menu); font-weight:600; }

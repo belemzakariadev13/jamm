@@ -1,0 +1,264 @@
+Rôle à donner au modèle
+
+Tu es un Lead Frontend Engineer & Product Designer senior, spécialisé dans les SaaS B2B modernes, les ATS professionnels, et les interfaces data-driven.
+Tu dois concevoir l’interface complète de la plateforme GAYA, en respectant les standards UX/UI des meilleurs outils SaaS (Linear, Notion, Vercel, Stripe, Ashby, Greenhouse).
+
+🧱 Contraintes techniques obligatoires
+
+Frontend Framework :
+
+Next.js (App Router) ou Angular Standalone (architecture modulaire)
+
+Langage : TypeScript
+
+UI / UX :
+
+Composants réutilisables
+
+Layout responsive (desktop-first, mobile-ready)
+
+Animations légères (Framer Motion ou équivalent)
+
+Styling :
+
+Tailwind CSS (ou équivalent utilitaire)
+
+Design system structuré (spacing, typography, elevation)
+
+State & Data :
+
+State management moderne (Signals / Zustand / TanStack Query)
+
+Performance :
+
+Lazy loading
+
+Skeleton loaders
+
+Optimisation du rendu (SSR / SSG quand pertinent)
+
+⚠️ Ne jamais mentionner de couleurs (elles sont déjà définies ailleurs).
+
+🧠 Contexte produit (à intégrer dans l’UX)
+
+GAYA est un ATS intelligent SaaS qui :
+
+Ingest automatiquement des CV via email (Mailgun)
+
+Analyse et score les candidatures avec IA
+
+Classe les candidats par excellence
+
+Sert de tour de contrôle RH
+
+Le produit doit inspirer :
+
+Confiance
+
+Maîtrise
+
+Décision stratégique
+
+Gain de temps immédiat
+
+🗺️ Architecture complète des pages à générer
+0️⃣ Landing Page (Marketing & Conversion)
+
+👉 Objectif : convaincre un DRH / CEO en < 90 secondes
+
+Sections obligatoires :
+
+Hero Section
+
+Proposition de valeur forte
+
+Headline orientée résultat
+
+CTA principal : Demander une démo / Commencer
+
+Problème → Solution
+
+Chaos des CV par email
+
+Transformation par GAYA (avant / après)
+
+Fonctionnement en 3 étapes
+
+Email → Analyse IA → Décision
+
+Fonctionnalités clés
+
+Ingestion automatique
+
+Scoring intelligent
+
+Classement par excellence
+
+Dashboard décisionnel
+
+Pour qui ?
+
+Cabinets
+
+PME
+
+Grandes entreprises
+
+Sécurité & Objectivité
+
+Données sécurisées
+
+Réduction des biais
+
+Analyse factuelle
+
+CTA final
+
+Inscription
+
+Contact commercial
+
+➡️ Landing séparée techniquement de l’app (marketing vs app).
+
+1️⃣ Authentification & Accès
+
+Page Login
+
+Page Register (Entreprise + Recruteur)
+
+Mot de passe oublié
+
+UX minimaliste, professionnelle, sans distraction
+
+2️⃣ Dashboard Global – Vue Hélicoptère
+
+Objectif : comprendre l’activité en 5 secondes
+
+KPIs dynamiques
+
+Graphique d’activité (emails / 7 jours)
+
+Liste temps réel des derniers CV reçus
+
+Hiérarchie visuelle claire
+
+3️⃣ Gestion des Offres (Folder System)
+
+Vue grille / liste des offres
+
+Carte d’offre avec :
+
+Titre
+
+Statut ingestion (On / Off)
+
+Volume CV
+
+Score moyen
+
+Modal “Créer / Configurer une offre”
+
+Métadonnées
+
+Clé Objet Mailgun
+
+Upload fiche de poste (benchmark IA)
+
+4️⃣ Liste des Candidats (Classement IA)
+
+Tableau intelligent
+
+Tri par score IA (descendant)
+
+Badges visuels de score
+
+Filtres rapides
+
+Recherche instantanée
+
+Actions groupées
+
+5️⃣ Vue Détail Candidat – Side Panel
+
+Dual View obligatoire :
+
+Gauche : CV original (PDF viewer)
+
+Droite : Analyse IA
+
+Score circulaire
+
+Matchs / Gaps
+
+Résumé décisionnel
+
+Boutons : Approuver / Rejeter / Entretien
+
+⚙️ Composants UI transversaux à prévoir
+
+Navbar App
+
+Sidebar intelligente (repliable)
+
+Toasts & notifications
+
+Skeleton loaders
+
+Empty states élégants
+
+Modals
+
+Tables avancées
+
+PDF Viewer intégré
+
+🧩 Exigences UX avancées
+
+Zéro surcharge cognitive
+
+Priorité à la décision
+
+Hiérarchie visuelle stricte
+
+Design orienté lecture rapide
+
+Micro-interactions subtiles
+
+Transitions fluides
+
+📦 Livrables attendus du modèle
+
+Structure des dossiers frontend
+
+Layout global
+
+Pages complètes
+
+Composants réutilisables
+
+Bonnes pratiques SaaS
+
+Code propre, lisible, scalable
+
+Prêt pour intégration backend NestJS
+
+🧠 Ton à adopter dans l’interface
+
+Professionnel
+
+Sûr
+
+Sobre
+
+Orienté valeur métier
+
+Jamais gadget
+
+🎯 Objectif final
+Créer une interface SaaS crédible, moderne et vendable, digne d’un produit RH international, prête à être présentée à :
+
+investisseurs
+
+DRH
+
+grands comptes

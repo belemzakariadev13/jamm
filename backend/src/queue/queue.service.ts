@@ -1,0 +1,252 @@
+import { Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Queue, Worker, Job } from 'bullmq';
+import IORedis from 'ioredis';
+import { AiService } from '../ai/ai.service';
+import { DbService } from '../db/db.service';
+import { MetricsService } from '../metrics/metrics.service';
+import { writeFile } from 'fs/promises';
+import axios from 'axios';
+import pdfParse from 'pdf-parse';
+import mammoth from 'mammoth';
+import { randomUUID } from 'crypto';
+
+@Injectable()
+export class QueueService implements OnModuleInit, OnModuleDestroy {
+  private queue: Queue;
+  private dlqQueue: Queue;
+  private worker: Worker;
+  private connection: any;
+  private readonly logger = new Logger(QueueService.name);
+  constructor(private readonly aiService: AiService, private readonly dbService: DbService, private readonly metricsService?: MetricsService) {
+    // metricsService is optional
+  }
+
+  // Expose DLQ queue for admin UIs / inspection
+  getDlqQueue() {
+    return this.dlqQueue;
+  }
+
+  // Expose the underlying queue for admin UIs (bull-board)
+  getBullQueue() {
+    return this.queue;
+  }
+
+  onModuleInit() {
+    if (process.env.OPENAPI_MODE === 'true') {
+      this.logger.log('OPENAPI_MODE=true — skipping queue/bull connections and worker creation');
+      return;
+    }
+
+    const redisUrl = process.env.REDIS_URL || 'redis://127.0.0.1:6379';
+    // Use plain connection options to satisfy bullmq requirements
+    const connectionOptions = { url: redisUrl, maxRetriesPerRequest: null };
+    this.connection = connectionOptions;
+    this.queue = new Queue('cv-processing', { connection: connectionOptions });
+    this.dlqQueue = new Queue('cv-processing-dlq', { connection: connectionOptions });
+
+    // Job retry/backoff defaults (configurable via env)
+    const defaultAttempts = Number(process.env.CV_JOB_ATTEMPTS ?? 3);
+    const defaultBackoffMs = Number(process.env.CV_JOB_BACKOFF_MS ?? 5000);
+
+    this.worker = new Worker(
+      'cv-processing',
+      async (job: Job) => {
+        this.logger.log(`Processing job ${job.id}`);
+        await this.processJob(job.data);
+      },
+      { connection: this.connection },
+    );
+
+    this.worker.on('failed', async (job, err) => {
+      try {
+        const attempts = (job?.opts?.attempts as number) ?? defaultAttempts;
+        const attemptsMade = job?.attemptsMade ?? 0;
+        this.logger.error(`Job ${job?.id} failed (attemptsMade=${attemptsMade}/${attempts}): ${String(err?.message ?? err)}`);
+        // If job reached max attempts, move it to DLQ
+        if (attemptsMade >= attempts) {
+          this.logger.warn(`Job ${job?.id} reached max attempts, moving to DLQ`);
+          if (job && typeof job.id !== 'undefined') {
+            await this.moveToDlq(job.id as string, job.data, String(err?.message ?? err), attemptsMade);
+          } else {
+            // fallback identifier
+            await this.moveToDlq(`unknown-${Date.now()}`, job?.data ?? null, String(err?.message ?? err), attemptsMade);
+          }
+        }
+      } catch (e) {
+        this.logger.error('Error handling failed job', e as any);
+      }
+    });
+  }
+
+  async downloadAttachmentToBuffer(url: string) {
+    try {
+      const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 20000 });
+      return Buffer.from(resp.data);
+    } catch (err: any) {
+      this.logger.warn(`downloadAttachmentToBuffer failed for ${url}: ${err?.message ?? err}`);
+      return null;
+    }
+  }
+
+  // Move a failed job to the DLQ with metadata; extracted to allow unit testing
+  async moveToDlq(originalJobId: string, data: any, failedReason: string | null, attemptsMade: number) {
+    const payload = {
+      originalJobId,
+      data,
+      failedReason: failedReason ?? null,
+      attemptsMade,
+      movedAt: new Date().toISOString(),
+    };
+    this.logger.warn(`Adding job ${originalJobId} to DLQ: attempts=${attemptsMade} reason=${failedReason}`);
+
+    // persist DLQ metadata to DB for auditing
+    try {
+      await (this as any).dbService.createDlqEntry(originalJobId, payload, failedReason, attemptsMade);
+    } catch (e) {
+      this.logger.error('Failed to persist DLQ entry to DB', e as any);
+    }
+
+    return this.dlqQueue.add('dlq', payload);
+  }
+
+  async extractTextFromBuffer(buffer: Buffer) {
+    // Lightweight detection to avoid ESM issues in test env: check PDF header or DOCX magic bytes
+    const header = buffer.slice(0, 4).toString('utf8');
+    if (header === '%PDF') {
+      // pdf-parse typings differ depending on ESM/CJS; cast to any for runtime call
+      const data: any = await (pdfParse as any)(buffer as any);
+      return data.text;
+    }
+
+    // DOCX files are zip archives starting with PK\x03\x04
+    if (buffer.slice(0, 4).toString('binary') === 'PK\u0003\u0004') {
+      const result = await mammoth.extractRawText({ buffer });
+      return result.value;
+    }
+
+    // fallback: try to decode as utf-8 text
+    return buffer.toString('utf8');
+  }
+
+  async processJob(data: any) {
+    const jobId = data.jobId ?? randomUUID();
+    let extractedText = '';
+
+    console.log(`processJob start ${jobId}, dbService present=${!!(this as any).dbService}`);
+    this.logger.log(`Starting processJob ${jobId}`);
+
+    try {
+      const attachments = data.payload?.message?.attachments ?? data.meta?.attachments ?? [];
+      if (attachments.length > 0) {
+        // take first attachment
+        const first = attachments[0];
+        const url = first.url;
+        this.logger.log(`Downloading attachment ${url} for job ${jobId}`);
+        const buffer = await this.downloadAttachmentToBuffer(url);
+
+        if (!buffer || buffer.length === 0) {
+          this.logger.warn(`Attachment download failed or empty for job ${jobId}, falling back to email body text.`);
+          extractedText = data.payload?.message?.['stripped-text'] ?? '';
+        } else {
+          // OCR for images
+          const header = buffer.slice(0, 4);
+          const isImage = header[0] === 0xff || header.toString('utf8').startsWith('\u0089PNG');
+          if (isImage) {
+            // Use Tesseract to OCR images
+            const { createWorker } = await import('tesseract.js');
+            const worker: any = await (createWorker as any)({ logger: (m: any) => this.logger.debug(`tesseract: ${m.status}`) });
+            await worker.load();
+            // newer tesseract typings have different method names; use any to be resilient
+            if (typeof worker.loadLanguage === 'function') await worker.loadLanguage('eng');
+            if (typeof worker.initialize === 'function') await worker.initialize('eng');
+            if (typeof worker.reinitialize === 'function') await worker.reinitialize('eng');
+            const { data: ocrData } = await worker.recognize(buffer);
+            extractedText = ocrData.text;
+            await worker.terminate();
+          } else {
+            extractedText = await this.extractTextFromBuffer(buffer);
+          }
+        }
+
+        this.logger.log(`Extraction done for job ${jobId} (length=${extractedText.length})`);
+      } else {
+        extractedText = data.payload?.message?.['stripped-text'] ?? '';
+      }
+
+      const start = Date.now();
+      // Call AI scoring with extracted CV text
+      const aiResult = await this.aiService.score({
+        application_id: jobId,
+        job_offer: data.jobOffer ?? {},
+        cv: { text: extractedText, filename: attachments[0]?.filename ?? 'unknown' },
+        metadata: data.meta ?? {},
+      });
+      const aiDuration = Date.now() - start;
+
+      // Metrics: observe duration and increment processed
+      try {
+        const metrics: any = this.metricsService ?? (this as any).metricsService;
+        if (metrics) {
+          metrics.jobDurationSeconds.observe(aiDuration / 1000);
+          metrics.jobsProcessed.inc();
+        }
+      } catch (e) {
+        this.logger.debug('Metrics update failed', (e as any).message);
+      }
+
+      // Persist to DB
+      const extractedEmail = aiResult?.extracted?.email ?? null;
+      const candidate = await (this as any).dbService.upsertCandidateByEmail(extractedEmail, aiResult?.extracted ?? {});
+
+      const application = await (this as any).dbService.createApplication({
+        candidateId: candidate.id,
+        cvFileUrl: attachments[0]?.url ?? null,
+        emailBody: data.payload?.message?.['stripped-text'] ?? null,
+        score: aiResult?.score ?? null,
+        aiAnalysisReport: aiResult,
+      });
+
+      await (this as any).dbService.createAnalysisLog(application.id, 'AI_SCORING', null, aiDuration);
+
+      // Log persisted ids for debugging and ensure persisted keys are always present (use null when missing)
+      this.logger.log(`Persisted candidate id: ${candidate?.id ?? 'null'}, application id: ${application?.id ?? 'null'}`);
+
+      const outPath = `./tmp/ai_result_${jobId}.json`;
+      const persisted = { candidateId: candidate?.id ?? null, applicationId: application?.id ?? null };
+      this.logger.debug(`Writing ai_result with persisted: ${JSON.stringify(persisted)}`);
+      await writeFile(outPath, JSON.stringify({ jobId, aiResult, jobData: data, persisted }, null, 2), 'utf8');
+      this.logger.log(`AI result written to ${outPath}`);
+    } catch (err: any) {
+      this.logger.error(`processJob failed for ${jobId}: ${err?.message ?? err}`);
+      // Persist failure log
+      try {
+        await (this as any).dbService.createAnalysisLog(null, 'FAILED', String(err?.message ?? err), 0);
+      } catch (e) {
+        this.logger.error('Failed to write analysis log for failure', e as any);
+      }
+      throw err;
+    }
+  }
+
+  async enqueueCV(data: any) {
+    const attempts = Number(process.env.CV_JOB_ATTEMPTS ?? 3);
+    const backoffMs = Number(process.env.CV_JOB_BACKOFF_MS ?? 5000);
+    const job = await this.queue.add('process-cv', data, {
+      attempts,
+      backoff: { type: 'exponential', delay: backoffMs },
+      removeOnComplete: true,
+      removeOnFail: false,
+    });
+    this.logger.log(`Enqueued job ${job.id} (attempts=${attempts}, backoffMs=${backoffMs})`);
+    try { const { LoggerService } = require('../common/logger.service'); LoggerService.info('job_enqueued', { jobId: job.id, attempts, backoffMs }); } catch(_) {}
+    return job.id;
+  }
+
+  async onModuleDestroy() {
+    await this.worker?.close();
+    await this.queue?.close();
+    if (this.connection && typeof (this.connection as any).quit === 'function') {
+      await (this.connection as any).quit();
+    }
+  }
+}

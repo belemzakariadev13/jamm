@@ -1,0 +1,1 @@
+../gaya_global/docs/AI_FORMAT.md

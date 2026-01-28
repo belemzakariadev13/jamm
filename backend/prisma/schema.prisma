@@ -1,0 +1,119 @@
+// Prisma schema for GAYA (PostgreSQL)
+// Run migrations with: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Companies {
+  id       String   @id @default(uuid())
+  name     String
+  domain   String?
+  settings Json?
+  recruiters Recruiters[]
+  jobOffers JobOffers[]
+}
+
+model Recruiters {
+  id          String   @id @default(uuid())
+  companyId   String
+  email       String   @unique
+  passwordHash String
+  role        String
+  responsible String?
+  company     Companies @relation(fields: [companyId], references: [id])
+  jobOffers   JobOffers[]
+  recruiterEmails RecruiterEmails[]
+  refreshTokens RefreshTokens[]
+}
+
+model RecruiterEmails {
+  id          String   @id @default(uuid())
+  recruiterId String
+  email       String
+  label       String?  // Libellé optionnel pour l'email (ex: "Principal", "Secondaire", etc.)
+  isPrimary   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+
+  @@unique([recruiterId, email])
+}
+
+model JobOffers {
+  id           String   @id @default(uuid())
+  companyId    String
+  createdById  String
+  title        String
+  recruiterEmail String @unique
+  rawDescription String
+  benchmarks   Json?
+  status       String
+  createdAt    DateTime @default(now())
+  company      Companies @relation(fields: [companyId], references: [id])
+  createdBy    Recruiters @relation(fields: [createdById], references: [id])
+  applications Applications[]
+}
+
+model Candidates {
+  id                     String   @id @default(uuid())
+  email                  String   @unique
+  firstName              String?
+  lastName               String?
+  phone                  String?
+  linkedinUrl            String?
+  totalExperienceYears   Int?
+  applications           Applications[]
+}
+
+model Applications {
+  id               String   @id @default(uuid())
+  jobOfferId       String?
+  candidateId      String
+  cvFileUrl        String?
+  emailBody        String?
+  score            Float?
+  aiAnalysisReport Json?
+  status           String
+  receivedAt       DateTime @default(now())
+  jobOffer         JobOffers? @relation(fields: [jobOfferId], references: [id])
+  candidate        Candidates @relation(fields: [candidateId], references: [id])
+  analysisLogs     AnalysisLogs[]
+}
+
+model AnalysisLogs {
+  id            String   @id @default(uuid())
+  applicationId String
+  step          String
+  errorMessage  String?
+  durationMs    Int?
+  application   Applications @relation(fields: [applicationId], references: [id])
+}
+
+model DlqEntries {
+  id            String   @id @default(uuid())
+  originalJobId String
+  payload       Json
+  failedReason  String?
+  attemptsMade  Int
+  movedAt       DateTime @default(now())
+  requeued      Boolean  @default(false)
+  resolvedAt    DateTime?
+}
+
+model RefreshTokens {
+  id          String   @id @default(uuid())
+  token       String   @unique
+  recruiterId String
+  sessionId   String   @unique
+  expiresAt   DateTime
+  revoked     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  recruiter   Recruiters @relation(fields: [recruiterId], references: [id])
+}
+

@@ -1,0 +1,139 @@
+<div class="dashboard-container">
+  
+  <header class="header">
+    <div class="welcome-section">
+      <h1>Bienvenue, {{ userName }}</h1>
+      <span class="date">{{ currentDate | date:'fullDate' }}</span>
+    </div>
+    <div class="actions-section">
+      <button class="btn btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        Export PDF
+      </button>
+      <button class="btn btn-primary" routerLink="/offers/create">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        Créer une offre
+      </button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card" *ngFor="let kpi of kpis">
+      <div class="kpi-content">
+        <div class="kpi-value">{{ kpi.value }}</div>
+        <div class="kpi-label">{{ kpi.label }}</div>
+      </div>
+      <div class="kpi-trend" *ngIf="kpi.trend" [class.positive]="kpi.trend.includes('+')">
+        {{ kpi.trend }}
+      </div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    
+    <div class="left-column">
+      
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Évolution des candidatures (30j)</h3>
+          <div class="filter-tabs">
+            <span class="active">30j</span>
+            <span>7j</span>
+          </div>
+        </div>
+        <div class="simple-bar-chart">
+          <div class="bar" *ngFor="let val of chartData" [style.height.%]="val"></div>
+        </div>
+        <div class="chart-labels">
+          <span>J-30</span>
+          <span>Aujourd'hui</span>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-header">
+          <h3>Candidatures Récentes</h3>
+          <button class="btn-link">Voir tout</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidat</th>
+                <th>Poste</th>
+                <th>Score</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let app of recentApplications">
+                <td class="fw-bold">{{ app.name }}</td>
+                <td class="text-muted">{{ app.position }}</td>
+                <td>
+                  <app-score-circle [value]="app.score"></app-score-circle>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="getStatusClass(app.status)">
+                    {{ app.status }}
+                  </span>
+                </td>
+                <td class="text-sm">{{ app.date | date:'dd/MM' }}</td>
+                <td>
+                  <button class="icon-btn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-column">
+      
+      <div class="card notifications-card">
+        <h3>À traiter</h3>
+        <ul class="notification-list">
+          <li *ngFor="let notif of notifications" [class]="notif.type">
+            <div class="notif-content">
+              <p>{{ notif.message }}</p>
+              <span class="time">{{ notif.time }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Offres Populaires</h3>
+        <ul class="top-offers-list">
+          <li *ngFor="let offer of topOffers">
+            <span class="offer-name">{{ offer.title }}</span>
+            <span class="offer-count">{{ offer.count }} cand.</span>
+            <div class="progress-bg">
+              <div class="progress-bar" [style.width.%]="(offer.count / 150) * 100"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Statuts</h3>
+        <div class="status-summary">
+          <div class="status-row">
+            <span class="dot accepted"></span> Accepté <span class="val">{{ statusStats.accepted }}%</span>
+          </div>
+          <div class="status-row">
+            <span class="dot pending"></span> En attente <span class="val">{{ statusStats.pending }}%</span>
+          </div>
+          <div class="status-row">
+            <span class="dot rejected"></span> Refusé <span class="val">{{ statusStats.rejected }}%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

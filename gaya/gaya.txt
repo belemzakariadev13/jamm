@@ -1,0 +1,65 @@
+Voici une description complète et structurée de GAYA, conçue pour servir de base à ton site web, ta documentation technique ou ton pitch commercial.
+💎 GAYA : L'Intelligence au Service de l'Excellence RH
+
+GAYA est une plateforme SaaS de nouvelle génération (ATS Intelligent) qui transforme le chaos des candidatures par email en un classement d'excellence structuré. Conçue pour les recruteurs modernes et les entreprises en pleine croissance, GAYA automatise la lecture, l'analyse et le scoring des CV pour ne laisser place qu'à la décision stratégique.
+🚀 La Proposition de Valeur
+
+"De l'email au talent : identifiez l'excellence en 60 secondes." GAYA élimine les tâches chronophages du recrutement (tri manuel, lecture de CV non qualifiés, saisie de données) grâce à un pipeline dopé à l'Intelligence Artificielle.
+🛠️ Les Piliers Fonctionnels
+1. Ingestion Automatique (Mail-to-Data)
+
+Fini les téléchargements manuels. GAYA s'intègre à votre flux de réception via Mailgun.
+
+    Routage intelligent : Chaque offre possède une "Clé Objet" unique. Le système reconnaît instantanément à quel poste appartient le CV reçu.
+
+    Extraction propre : Le moteur isole la pièce jointe, nettoie le corps du mail et archive les données dans un espace sécurisé.
+
+2. Le Moteur de Scoring (L'Intelligence GAYA)
+
+GAYA ne se contente pas de chercher des mots-clés ; il comprend les profils.
+
+    Matching Sémantique : Grâce à des modèles de langage avancés (LLM), GAYA compare l'offre et le CV pour évaluer la pertinence réelle, au-delà de l'intitulé de poste.
+
+    Analyse Comparative : Identification automatique des Matchs (atouts) et des Gaps (lacunes) par rapport aux exigences du poste.
+
+    Score d'Excellence : Un indice de 0 à 100 qui classe instantanément les candidats du plus pertinent au moins qualifié.
+
+3. Dashboard de Pilotage (L'Espace Décisionnel)
+
+Une interface épurée pensée pour la productivité :
+
+    Vue Hélicoptère : Suivi des KPIs (volume de candidatures, taux de matching moyen, activité récente).
+
+    Système de Dossiers : Une organisation par offres d'emploi, avec la possibilité d'activer ou désactiver l'ingestion en un clic.
+
+    Le Side-Panel d'Analyse : Une vue double permettant de voir le CV original à côté du rapport généré par l'IA (résumé, score, points clés).
+
+⚙️ Architecture Technique (Stack 2026)
+
+GAYA repose sur une architecture robuste et rapide :
+
+    Frontend : Angular (Interface réactive et modulaire).
+
+    Backend : NestJS (Architecture micro-services pour le traitement des mails et des tâches de fond).
+
+    Base de données : PostgreSQL (Fiabilité des données et flexibilité JSONB).
+
+    IA : Intégration via API (DeepSeek/Claude) pour un scoring de haute précision.
+
+    Flux : Webhooks Mailgun pour une réactivité en temps réel.
+
+🎯 Pour qui est fait GAYA ?
+
+    Cabinets de Recrutement : Pour traiter des volumes massifs de CV sans augmenter la charge de travail.
+
+    PME & Startups : Pour structurer leur croissance et ne jamais rater une "pépite" cachée dans les mails.
+
+    Grandes Entreprises : Pour instaurer un premier filtre objectif et transparent avant l'intervention humaine.
+
+🔒 Engagement & Sécurité
+
+    Confidentialité : Données traitées de manière isolée et sécurisée.
+
+    Objectivité : Réduction des biais cognitifs grâce à une analyse basée sur les faits et les compétences.
+
+    Simplicité : Zéro formation requise, GAYA s'adapte à vos habitudes actuelles (l'email).

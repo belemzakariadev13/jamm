@@ -1,0 +1,20 @@
+{
+  "event": "stored",
+  "recipient": "recrutement@entreprise.com",
+  "message": {
+    "headers": {
+      "subject": "DATA_2026 - candidature",
+      "from": "candidat@example.com"
+    },
+    "attachments": [
+      {
+        "url": "https://se.kernel.mailgun.net/abcd1234",
+        "content-type": "application/pdf",
+        "size": 12345,
+        "filename": "cv_john_doe.pdf"
+      }
+    ],
+    "stripped-text": "Bonjour, je souhaite postuler..."
+  },
+  "timestamp": 1670000000
+}

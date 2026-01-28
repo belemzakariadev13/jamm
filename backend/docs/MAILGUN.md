@@ -1,0 +1,1 @@
+../gaya_global/docs/MAILGUN.md

@@ -1,0 +1,101 @@
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Connexion</h2>
+        <p class="auth-subtitle">Accédez à votre espace</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input 
+            id="email"
+            formControlName="email" 
+            type="email" 
+            placeholder="ton@email.com"
+            [class.input-error]="form.get('email')?.invalid && form.get('email')?.touched"
+          >
+          <span class="field-error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+            Email invalide
+          </span>
+          <span class="field-error" *ngIf="emailError">
+            {{ emailError }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="password-wrapper">
+            <input 
+              id="password"
+              formControlName="password" 
+              [type]="showPassword ? 'text' : 'password'" 
+              placeholder="••••••••"
+              [class.input-error]="form.get('password')?.invalid && form.get('password')?.touched"
+            >
+            <button 
+              type="button" 
+              class="password-toggle"
+              (click)="togglePassword()"
+              tabindex="-1"
+            >
+              <svg *ngIf="!showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg *ngIf="showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+            Mot de passe requis
+          </span>
+          <span class="field-error" *ngIf="passwordError">
+            {{ passwordError }}
+          </span>
+        </div>
+
+        <app-button 
+          class="submit-button" 
+          [variant]="'primary'"
+          [disabled]="loading || form.invalid"
+        >
+          <span *ngIf="!loading">Se connecter</span>
+          <span *ngIf="loading" class="loading-state">
+            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            Connexion...
+          </span>
+        </app-button>
+
+        <div class="form-error" *ngIf="error">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          {{ error }}
+        </div>
+      </form>
+
+      <!-- État de chargement des données après connexion -->
+      <div *ngIf="loadingData" class="data-loading-state">
+        <div class="loading-content">
+          <svg class="spinner" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+          </svg>
+          <p>Chargement des données...</p>
+          <span class="loading-subtitle">Préparation de votre tableau de bord</span>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <button type="button" class="forgot-password" (click)="navigateToForgotPassword()">Mot de passe oublié ?</button>
+      </div>
+    </div>
+  </div>
+</div>

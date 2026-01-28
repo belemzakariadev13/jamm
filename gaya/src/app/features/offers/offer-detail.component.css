@@ -1,0 +1,175 @@
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #101828;
+  --primary: #101828;
+  --muted: #667085;
+  --border: #eaecf0;
+  --bg-card: #ffffff;
+  --bg-body: #fcfcfd;
+  --radius: 12px;
+
+  /* Status Colors */
+  --success-bg: #ecfdf3; --success-text: #027a48;
+  --warning-bg: #fffaeb; --warning-text: #b54708;
+  --info-bg: #eff8ff; --info-text: #175cd3;
+  --error-bg: #fef3f2; --error-text: #b42318;
+  --neutral-bg: #f2f4f7; --neutral-text: #344054;
+}
+
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* --- Breadcrumb --- */
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.breadcrumb:hover { color: var(--primary); }
+
+/* --- Header --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.h1 { font-size: 1.75rem; font-weight: 600; margin: 0; line-height: 1.2; }
+.title-group { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.meta-text { color: var(--muted); font-size: 0.9rem; }
+.header-actions { display: flex; gap: 0.75rem; }
+
+/* Status Badge in Header */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--neutral-text);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.status-dot-active { background: var(--success-text); }
+.status-dot-inactive { background: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #000; }
+.btn-secondary { background: #fff; border-color: var(--border); color: var(--neutral-text); }
+.btn-secondary:hover { background: #f9fafb; }
+.text-error { color: var(--error-text); }
+.btn-xs { padding: 4px 10px; font-size: 0.8rem; background: #fff; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.btn-icon { background: none; border: none; padding: 4px; color: var(--muted); cursor: pointer; border-radius: 4px; }
+.btn-icon:hover { background: #f2f4f7; color: var(--primary); }
+
+/* --- Grid Layout --- */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* Layout asymétrique */
+  gap: 1.5rem;
+}
+
+/* --- Card Styles --- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(16,24,40,0.1);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.card-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card h3 { margin: 0 0 1rem 0; font-size: 1rem; font-weight: 600; padding: 1.5rem 1.5rem 0 1.5rem; }
+
+/* --- Candidates List --- */
+.tabs { display: flex; gap: 1.5rem; }
+.tab { background: none; border: none; font-size: 0.9rem; font-weight: 500; color: var(--muted); cursor: pointer; padding-bottom: 1.4rem; margin-bottom: -1.1rem; border-bottom: 2px solid transparent; }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.counter { background: #f2f4f7; padding: 2px 6px; border-radius: 12px; font-size: 0.75rem; margin-left: 4px; }
+
+.table-actions { display: flex; gap: 0.5rem; align-items: center; }
+.search-box { position: relative; }
+.search-box svg { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search-box input { padding: 6px 10px 6px 28px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; outline: none; }
+
+.bulk-actions { background: #f9fafb; padding: 0.5rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+.selected-label { font-weight: 600; color: var(--primary); }
+.bulk-buttons { display: flex; gap: 0.5rem; }
+
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 0.75rem 1.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--muted); background: #fcfcfd; border-bottom: 1px solid var(--border); }
+td { padding: 0.75rem 1.5rem; border-bottom: 1px solid #f2f4f7; vertical-align: middle; color: var(--neutral-text); font-size: 0.9rem; }
+tr:last-child td { border-bottom: none; }
+tr.selected-row { background-color: #fdfdfd; }
+.w-checkbox { width: 40px; padding-right: 0; }
+
+.candidate-info { display: flex; flex-direction: column; }
+.candidate-info .name { font-weight: 600; color: var(--primary); }
+.candidate-info .email { font-size: 0.8rem; color: var(--muted); }
+
+/* Badges Table */
+.badge { padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+.badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+.badge-info { background: var(--info-bg); color: var(--info-text); }
+.badge-success { background: var(--success-bg); color: var(--success-text); }
+.badge-error { background: var(--error-bg); color: var(--error-text); }
+
+/* --- Side Column --- */
+.stats-grid { display: flex; justify-content: space-between; padding: 0 1.5rem 1.5rem 1.5rem; }
+.stat-item { text-align: center; }
+.stat-val { display: block; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+
+.description-text { font-size: 0.9rem; color: var(--neutral-text); line-height: 1.5; padding: 0 1.5rem; margin-bottom: 1.5rem; }
+.skills-section { border-top: 1px solid var(--border); padding: 1rem 1.5rem 1.5rem 1.5rem; }
+.skills-section h4 { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem 0; }
+.skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tag { background: #f2f4f7; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; color: var(--neutral-text); }
+
+.tech-card { font-size: 0.85rem; }
+.tech-row { display: flex; justify-content: space-between; padding: 0.5rem 1.5rem; border-bottom: 1px solid #f2f4f7; }
+.tech-row:last-child { border-bottom: none; padding-bottom: 1.5rem; }
+.tech-label { color: var(--muted); }
+.tech-value { font-family: monospace; background: #f9fafb; padding: 2px 6px; border-radius: 4px; }
+
+.text-right { text-align: right; }
+.text-muted { color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 1024px) {
+  .grid-layout { grid-template-columns: 1fr; }
+  .side-column { order: -1; /* Mettre les stats au dessus sur mobile ? ou laisser en bas */ }
+}
