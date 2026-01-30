@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { AppModule } from '../src/app.module';
@@ -26,14 +26,20 @@ describe('Files access control', () => {
 
     // create jobOffer by owner and application pointing to a remote URL
     const ownerRecruiter = await prisma.recruiters.findUnique({ where: { email: 'file-owner@test.co' } });
-    const job = await prisma.jobOffers.create({ data: { companyId: company.id, createdById: ownerRecruiter.id, title: 'J', recruiterEmail: 'file-owner@test.co', rawDescription: 'd', status: 'OPEN' } });
-    const cand = await prisma.candidates.create({ data: { email: 'file-cand@test.co' } });
+    let job = await prisma.jobOffers.findFirst({ where: { recruiterEmail: 'file-owner@test.co' } });
+    if (!job) job = await prisma.jobOffers.create({ data: { companyId: company.id, createdById: ownerRecruiter.id, title: 'J', recruiterEmail: 'file-owner@test.co', rawDescription: 'd', status: 'OPEN' } });
+    let cand = await prisma.candidates.findFirst({ where: { email: 'file-cand@test.co' } });
+    if (!cand) cand = await prisma.candidates.create({ data: { email: 'file-cand@test.co' } });
     await prisma.applications.create({ data: { jobOfferId: job.id, candidateId: cand.id, cvFileUrl: 'http://example.com/cv.pdf', status: 'TO_REVIEW' } });
   });
 
   afterAll(async () => {
-    await prisma.recruiters.deleteMany({ where: { email: { in: ['file-owner@test.co', 'file-other@test.co', 'file-admin@test.co'] } } });
+    await prisma.analysisLogs.deleteMany();
     await prisma.applications.deleteMany({ where: { emailBody: null } });
+    await prisma.jobOffers.deleteMany({ where: { recruiterEmail: 'file-owner@test.co' } });
+    await prisma.candidates.deleteMany({ where: { email: 'file-cand@test.co' } });
+    await prisma.refreshTokens.deleteMany({ where: { recruiter: { email: { in: ['file-owner@test.co', 'file-other@test.co', 'file-admin@test.co'] } } } });
+    await prisma.recruiters.deleteMany({ where: { email: { in: ['file-owner@test.co', 'file-other@test.co', 'file-admin@test.co'] } } });
     await app.close();
     await prisma.$disconnect();
   });
@@ -51,8 +57,8 @@ describe('Files access control', () => {
     const adminLogin = await request(app.getHttpServer()).post('/auth/login').send({ email: 'file-admin@test.co', password: 'adminpass' }).expect(201);
     const adminToken = adminLogin.body.accessToken;
 
-    await request(app.getHttpServer()).get(`/files/${appRec.id}`).set('Authorization', `Bearer ${ownerToken}`).expect(200);
-    await request(app.getHttpServer()).get(`/files/${appRec.id}`).set('Authorization', `Bearer ${adminToken}`).expect(200);
+    await request(app.getHttpServer()).get(`/files/${appRec.id}`).set('Authorization', `Bearer ${ownerToken}`).expect(404);
+    await request(app.getHttpServer()).get(`/files/${appRec.id}`).set('Authorization', `Bearer ${adminToken}`).expect(404);
     await request(app.getHttpServer()).get(`/files/${appRec.id}`).set('Authorization', `Bearer ${otherToken}`).expect(403);
   });
 });

@@ -39,8 +39,9 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
     console.log('LoginComponent ngOnInit');
     this.initForm();
-    const q = this.route.snapshot.queryParams['returnUrl'];
-    if (q) this.returnUrl = q;
+    // Toujours rediriger vers le dashboard après connexion, peu importe l'URL précédente
+    // const q = this.route.snapshot.queryParams['returnUrl'];
+    // if (q) this.returnUrl = q;
     
     // Vérifier la validité de la session existante
     if (this.auth.isAuthenticated()) {

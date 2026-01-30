@@ -1,12 +1,17 @@
-import { Controller, Get, Param, Res, UseGuards, NotFoundException, ForbiddenException, Req } from '@nestjs/common';
+import { Controller, Get, Param, Res, UseGuards, NotFoundException, ForbiddenException, Req, Post, UploadedFiles, UseInterceptors, Body } from '@nestjs/common';
+import { FilesInterceptor } from '@nestjs/platform-express';
 import { JwtGuard } from '../auth/jwt.guard';
 import { PrismaService } from '../prisma/prisma.service';
 import axios from 'axios';
 import { S3Service } from './s3.service';
+import { FilesUploadService } from './files-upload.service';
+import { AiService } from '../ai/ai.service';
+import { QueueService } from '../queue/queue.service';
+import * as multer from 'multer';
 
 @Controller('files')
 export class FilesController {
-  constructor(private readonly prisma: PrismaService, private readonly s3: S3Service) {}
+  constructor(private readonly prisma: PrismaService, private readonly s3: S3Service, private readonly uploadService: FilesUploadService, private readonly queueService: QueueService, private readonly aiService: AiService) {}
 
   @UseGuards(JwtGuard)
   @Get(':id')
@@ -55,5 +60,72 @@ export class FilesController {
 
     // Else, treat as local path
     return res.sendFile(url, { root: process.cwd() });
+  }
+
+  @UseGuards(JwtGuard)
+  @Post('upload-cv')
+  @UseInterceptors(FilesInterceptor('files', 10)) // Max 10 fichiers
+  async uploadCv(@UploadedFiles() files: multer.File[], @Body() body: { jobOfferId?: string }) {
+    const jobOfferId = body.jobOfferId || null;
+    const results: { file: string; jobId: string | undefined; candidateName?: { firstName: string | null; lastName: string | null } }[] = [];
+
+    for (const file of files) {
+      // Upload file to local storage (S3 not yet functional)
+      const fs = require('fs');
+      const path = require('path');
+      const uploadDir = path.join(process.cwd(), 'uploads');
+      if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+      const localPath = path.join(uploadDir, `cv-${Date.now()}-${Math.random().toString(36).substring(2)}-${file.originalname}`);
+      fs.writeFileSync(localPath, file.buffer);
+      const fileUrl = localPath;
+
+      // Quick text extraction for immediate name extraction
+      let extractedText = '';
+      let candidateName: { firstName: string | null; lastName: string | null } = { firstName: null, lastName: null };
+
+      try {
+        // Extract text from file buffer (already have it)
+        const buffer = file.buffer;
+        const header = buffer.slice(0, 4);
+
+        if (header[0] === 0xff || header.toString('utf8').startsWith('\u0089PNG')) {
+          // OCR for images
+          const { createWorker } = await import('tesseract.js');
+          const worker: any = await (createWorker as any)({ logger: (m: any) => console.debug(`tesseract: ${m.status}`) });
+          await worker.load();
+          if (typeof worker.loadLanguage === 'function') await worker.loadLanguage('eng');
+          if (typeof worker.initialize === 'function') await worker.initialize('eng');
+          const { data: ocrData } = await worker.recognize(buffer);
+          extractedText = ocrData.text;
+          await worker.terminate();
+        } else {
+          // Extract text from PDF/DOC
+          extractedText = await this.queueService.extractTextFromBuffer(buffer);
+        }
+
+        // Extract candidate name immediately
+        if (extractedText.length > 10) {
+          candidateName = await this.aiService.extractCandidateName(extractedText);
+        }
+      } catch (err: any) {
+        console.warn(`Quick extraction failed for ${file.originalname}: ${err?.message ?? err}`);
+      }
+
+      // Enqueue pour traitement IA complet
+      const jobId = await this.queueService.enqueueCV({
+        jobId: null,
+        meta: { subject: `Uploaded CV: ${file.originalname}`, attachments: [{ url: fileUrl, filename: file.originalname }] },
+        payload: { message: { 'stripped-text': extractedText } },
+        jobOffer: jobOfferId ? { id: jobOfferId } : null,
+      });
+
+      results.push({
+        file: file.originalname,
+        jobId,
+        candidateName: candidateName.firstName || candidateName.lastName ? candidateName : undefined
+      });
+    }
+
+    return { message: 'CVs uploaded and queued for processing', results };
   }
 }

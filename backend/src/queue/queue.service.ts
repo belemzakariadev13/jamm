@@ -6,7 +6,7 @@ import { DbService } from '../db/db.service';
 import { MetricsService } from '../metrics/metrics.service';
 import { writeFile } from 'fs/promises';
 import axios from 'axios';
-import pdfParse from 'pdf-parse';
+// import pdfParse from 'pdf-parse'; // Removed problematic import
 import mammoth from 'mammoth';
 import { randomUUID } from 'crypto';
 
@@ -80,8 +80,26 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async downloadAttachmentToBuffer(url: string) {
     try {
-      const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 20000 });
-      return Buffer.from(resp.data);
+      if (url.startsWith('s3://')) {
+        // Handle S3 URLs
+        const s3UrlMatch = url.match(/^s3:\/\/([^\/]+)\/(.+)$/);
+        if (!s3UrlMatch) throw new Error('Invalid S3 URL format');
+        const [, bucket, key] = s3UrlMatch;
+        // Assuming S3Service is available, but since it's not injected, we need to handle differently
+        // For now, assume S3 is configured and use AWS SDK directly
+        const awsS3 = require('@aws-sdk/client-s3');
+        const client = new awsS3.S3Client({ region: process.env.AWS_REGION ?? 'us-east-1' });
+        const cmd = new awsS3.GetObjectCommand({ Bucket: bucket, Key: key });
+        const response = await client.send(cmd);
+        return Buffer.from(await response.Body.transformToByteArray());
+      } else if (url.startsWith('http://') || url.startsWith('https://')) {
+        const resp = await axios.get(url, { responseType: 'arraybuffer', timeout: 20000 });
+        return Buffer.from(resp.data);
+      } else {
+        // Assume local file path
+        const fs = require('fs');
+        return fs.readFileSync(url);
+      }
     } catch (err: any) {
       this.logger.warn(`downloadAttachmentToBuffer failed for ${url}: ${err?.message ?? err}`);
       return null;
@@ -113,9 +131,45 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     // Lightweight detection to avoid ESM issues in test env: check PDF header or DOCX magic bytes
     const header = buffer.slice(0, 4).toString('utf8');
     if (header === '%PDF') {
-      // pdf-parse typings differ depending on ESM/CJS; cast to any for runtime call
-      const data: any = await (pdfParse as any)(buffer as any);
-      return data.text;
+      // Use pdftotext command line tool instead of problematic pdf-parse library
+      const { exec } = require('child_process');
+      const { promisify } = require('util');
+      const execAsync = promisify(exec);
+      const fs = require('fs');
+      const path = require('path');
+      const os = require('os');
+
+      // Create temporary file
+      const tempDir = os.tmpdir();
+      const tempFileName = `pdf_${randomUUID()}.pdf`;
+      const tempFilePath = path.join(tempDir, tempFileName);
+
+      try {
+        // Write buffer to temporary file
+        fs.writeFileSync(tempFilePath, buffer);
+
+        // Extract text using pdftotext
+        const outputFilePath = path.join(tempDir, `text_${randomUUID()}.txt`);
+        await execAsync(`pdftotext -layout "${tempFilePath}" "${outputFilePath}"`);
+
+        // Read extracted text
+        const extractedText = fs.readFileSync(outputFilePath, 'utf8');
+
+        // Clean up temporary files
+        fs.unlinkSync(tempFilePath);
+        fs.unlinkSync(outputFilePath);
+
+        return extractedText;
+      } catch (error) {
+        console.error('Error extracting PDF text:', error);
+        // Clean up temporary files in case of error
+        try {
+          if (fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
+        } catch (cleanupError) {
+          console.error('Error cleaning up temp file:', cleanupError);
+        }
+        throw error;
+      }
     }
 
     // DOCX files are zip archives starting with PK\x03\x04
@@ -131,6 +185,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
   async processJob(data: any) {
     const jobId = data.jobId ?? randomUUID();
     let extractedText = '';
+    // Declare candidateName at function level for broader scope
+    let candidateName: { firstName: string | null; lastName: string | null } = { firstName: null, lastName: null };
 
     console.log(`processJob start ${jobId}, dbService present=${!!(this as any).dbService}`);
     this.logger.log(`Starting processJob ${jobId}`);
@@ -169,6 +225,16 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         }
 
         this.logger.log(`Extraction done for job ${jobId} (length=${extractedText.length})`);
+
+        // Quick name extraction for immediate display
+        if (extractedText.length > 10) { // Only if we have meaningful text
+          try {
+            candidateName = await this.aiService.extractCandidateName(extractedText);
+            this.logger.log(`Name extracted for job ${jobId}: ${candidateName.firstName} ${candidateName.lastName}`);
+          } catch (err: any) {
+            this.logger.warn(`Name extraction failed for job ${jobId}: ${err?.message ?? err}`);
+          }
+        }
       } else {
         extractedText = data.payload?.message?.['stripped-text'] ?? '';
       }
@@ -196,9 +262,18 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
       // Persist to DB
       const extractedEmail = aiResult?.extracted?.email ?? null;
-      const candidate = await (this as any).dbService.upsertCandidateByEmail(extractedEmail, aiResult?.extracted ?? {});
+      // Use quick name extraction for immediate display, fallback to AI result
+      const candidateData = {
+        firstName: candidateName.firstName ?? aiResult?.extracted?.first_name ?? aiResult?.extracted?.firstName ?? null,
+        lastName: candidateName.lastName ?? aiResult?.extracted?.last_name ?? aiResult?.extracted?.lastName ?? null,
+        email: extractedEmail,
+        phone: aiResult?.extracted?.phone ?? null,
+        totalExperienceYears: aiResult?.extracted?.total_experience_years ?? aiResult?.extracted?.totalExperienceYears ?? null,
+      };
+      const candidate = await (this as any).dbService.upsertCandidateByEmail(extractedEmail, candidateData);
 
       const application = await (this as any).dbService.createApplication({
+        jobOfferId: data.jobOffer?.id ?? null,
         candidateId: candidate.id,
         cvFileUrl: attachments[0]?.url ?? null,
         emailBody: data.payload?.message?.['stripped-text'] ?? null,

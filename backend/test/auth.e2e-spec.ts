@@ -17,7 +17,8 @@ describe('Auth E2E', () => {
     await app.init();
 
     // seed a recruiter with known password
-    const company = await prisma.companies.findFirst({ where: { name: 'TestCo' } });
+    let company = await prisma.companies.findFirst({ where: { name: 'TestCo' } });
+    if (!company) company = await prisma.companies.create({ data: { name: 'TestCo', domain: 'test.co' } });
     const recruiter = await prisma.recruiters.findFirst({ where: { email: 'auth@test.co' } });
     if (!recruiter) {
       await prisma.recruiters.create({ data: { companyId: company.id, email: 'auth@test.co', passwordHash: await bcrypt.hash('pass123', 8), role: 'ADMIN' } });
@@ -25,6 +26,7 @@ describe('Auth E2E', () => {
   });
 
   afterAll(async () => {
+    await prisma.refreshTokens.deleteMany({ where: { recruiter: { email: 'auth@test.co' } } });
     await prisma.recruiters.deleteMany({ where: { email: 'auth@test.co' } });
     await app.close();
     await prisma.$disconnect();
@@ -42,7 +44,7 @@ describe('Auth E2E', () => {
     expect(r.body.refreshToken).not.toEqual(res.body.refreshToken);
 
     // Revoke the new refresh token (logout)
-    const revoke = await request(app.getHttpServer()).post('/auth/logout').send({ refreshToken: r.body.refreshToken }).expect(200);
+    const revoke = await request(app.getHttpServer()).post('/auth/logout').send({ refreshToken: r.body.refreshToken }).expect(201);
     expect(revoke.body.revoked).toBe(true);
 
     // Attempt to refresh with revoked token should fail

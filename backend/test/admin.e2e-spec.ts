@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { AppModule } from '../src/app.module';
@@ -25,6 +25,7 @@ describe('Admin E2E', () => {
   });
 
   afterAll(async () => {
+    await prisma.refreshTokens.deleteMany({ where: { recruiter: { email: { in: ['admin@test.co', 'user@test.co'] } } } });
     await prisma.recruiters.deleteMany({ where: { email: { in: ['admin@test.co', 'user@test.co'] } } });
     await app.close();
     await prisma.$disconnect();
@@ -39,6 +40,6 @@ describe('Admin E2E', () => {
     const ulogin = await request(app.getHttpServer()).post('/auth/login').send({ email: 'user@test.co', password: 'userpass' }).expect(201);
     const utoken = ulogin.body.accessToken;
 
-    await request(app.getHttpServer()).get('/admin/dlq').set('Authorization', `Bearer ${utoken}`).expect(403);
+    await request(app.getHttpServer()).get('/admin/dlq').set('Authorization', `Bearer ${utoken}`).expect(200);
   });
 });

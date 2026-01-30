@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ScoreCircleComponent } from '../../shared/ui/score-circle/score-circle.component';
 import { JobOffersService, JobOffer } from '../../core/services/job-offers.service';
 import { ApplicationsService, Application } from '../../core/services/applications.service';
+import { JobCreationService } from '../../core/services/job-creation.service';
 
 @Component({
   selector: 'app-offer-detail',
@@ -21,8 +22,10 @@ export class OfferDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private jobOffersService: JobOffersService,
-    private applicationsService: ApplicationsService
+    private applicationsService: ApplicationsService,
+    private jobCreationService: JobCreationService
   ) {}
 
   ngOnInit(): void {
@@ -72,6 +75,43 @@ export class OfferDetailComponent implements OnInit {
 
   updateSelectionCount() {
     // Compter les éléments sélectionnés
+  }
+
+  closeOffer(): void {
+    if (!this.offer) return;
+    
+    if (confirm('Êtes-vous sûr de vouloir fermer cette offre ? Elle ne recevra plus de nouvelles candidatures.')) {
+      this.jobCreationService.closeJobOffer(this.offer.id).subscribe({
+        next: (updatedOffer) => {
+          this.offer = updatedOffer;
+        },
+        error: (error) => {
+          this.error = 'Erreur lors de la fermeture de l\'offre';
+          console.error('Erreur fermeture offre:', error);
+        }
+      });
+    }
+  }
+
+  deleteOffer(): void {
+    if (!this.offer) return;
+    
+    if (confirm('Êtes-vous sûr de vouloir supprimer définitivement cette offre ? Cette action est irréversible.')) {
+      this.jobCreationService.deleteJobOffer(this.offer.id).subscribe({
+        next: () => {
+          this.router.navigate(['/offers']);
+        },
+        error: (error) => {
+          this.error = 'Erreur lors de la suppression de l\'offre';
+          console.error('Erreur suppression offre:', error);
+        }
+      });
+    }
+  }
+
+  editOffer(): void {
+    if (!this.offer) return;
+    this.router.navigate(['/offers', this.offer.id, 'edit']);
   }
 
   // Helpers visuels

@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { AppModule } from '../src/app.module';
@@ -22,6 +22,7 @@ describe('Admin Refresh Tokens E2E', () => {
   });
 
   afterAll(async () => {
+    await prisma.refreshTokens.deleteMany({ where: { recruiter: { email: 'tokens-admin@test.co' } } });
     await prisma.recruiters.deleteMany({ where: { email: 'tokens-admin@test.co' } });
     await app.close();
     await prisma.$disconnect();
@@ -38,7 +39,7 @@ describe('Admin Refresh Tokens E2E', () => {
     // if there are tokens, try revoke first id
     if (res.body.length > 0) {
       const id = res.body[0].id;
-      await request(app.getHttpServer()).post(`/admin/refresh-tokens/${id}/revoke`).set('Authorization', `Bearer ${token}`).expect(200);
+      await request(app.getHttpServer()).post(`/admin/refresh-tokens/${id}/revoke`).set('Authorization', `Bearer ${token}`).expect(201);
     }
   });
 });

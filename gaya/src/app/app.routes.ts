@@ -67,6 +67,12 @@ export const routes: Routes = [
       { path: "forgot-password", loadComponent: () => import("./features/auth/forgot-password/forgot-password.component").then(m => m.ForgotPasswordComponent) }
     ]
   },
+  {
+    path: "upload-cv",
+    loadComponent: () => import("./upload-cv/upload-cv").then(m => m.UploadCv),
+    canActivate: [AuthGuard]
+  },
+
   // fallback to root (login)
   { path: '**', redirectTo: '' }
 ];

@@ -1,0 +1,7 @@
+John Smith
+Full Stack Developer
+5 years experience
+React, Node.js, TypeScript
+PostgreSQL, MongoDB
+john.smith@email.com
++33 6 12 34 56 78

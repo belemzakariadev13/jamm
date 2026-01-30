@@ -74,7 +74,7 @@ export class JobsController {
   @Post()
   async create(@Body() body: {
     title: string;
-    recruiterEmail: string;
+    recruiterEmail?: string;
     rawDescription: string;
     benchmarks?: any;
   }, @Request() req: any) {
@@ -133,6 +133,27 @@ export class JobsController {
     }
 
     return this.prisma.jobOffers.delete({ where: { id } });
+  }
+
+  @UseGuards(JwtGuard)
+  @Patch(':id/status')
+  async updateStatus(@Param('id') id: string, @Body() body: { status: string }, @Request() req: any) {
+    // Check if user has access to this job offer
+    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+    const jobOffer = await this.prisma.jobOffers.findUnique({ where: { id } });
+
+    if (!jobOffer || (recruiter && jobOffer.companyId !== recruiter.companyId)) {
+      throw new Error('Job offer not found or access denied');
+    }
+
+    return this.prisma.jobOffers.update({
+      where: { id },
+      data: { status: body.status },
+      include: {
+        company: true,
+        createdBy: true
+      }
+    });
   }
 
   @UseGuards(JwtGuard)

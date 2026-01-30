@@ -49,7 +49,7 @@ model JobOffers {
   companyId    String
   createdById  String
   title        String
-  recruiterEmail String @unique
+  recruiterEmail String? @unique
   rawDescription String
   benchmarks   Json?
   status       String

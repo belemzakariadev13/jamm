@@ -30,18 +30,18 @@ export class WebhooksService {
   }
 
   async handleMailgun(payload: any, meta: { subject: string; attachments: any[]; headers: any }) {
-    // Extract sender email from payload
-    const senderEmail = payload?.message?.headers?.from || payload?.sender || payload?.from || '';
+    // Extract recipient email from payload (the email address the mail was sent to)
+    const recipientEmail = payload?.recipient || payload?.message?.headers?.to || '';
     
     // Find job offer by recruiter email
-    const jobOffer = await this.findJobOfferByRecruiterEmail(senderEmail);
+    const jobOffer = await this.findJobOfferByRecruiterEmail(recipientEmail);
     
     if (jobOffer) {
-      this.logger.log(`Found job offer ${jobOffer.id} for recruiter email ${senderEmail}`);
+      this.logger.log(`Found job offer ${jobOffer.id} for recruiter email ${recipientEmail}`);
       // Add job offer info to meta for processing
       (meta as any).jobOffer = jobOffer;
     } else {
-      this.logger.warn(`No job offer found for recruiter email ${senderEmail}`);
+      this.logger.warn(`No job offer found for recruiter email ${recipientEmail}`);
     }
 
     // Verify Mailgun signature if present

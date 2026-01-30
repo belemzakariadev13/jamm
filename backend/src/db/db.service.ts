@@ -33,7 +33,7 @@ export class DbService {
   }
 
   async createApplication(payload: {
-    jobOfferSubject?: string | null;
+    jobOfferId?: string | null;
     candidateId: string;
     cvFileUrl?: string | null;
     emailBody?: string | null;
@@ -42,7 +42,7 @@ export class DbService {
   }) {
     const app = await this.prisma.applications.create({
       data: {
-        jobOfferId: null,
+        jobOfferId: payload.jobOfferId ?? null,
         candidateId: payload.candidateId,
         cvFileUrl: payload.cvFileUrl ?? null,
         emailBody: payload.emailBody ?? null,
@@ -59,7 +59,7 @@ export class DbService {
     if (!appId) {
       // create a placeholder candidate and application to satisfy FK constraints
       const cand = await this.upsertCandidateByEmail(null, {});
-      const app = await this.prisma.applications.create({ data: { candidateId: cand.id, jobOfferId: cand.id /*placeholder*/, status: 'PENDING_ANALYSIS' } });
+      const app = await this.prisma.applications.create({ data: { candidateId: cand.id, jobOfferId: null, status: 'PENDING_ANALYSIS' } });
       appId = app.id;
     }
     return this.prisma.analysisLogs.create({ data: { applicationId: appId, step, errorMessage: errorMessage ?? null, durationMs: durationMs ?? null } });
