@@ -8,17 +8,18 @@
     <header class="mt-6 mb-6">
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-2xl font-bold text-slate-900">{{ job.title }}</h1>
-          <div class="text-sm text-slate-500 mt-1">{{ job.location }} • {{ job.experience }} • {{ job.salary }}</div>
+          <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-3">
+            <span>{{ job.title }}</span>
+            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+              LIVE
+            </span>
+          </h1>
         </div>
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-            LIVE
-          </span>
-        <button (click)="edit()" aria-label="Edit offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">edit</span>Edit</button>
-        <button (click)="close()" aria-label="Close offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">block</span>Close</button>
-        <button (click)="share()" aria-label="Share offer" class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">share</span>Share Job</button>
+          <button (click)="edit()" aria-label="Edit offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">edit</span>Edit</button>
+          <button (click)="close()" aria-label="Close offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">block</span>Close</button>
+          <button (click)="share()" aria-label="Share offer" class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">share</span>Share Job</button>
         </div>
       </div>
 
