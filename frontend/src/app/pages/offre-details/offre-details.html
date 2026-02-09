@@ -39,17 +39,11 @@
               <p>{{ job.description }}</p>
               <h4 class="font-bold text-slate-800 dark:text-white mt-6">Responsibilities:</h4>
               <ul class="list-disc pl-5 space-y-2">
-                <li>Design and implement complex frontend architectures using React and TypeScript.</li>
-                <li>Optimize application performance for maximum speed and scalability.</li>
-                <li>Mentor junior developers and lead code reviews to ensure best practices.</li>
-                <li>Collaborate with backend engineers to integrate RESTful and GraphQL APIs.</li>
+                <li *ngFor="let r of job.responsibilities">{{ r }}</li>
               </ul>
               <h4 class="font-bold text-slate-800 dark:text-white mt-6">Requirements:</h4>
               <ul class="list-disc pl-5 space-y-2">
-                <li>Deep expertise in React, including Hooks, Context, and performance optimization.</li>
-                <li>Strong command of TypeScript and modern JavaScript (ES6+).</li>
-                <li>Experience with state management libraries (Redux Toolkit, Zustand).</li>
-                <li>Familiarity with Tailwind CSS and modern styling patterns.</li>
+                <li *ngFor="let r of job.requirements">{{ r }}</li>
               </ul>
             </div>
           </section>
@@ -60,19 +54,18 @@
               <span class="text-xs bg-primary-blue/10 text-primary-blue px-2 py-1 rounded font-bold uppercase tracking-wider">Smart Ranking Active</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+              <div *ngFor="let s of job.skills" class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                  <span class="w-2 h-2 rounded-full bg-accent-gold"></span>
-                  <span class="font-bold text-slate-700 dark:text-slate-200">React Core</span>
+                  <span class="w-2 h-2 rounded-full" [ngClass]="s.color"></span>
+                  <span class="font-bold text-slate-700 dark:text-slate-200">{{ s.name }}</span>
                 </div>
                 <div class="text-right">
-                  <span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 40%</span>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Weight: {{ s.weight }}</span>
                   <div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
-                    <div class="w-[90%] h-full bg-accent-gold"></div>
+                    <div class="h-full rounded-full" [ngStyle]="{ 'width': s.weight }" [ngClass]="s.color"></div>
                   </div>
                 </div>
               </div>
-              <!-- other cards omitted for brevity -->
             </div>
           </section>
         </div>
@@ -81,16 +74,15 @@
           <section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Pipeline Health</h3>
             <div class="space-y-4">
-              <div class="relative">
+              <div class="relative" *ngFor="let p of job.pipelineStats">
                 <div class="flex justify-between items-center mb-1">
-                  <span class="text-sm font-medium text-slate-600 dark:text-slate-400">New Applications</span>
-                  <span class="text-sm font-bold text-slate-900 dark:text-white">24</span>
+                  <span class="text-sm font-medium text-slate-600 dark:text-slate-400">{{ p.label }}</span>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">{{ p.value }}</span>
                 </div>
                 <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
-                  <div class="h-full bg-primary-blue rounded-full w-[80%]"></div>
+                  <div class="h-full bg-primary-blue rounded-full" [style.width]="p.percent"></div>
                 </div>
               </div>
-              <!-- more items -->
             </div>
             <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
               <div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg">
@@ -108,17 +100,16 @@
               </button>
             </div>
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
+              <div *ngFor="let member of job.team" class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjvjCmR1OrIIlFPmvqGA8M6h6FT_fCYh_V8o8YuQEpxxMENlwolI79VLQNlagoevnmV31Qt9bFXXT8Hjrh69rdUGIYLKGReftJ7_bIeBZ0OfpoSIGeyT--gDqEhzzhvABk0Z7ATD4PF7Sm95D7xJjKY3CzIs6BJLiGk92vq02rExzumFLIhABWMxA-s9amtfGevDR4pOP_4LwzaMk7Q_5LmrnyUcr9ePVThjqDkW1XaStu02oAMYKDRcYRKVkZJWomcSXlXtMzar6m')"></div>
+                  <div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" [style.backgroundImage]="'url(' + member.avatar + ')' "></div>
                   <div>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white">Jean Dupont</p>
-                    <p class="text-xs text-slate-500">Hiring Manager</p>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">{{ member.name }}</p>
+                    <p class="text-xs text-slate-500">{{ member.role }}</p>
                   </div>
                 </div>
-                <span class="text-[10px] font-bold text-slate-400 uppercase">Owner</span>
+                <span class="text-[10px] font-bold text-slate-400 uppercase">{{ member.tag }}</span>
               </div>
-              <!-- other team members -->
             </div>
           </section>
         </aside>
