@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -15,7 +15,7 @@ export class OffreDetails implements OnInit {
   candidates: any[] = [];
   selectedTab: string = 'overview';
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private router: Router) {}
 
 
   ngOnInit(): void {
@@ -23,7 +23,8 @@ export class OffreDetails implements OnInit {
     this.job = {
       id,
       title: 'Senior React Developer',
-      status: 'LIVE',
+      status: 'open',
+      statusLabel: 'LIVE',
       location: 'Paris, France (Remote Friendly)',
       experience: '5+ years experience',
       salary: '€75k - €95k • Annual',
@@ -83,8 +84,11 @@ export class OffreDetails implements OnInit {
   }
 
   close() {
-    // Placeholder - mark as closed
-    console.log('Close offer', this.job?.id);
+    if (!this.job) return;
+    this.job.status = 'closed';
+    this.job.statusLabel = 'Fermée';
+    // Navigate back to list after closing
+    this.router.navigate(['/offres-emplois']);
   }
 
   share() {

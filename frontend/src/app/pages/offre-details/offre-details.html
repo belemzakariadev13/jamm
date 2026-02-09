@@ -1,27 +1,26 @@
 <div *ngIf="job" class="p-8">
   <div class="max-w-6xl mx-auto">
-    <a routerLink="/offres-emplois" class="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary-blue">
-      <span class="material-symbols-outlined">arrow_back</span>
-      Retour aux offres
-    </a>
 
     <header class="mt-6 mb-6">
       <div class="flex items-center justify-between">
         <div>
           <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-3">
             <span>{{ job.title }}</span>
-            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
-              LIVE
+            <span [ngClass]="{ 'px-3 py-1 text-xs font-bold rounded-full flex items-center gap-1.5': true, 'bg-green-100 text-green-700': job.status==='open', 'bg-slate-100 text-slate-600': job.status==='closed' }">
+              <span [ngClass]="{ 'w-1.5 h-1.5 rounded-full bg-green-500': job.status==='open', 'w-1.5 h-1.5 rounded-full bg-slate-400': job.status==='closed' }"></span>
+              {{ job.statusLabel }}
             </span>
           </h1>
         </div>
         <div class="flex items-center gap-3 flex-nowrap">
           <button (click)="edit()" aria-label="Edit offer" class="px-3 py-2 md:px-4 md:py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0"><span class="material-symbols-outlined text-lg">edit</span><span class="hidden sm:inline">Edit</span></button>
-          <button (click)="close()" aria-label="Close offer" class="px-3 py-2 md:px-4 md:py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0"><span class="material-symbols-outlined text-lg">block</span><span class="hidden sm:inline">Close</span></button>
           <button (click)="share()" aria-label="Share offer" title="Share Job" class="px-4 py-2 bg-primary-blue hover:bg-primary-blue/90 text-white rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0 shadow-md z-10">
             <span class="material-symbols-outlined text-lg">share</span>
             <span class="ml-1">Share Job</span>
+          </button>
+          <button (click)="close()" aria-label="Close offer" class="px-3 py-2 md:px-4 md:py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0">
+            <span class="material-symbols-outlined text-lg">block</span>
+            <span class="hidden sm:inline">Close</span>
           </button>
         </div>
       </div>
