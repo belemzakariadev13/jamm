@@ -38,7 +38,7 @@
       <button (click)="switchTab('candidates')" [ngClass]="{ 'border-b-2 border-primary-blue pb-3 text-primary-blue': selectedTab==='candidates', 'text-slate-700': selectedTab!=='candidates' }" [attr.aria-current]="selectedTab==='candidates' ? 'page' : null" class="px-3 py-2 text-sm font-medium">Candidates <span *ngIf="job?.candidates" class="ml-2 text-xs bg-amber-50 px-2 py-0.5 rounded-lg font-bold text-amber-700">{{ job.candidates }}</span></button>
     </nav>
 
-    <div *ngIf="selectedTab==='overview'" class="bg-white dark:bg-slate-900 border-b border-card-border dark:border-slate-800">
+    <div *ngIf="selectedTab==='overview'">
       <div class="flex gap-8">
         <div class="flex-1 xl:col-span-2 space-y-8">
           <section class="bg-white dark:bg-slate-900 p-8 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
