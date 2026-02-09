@@ -1,0 +1,177 @@
+<!-- Mobile Navigation (Visible only on small screens) -->
+<div class="md:hidden mb-4 overflow-x-auto no-scrollbar pb-2">
+  <div class="flex gap-2">
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Profil</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm">Entreprise</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Équipe</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Intégrations</button>
+  </div>
+</div>
+
+<!-- Company Header -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="flex flex-col sm:flex-row items-start justify-between gap-6 border-b border-slate-100 dark:border-slate-700 pb-8 mb-8">
+    <div class="flex items-center gap-6">
+      <div class="relative group">
+        <div class="size-24 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-500 border border-indigo-100 dark:border-indigo-800">
+          <span class="material-symbols-outlined text-[40px]">business</span>
+        </div>
+        <button class="absolute -bottom-2 -right-2 p-2 bg-white dark:bg-slate-700 rounded-full shadow-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+        </button>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">GAYA Inc.</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-2">Profil principal de l'organisation</p>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-medium border border-amber-100 dark:border-amber-800">
+          <span class="material-symbols-outlined text-[14px] filled">star</span> Premium Enterprise
+        </span>
+      </div>
+    </div>
+
+    <div class="flex gap-3 w-full sm:w-auto">
+      <button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Supprimer le logo</button>
+      <button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-[#0d3454] transition-colors shadow-sm shadow-blue-900/10">Téléverser un nouveau logo</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+    <div class="space-y-2 md:col-span-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="companyName">Nom de l'entreprise</label>
+      <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="companyName" name="companyName" type="text" value="GAYA Inc." />
+      <p class="text-xs text-slate-500">Ce nom sera affiché sur toutes vos offres publiques.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Business Details -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="mb-6">
+    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Détails de l'entreprise</h3>
+    <p class="text-slate-500 dark:text-slate-400 text-sm">Fournissez des informations sur votre secteur et la taille de l'entreprise.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="website">Site Web</label>
+      <div class="relative rounded-lg shadow-sm">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+          <span class="material-symbols-outlined text-slate-400 text-[20px]">language</span>
+        </div>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm h-11" id="website" name="website" type="url" value="https://gaya.com" />
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="industry">Secteur</label>
+      <select class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="industry" name="industry">
+        <option>Technologie &amp; Logiciels</option>
+        <option>Finance &amp; Banque</option>
+        <option>Santé</option>
+        <option>Éducation</option>
+        <option>Retail &amp; E-commerce</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="companySize">Taille de l'entreprise</label>
+      <select class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="companySize" name="companySize">
+        <option>1-10 employés</option>
+        <option selected>11-50 employés</option>
+        <option>51-200 employés</option>
+        <option>201-500 employés</option>
+        <option>500+ employés</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Information -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="mb-6">
+    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Contact</h3>
+    <p class="text-slate-500 dark:text-slate-400 text-sm">Comment les candidats peuvent contacter votre siège.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="businessEmail">Email</label>
+      <div class="relative rounded-lg shadow-sm">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+          <span class="material-symbols-outlined text-slate-400 text-[20px]">mail</span>
+        </div>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm h-11" id="businessEmail" name="businessEmail" type="email" value="contact@gaya.com" />
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="phoneNumber">Téléphone</label>
+      <div class="relative rounded-lg shadow-sm">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+          <span class="material-symbols-outlined text-slate-400 text-[20px]">call</span>
+        </div>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm h-11" id="phoneNumber" name="phoneNumber" type="tel" value="+1 (555) 123-4567" />
+      </div>
+    </div>
+
+    <div class="space-y-2 md:col-span-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="address">Adresse du siège</label>
+      <div class="relative rounded-lg shadow-sm">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-start pt-3 pl-3">
+          <span class="material-symbols-outlined text-slate-400 text-[20px]">location_on</span>
+        </div>
+        <textarea class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 pt-2.5 focus:border-primary focus:ring-primary sm:text-sm min-h-[80px]" id="address" name="address" rows="2">123 Innovation Drive, Tech Valley, CA 94043, United States</textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Presence -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="mb-6">
+    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Présence sur les réseaux</h3>
+    <p class="text-slate-500 dark:text-slate-400 text-sm">Liez vos profils sociaux à votre page entreprise.</p>
+  </div>
+  <div class="space-y-4">
+    <div class="flex items-center gap-4">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <span class="text-slate-400 text-sm font-bold">IN</span>
+      </div>
+      <div class="flex-1">
+        <label class="sr-only" for="linkedin">LinkedIn</label>
+        <div class="flex rounded-lg shadow-sm">
+          <span class="inline-flex items-center rounded-l-lg border border-r-0 border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-3 text-slate-500 dark:text-slate-400 sm:text-sm">linkedin.com/company/</span>
+          <input class="block w-full min-w-0 flex-1 rounded-none rounded-r-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-white focus:border-primary focus:ring-primary sm:text-sm h-11" id="linkedin" placeholder="gaya-inc" type="text" />
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <span class="text-slate-400 text-sm font-bold">X</span>
+      </div>
+      <div class="flex-1">
+        <label class="sr-only" for="twitter">Twitter</label>
+        <div class="flex rounded-lg shadow-sm">
+          <span class="inline-flex items-center rounded-l-lg border border-r-0 border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-3 text-slate-500 dark:text-slate-400 sm:text-sm">twitter.com/</span>
+          <input class="block w-full min-w-0 flex-1 rounded-none rounded-r-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-white focus:border-primary focus:ring-primary sm:text-sm h-11" id="twitter" placeholder="gaya_recruit" type="text" />
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <span class="text-slate-400 text-sm font-bold">FB</span>
+      </div>
+      <div class="flex-1">
+        <label class="sr-only" for="facebook">Facebook</label>
+        <div class="flex rounded-lg shadow-sm">
+          <span class="inline-flex items-center rounded-l-lg border border-r-0 border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-3 text-slate-500 dark:text-slate-400 sm:text-sm">facebook.com/</span>
+          <input class="block w-full min-w-0 flex-1 rounded-none rounded-r-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-white focus:border-primary focus:ring-primary sm:text-sm h-11" id="facebook" placeholder="gaya.official" type="text" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mt-6 flex justify-end">
+  <button class="px-6 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-[#0d3454] transition-colors">Enregistrer</button>
+</div>
+<div class="h-8"></div>

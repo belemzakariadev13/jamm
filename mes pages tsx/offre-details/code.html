@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAYA ATS - Senior React Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-dark": "#001D25",
+                        "primary-blue": "#104064",
+                        "accent-gold": "#D4AF37",
+                        "background-light": "#F8F9FC",
+                        "background-dark": "#121a20",
+                        "card-border": "#E2E8F0",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            @apply font-body;
+        }
+        h1, h2, h3, h4, .nav-text, .display-font {
+            @apply font-display;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-right: 4px solid #D4AF37;
+            color: #D4AF37 !important;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary-blue text-primary-blue;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+<aside class="w-72 bg-primary-dark flex flex-col h-screen sticky top-0 shrink-0">
+<div class="p-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-accent-gold rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-dark font-bold">query_stats</span>
+</div>
+<h1 class="text-white text-2xl font-bold tracking-tight">GAYA ATS</h1>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-accent-gold transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="nav-text font-medium">Dashboard</span>
+</a>
+<a class="active-nav flex items-center gap-4 px-4 py-3 text-white/70 transition-colors rounded-r-none rounded-l-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="nav-text font-medium">Offers</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-accent-gold transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="nav-text font-medium">Candidates</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-accent-gold transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="nav-text font-medium">Pipeline</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-accent-gold transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="nav-text font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-accent-gold transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="nav-text font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-6 mt-auto border-t border-white/10">
+<button class="w-full bg-primary-blue text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-blue/90 transition-all shadow-lg shadow-black/20">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span>Post New Job</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0">
+<header class="bg-white dark:bg-slate-900 border-b border-card-border dark:border-slate-800 px-10 pt-8 pb-6 sticky top-0 z-10">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<a class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500">arrow_back</span>
+</a>
+<div class="flex items-center gap-3">
+<h2 class="text-2xl font-bold text-slate-800 dark:text-white">Senior React Developer</h2>
+<span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                        LIVE
+                    </span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">edit</span>
+                    Edit
+                </button>
+<button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">block</span>
+                    Close
+                </button>
+<button class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm hover:bg-primary-blue/90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">share</span>
+                    Share Job
+                </button>
+</div>
+</div>
+<div class="flex items-center gap-8 text-sm text-slate-500 dark:text-slate-400">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">location_on</span>
+                Paris, France (Remote Friendly)
+            </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">work_history</span>
+                5+ years experience
+            </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">payments</span>
+                €75k - €95k • Annual
+            </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+                Posted 12 days ago
+            </div>
+</div>
+</header>
+<div class="bg-white dark:bg-slate-900 border-b border-card-border dark:border-slate-800 px-10">
+<div class="flex gap-8">
+<button class="py-4 font-bold text-sm tab-active">Overview</button>
+<button class="py-4 font-bold text-sm text-slate-500 hover:text-primary-blue transition-colors">Candidates (48)</button>
+<button class="py-4 font-bold text-sm text-slate-500 hover:text-primary-blue transition-colors">Settings</button>
+</div>
+</div>
+<div class="p-10 grid grid-cols-1 xl:grid-cols-3 gap-8 overflow-y-auto">
+<div class="xl:col-span-2 space-y-8">
+<section class="bg-white dark:bg-slate-900 p-8 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+<h3 class="text-xl font-bold mb-6 text-slate-800 dark:text-white">Job Description</h3>
+<div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4 leading-relaxed">
+<p>As a Senior React Developer at GAYA, you will be responsible for architecting and building highly scalable, performant frontend systems. You will work closely with our design and product teams to deliver exceptional user experiences across our core platform.</p>
+<h4 class="font-bold text-slate-800 dark:text-white mt-6">Responsibilities:</h4>
+<ul class="list-disc pl-5 space-y-2">
+<li>Design and implement complex frontend architectures using React and TypeScript.</li>
+<li>Optimize application performance for maximum speed and scalability.</li>
+<li>Mentor junior developers and lead code reviews to ensure best practices.</li>
+<li>Collaborate with backend engineers to integrate RESTful and GraphQL APIs.</li>
+</ul>
+<h4 class="font-bold text-slate-800 dark:text-white mt-6">Requirements:</h4>
+<ul class="list-disc pl-5 space-y-2">
+<li>Deep expertise in React, including Hooks, Context, and performance optimization.</li>
+<li>Strong command of TypeScript and modern JavaScript (ES6+).</li>
+<li>Experience with state management libraries (Redux Toolkit, Zustand).</li>
+<li>Familiarity with Tailwind CSS and modern styling patterns.</li>
+</ul>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 p-8 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-slate-800 dark:text-white">AI-Weighted Skills</h3>
+<span class="text-xs bg-primary-blue/10 text-primary-blue px-2 py-1 rounded font-bold uppercase tracking-wider">Smart Ranking Active</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-accent-gold"></span>
+<span class="font-bold text-slate-700 dark:text-slate-200">React Core</span>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 40%</span>
+<div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
+<div class="w-[90%] h-full bg-accent-gold"></div>
+</div>
+</div>
+</div>
+<div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="font-bold text-slate-700 dark:text-slate-200">TypeScript</span>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 25%</span>
+<div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
+<div class="w-[75%] h-full bg-blue-500"></div>
+</div>
+</div>
+</div>
+<div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-purple-500"></span>
+<span class="font-bold text-slate-700 dark:text-slate-200">System Design</span>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 20%</span>
+<div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
+<div class="w-[60%] h-full bg-purple-500"></div>
+</div>
+</div>
+</div>
+<div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-bold text-slate-700 dark:text-slate-200">Testing (Vitest)</span>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 15%</span>
+<div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
+<div class="w-[45%] h-full bg-emerald-500"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="space-y-8">
+<section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Pipeline Health</h3>
+<div class="space-y-4">
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">New Applications</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">24</span>
+</div>
+<div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-primary-blue rounded-full w-[80%]"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Screened</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">12</span>
+</div>
+<div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-accent-gold rounded-full w-[45%]"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Interviewed</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">8</span>
+</div>
+<div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-purple-500 rounded-full w-[30%]"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Offered</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">2</span>
+</div>
+<div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-emerald-500 rounded-full w-[10%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg">
+<span class="material-symbols-outlined text-primary-blue">info</span>
+<p class="text-xs text-primary-blue font-medium">Hiring velocity is 12% faster than average for similar roles.</p>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Hiring Team</h3>
+<button class="text-slate-400 hover:text-primary-blue transition-colors">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjvjCmR1OrIIlFPmvqGA8M6h6FT_fCYh_V8o8YuQEpxxMENlwolI79VLQNlagoevnmV31Qt9bFXXT8Hjrh69rdUGIYLKGReftJ7_bIeBZ0OfpoSIGeyT--gDqEhzzhvABk0Z7ATD4PF7Sm95D7xJjKY3CzIs6BJLiGk92vq02rExzumFLIhABWMxA-s9amtfGevDR4pOP_4LwzaMk7Q_5LmrnyUcr9ePVThjqDkW1XaStu02oAMYKDRcYRKVkZJWomcSXlXtMzar6m')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Jean Dupont</p>
+<p class="text-xs text-slate-500">Hiring Manager</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Owner</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFYOoeWN9j2eOMMfVmh3RBGYWBnRkzUCqnyop10dq-hMHjdM_1Tk7GZFOR8je5VrR5Vf3zbQbjWaPwK307tKmzaZESqDTms14gOASoqEgZ-gc1SnRaAiGzFSMGNaOhgmC5VdstSi1hldS50ZPoLgkJDH9ZS4HXhv8o8W8KVxXUGZBrIW1Qu5qqm2DobdSfzpq2PR0vPWtSvukUeSaTuFPgedaPzgZ1yrmn1OTy4opr0SI3Tvqmkp8f7mfbHFIcu2mSy3hmAxaa0R8Y')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Sarah Lemoine</p>
+<p class="text-xs text-slate-500">Tech Lead</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Reviewer</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Marcus Valerius</p>
+<p class="text-xs text-slate-500">Recruiter</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Admin</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+
+</body></html>

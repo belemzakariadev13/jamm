@@ -1,0 +1,4 @@
+:host { display: block; height: 100%; }
+
+/* small helpers */
+.job-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.5rem; border-radius: .5rem; font-weight: 600; }

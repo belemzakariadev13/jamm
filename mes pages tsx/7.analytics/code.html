@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recruitment Analytics &amp; Insights | GAYA ATS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#104065",
+                        "accent-gold": "#C5A059",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121a20",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .chart-gradient-blue {
+            background: linear-gradient(180deg, rgba(16, 64, 101, 0.15) 0%, rgba(16, 64, 101, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111517] dark:text-white transition-colors duration-200">
+<div class="flex h-auto min-h-screen w-full flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dce1e5] dark:border-[#2d3a44] bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary dark:text-white">
+<div class="size-8 bg-primary dark:bg-accent-gold rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight font-display">GAYA ATS</h2>
+</div>
+<div class="hidden md:flex items-center gap-6 ml-4">
+<a class="text-sm font-medium hover:text-primary dark:hover:text-accent-gold transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-accent-gold transition-colors" href="#">Jobs</a>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-accent-gold transition-colors" href="#">Candidates</a>
+<a class="text-primary dark:text-accent-gold text-sm font-bold border-b-2 border-primary dark:border-accent-gold pb-1" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="w-64 pl-10 pr-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 border-none text-sm focus:ring-2 focus:ring-primary" placeholder="Search insights..." type="text"/>
+</div>
+<button class="size-10 flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/10" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGYHqT1wc3ZP4K3O01bgz2cBxoxIs-WzLgy3Cg7SH4oZwPu526frF4jc5NbU1AorDDmpXL2CbHb7QVmcULPK2af8l7oY0M3sCJgdMzKn3j_itKWS-0C6XjBoRDN0hUFmjieC8dSsWlNNr_JpILfwLjFa3uJeRtoDzhMgH4ttZFKN0qbModVFUJ8rId3P_4LSb7Wn-EaQXqE46RzVpMN0pOPNTgB7AmB8jSGj5asldTs55Fx5LjFChrApExm6cfGQh7Gz_YTJ5zSx1e");'></div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto w-full px-6 py-8 flex flex-col gap-8">
+<!-- Page Heading & Controls -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-black tracking-tight text-[#111517] dark:text-white">Recruitment Analytics &amp; Insights</h1>
+<p class="text-[#647887] dark:text-gray-400 text-sm">Comprehensive performance tracking for GAYA's modern hiring ecosystem.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-white dark:bg-gray-800 border border-[#dce1e5] dark:border-[#2d3a44] rounded-xl px-4 py-2 gap-3 cursor-pointer hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary dark:text-accent-gold">calendar_month</span>
+<span class="text-sm font-medium">Oct 1 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<button class="bg-accent-gold text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg shadow-accent-gold/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Main Stats Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+<!-- Large Chart Card -->
+<div class="lg:col-span-3 bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dce1e5] dark:border-[#2d3a44] shadow-sm">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-lg font-bold text-primary dark:text-white">Application Trends</h3>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold tracking-tight">1,284</span>
+<span class="text-green-600 text-sm font-bold flex items-center">+12.5% <span class="material-symbols-outlined text-xs ml-0.5">trending_up</span></span>
+</div>
+</div>
+<div class="flex gap-4 text-xs font-bold text-gray-500">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div> Current Period
+                            </div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-gray-300"></div> Previous Period
+                            </div>
+</div>
+</div>
+<div class="h-[280px] w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<!-- Background Grid -->
+<line stroke="#f0f3f4" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#f0f3f4" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#f0f3f4" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<!-- Area Fill -->
+<path d="M0 160 Q 100 140, 200 120 T 400 60 T 600 80 T 800 40 L 800 200 L 0 200 Z" fill="rgba(16, 64, 101, 0.08)"></path>
+<!-- Main Line -->
+<path d="M0 160 Q 100 140, 200 120 T 400 60 T 600 80 T 800 40" fill="none" stroke="#104065" stroke-linecap="round" stroke-width="4"></path>
+<!-- Secondary Line (Dashed) -->
+<path d="M0 180 Q 100 170, 200 150 T 400 110 T 600 120 T 800 90" fill="none" stroke="#d1d5db" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-xs font-bold text-[#647887]">Week 1</span>
+<span class="text-xs font-bold text-[#647887]">Week 2</span>
+<span class="text-xs font-bold text-[#647887]">Week 3</span>
+<span class="text-xs font-bold text-[#647887]">Week 4</span>
+</div>
+</div>
+<!-- Secondary KPI Stack -->
+<div class="flex flex-col gap-6">
+<div class="bg-primary text-white rounded-xl p-6 shadow-xl relative overflow-hidden flex-1">
+<div class="relative z-10">
+<p class="text-white/70 text-sm font-medium">Avg. Time-to-Hire</p>
+<h4 class="text-3xl font-bold mt-1">18 Days</h4>
+<p class="text-red-300 text-xs font-bold mt-2 flex items-center">-3 days vs avg</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-9xl">avg_time</span>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dce1e5] dark:border-[#2d3a44] shadow-sm flex-1">
+<p class="text-[#647887] dark:text-gray-400 text-sm font-medium">Screening Rate</p>
+<h4 class="text-3xl font-bold mt-1 text-primary dark:text-accent-gold">68.2%</h4>
+<div class="w-full bg-gray-100 dark:bg-gray-800 h-2 rounded-full mt-4 overflow-hidden">
+<div class="bg-accent-gold h-full w-[68%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Widgets Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Sources Widget -->
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dce1e5] dark:border-[#2d3a44] shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-sm uppercase tracking-wider text-gray-500">Sources Distribution</h3>
+<span class="material-symbols-outlined text-gray-400 text-sm">info</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative size-28 shrink-0">
+<!-- SVG Donut Chart Placeholder -->
+<svg class="size-full" viewbox="0 0 36 36">
+<path class="stroke-gray-100 dark:stroke-gray-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="4"></path>
+<path class="stroke-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="45, 100" stroke-linecap="round" stroke-width="4"></path>
+<path class="stroke-accent-gold" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="30, 100" stroke-dashoffset="-45" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold">12</span>
+<span class="text-[10px] text-gray-400 font-bold uppercase">Sources</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-full">
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><div class="size-2 rounded-full bg-primary"></div> LinkedIn</span>
+<span class="font-bold">45%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><div class="size-2 rounded-full bg-accent-gold"></div> Referrals</span>
+<span class="font-bold">30%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><div class="size-2 rounded-full bg-gray-300"></div> Indeed</span>
+<span class="font-bold">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Conversion Funnel -->
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dce1e5] dark:border-[#2d3a44] shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-sm uppercase tracking-wider text-gray-500">Conversion Funnel</h3>
+<span class="material-symbols-outlined text-gray-400 text-sm">filter_alt</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-3">
+<div class="w-full bg-primary/10 rounded h-10 flex items-center px-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary w-full opacity-100"></div>
+<span class="text-xs font-bold text-white relative z-10">Applied</span>
+<span class="ml-auto text-xs font-bold text-white relative z-10">100%</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-primary/10 rounded h-10 flex items-center px-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary w-[68%]"></div>
+<span class="text-xs font-bold text-primary dark:text-white relative z-10">Screening</span>
+<span class="ml-auto text-xs font-bold text-primary dark:text-white relative z-10">68%</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-primary/10 rounded h-10 flex items-center px-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary w-[32%]"></div>
+<span class="text-xs font-bold text-primary dark:text-white relative z-10">Interview</span>
+<span class="ml-auto text-xs font-bold text-primary dark:text-white relative z-10">32%</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-primary/10 rounded h-10 flex items-center px-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-accent-gold w-[8%]"></div>
+<span class="text-xs font-bold text-primary dark:text-white relative z-10">Hired</span>
+<span class="ml-auto text-xs font-bold text-primary dark:text-white relative z-10">8%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Temps Moyen (Bar Chart) -->
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dce1e5] dark:border-[#2d3a44] shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-sm uppercase tracking-wider text-gray-500">Duration per Phase</h3>
+<span class="material-symbols-outlined text-gray-400 text-sm">equalizer</span>
+</div>
+<div class="flex h-40 items-end justify-between gap-2">
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="bg-primary/20 group-hover:bg-primary/40 transition-colors w-full rounded-t-lg h-[40%]"></div>
+<span class="text-[10px] font-bold text-gray-500 text-center leading-none">Screen</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="bg-primary/20 group-hover:bg-primary/40 transition-colors w-full rounded-t-lg h-[80%]"></div>
+<span class="text-[10px] font-bold text-gray-500 text-center leading-none">Interv</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="bg-accent-gold w-full rounded-t-lg h-[100%]"></div>
+<span class="text-[10px] font-bold text-gray-500 text-center leading-none">Decision</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="bg-primary/20 group-hover:bg-primary/40 transition-colors w-full rounded-t-lg h-[60%]"></div>
+<span class="text-[10px] font-bold text-gray-500 text-center leading-none">Offer</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Offres Table -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#dce1e5] dark:border-[#2d3a44] overflow-hidden shadow-sm">
+<div class="p-6 border-b border-[#dce1e5] dark:border-[#2d3a44] flex justify-between items-center bg-gray-50/50 dark:bg-gray-800/30">
+<h3 class="text-lg font-bold">Top Performing Jobs</h3>
+<button class="text-primary dark:text-accent-gold text-sm font-bold flex items-center gap-1">
+                        View all jobs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[#647887] dark:text-gray-400 text-[13px] font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Job Title</th>
+<th class="px-6 py-4">Department</th>
+<th class="px-6 py-4">Candidates</th>
+<th class="px-6 py-4 text-center">Avg Score</th>
+<th class="px-6 py-4 text-right">Conversion</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dce1e5] dark:divide-[#2d3a44]">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-primary dark:text-white group-hover:text-accent-gold transition-colors">Senior UI Designer</span>
+<span class="text-xs text-gray-400">ID: GAYA-4820</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">Design &amp; Product</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-cover" data-alt="Candidate avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCj5LaHaXmoTtz4-9nvppf92ZsLqSo_F9WIdLPLC40aJSs0kaZ8XXchQC52_Uz4E5KJnyAxe35e9tn06MJsBIXaCA_VRVF61QdyIK1wqGzFyHXo5n9wbltWgPCdELC6xgD_p6VFSxweKTKyKmnq4YWfNtur9ZEzYT31AHbBkQwTGVJp7pIDpXSKrTqgMBzXLEtUTI0aNOJdxQN_LvVJYstgWYxHD0_VRhl4GdEu-WpCAKcMR6ocLYODsSrLueRNfSCo2L0uXMHPTxrV");'></div>
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-cover" data-alt="Candidate avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUHJmRQ5otwG5jvLc9aUx7Kvy0hiFLS0NsfbT4hESw8GeI3oabXzxaLTNyx0SQnlVq47oyEP_W_zi3Vyd_jBglp7WjUbtZnYOacxSvocTIc5B6YDnC5Jpf09WUo6fYJRyMDr1lBrncap-55uboLbmEfFtf4uimq2s0hrOhYRv9ASMboF-ukZCqIMzFuShOLajfXHiBIcrjnEiGhyeZDupiSH9XLS7l7vYNiMzTeiN6OgGWVPTVJVYGSIi1CMzN0kSxmrM6YCyNzreW");'></div>
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-gray-100 flex items-center justify-center text-[10px] font-bold">+124</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center items-center gap-1 text-accent-gold">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="font-bold text-sm">88/100</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-green-600">4.8%</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-primary dark:text-white group-hover:text-accent-gold transition-colors">Backend Developer (Go)</span>
+<span class="text-xs text-gray-400">ID: GAYA-9231</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">Engineering</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-cover" data-alt="Candidate avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnDGoyXMxf4yT7ol2nX01DhN-I-hxMBSK_pN_5dZqEQxQqs3uDHM3f1sVNQqYXfvGevQ4EgROYxgwgS9UbYqOMF4x8OoLLD0mh5HIlz5EcMtMwF0cOGw5iTWyf51YYODkqnBwST73VeKlh9EE8qaMkoyqq_9sFmfKTsWcypxhTD_cH_e_dSGqlVUXtEJr1gpKiLB4ZrhJwplL9CvJD95qk-WLbT2D2JCe3DIgcdiewRAexHQUk_pHAG8fp60ReMUCpkXCwUNVetjwO");'></div>
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-gray-100 flex items-center justify-center text-[10px] font-bold">+86</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center items-center gap-1 text-accent-gold">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="font-bold text-sm">92/100</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-green-600">3.2%</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-primary dark:text-white group-hover:text-accent-gold transition-colors">Marketing Director</span>
+<span class="text-xs text-gray-400">ID: GAYA-3104</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">Growth</td>
+<td class="px-6 py-5">
+<div class="flex -space-x-2">
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-cover" data-alt="Candidate avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAQHm8oect_M8k9O5-ElBwbwLiAgPQmgCf3vdiVJWHKcA7buFGCOwOLt6ec2xaP7xftyV-W5_BBejMaJEHxLn3nVS8rAEShIuDOwU-K1IU2itz-hvl2JXSgmNL6NJICqNQQhMatBaNQ_OAiWctvO5rW9WPaRoqos42phnkvqKLsx1I7iVNr-bcVvGWeYIeWHX87J-PFMqu-S5ZzxPSTZgLrDKzSQgEO0E8TXjoK8B7vtuweH_NQdi_xdXiMzaQQNAcv_9sIGFfn5Mn");'></div>
+<div class="size-7 rounded-full border-2 border-white dark:border-gray-900 bg-gray-100 flex items-center justify-center text-[10px] font-bold">+45</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center items-center gap-1 text-accent-gold">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="font-bold text-sm">76/100</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-green-600">5.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-background-dark border-t border-[#dce1e5] dark:border-[#2d3a44] px-10 py-8">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<p class="text-sm font-bold text-primary dark:text-white">GAYA ATS © 2023</p>
+</div>
+<div class="flex gap-8">
+<a class="text-xs font-medium text-gray-500 hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary" href="#">Help Center</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary" href="#">API Reference</a>
+</div>
+<div class="flex gap-4">
+<button class="size-8 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined text-sm">language</span>
+</button>
+<button class="size-8 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-500" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-sm">dark_mode</span>
+</button>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

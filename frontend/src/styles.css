@@ -1,0 +1,33 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+body {
+  @apply font-sans;
+}
+h1, h2, h3, h4, .nav-text, .display-font {
+  font-family: 'Space Grotesk', sans-serif;
+}
+.active-nav {
+  background-color: rgba(212, 175, 55, 0.1);
+  border-right: 4px solid #D4AF37;
+  color: #D4AF37 !important;
+}
+.tab-active {
+  border-bottom: 2px solid #104064; /* primary-blue */
+  color: #104064;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

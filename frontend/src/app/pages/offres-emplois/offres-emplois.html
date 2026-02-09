@@ -1,0 +1,92 @@
+<div class="p-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-3xl font-bold text-primary-dark">Offres d'emploi</h2>
+        <p class="text-slate-500 mt-1 text-sm">Gérez vos recrutements et suivez vos candidats.</p>
+      </div>
+      <a routerLink="/creer-offre" class="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white shadow-lg hover:shadow-md transition-all">
+        <span class="material-symbols-outlined text-xl">add</span>
+        <span class="font-bold text-sm">Nouvelle offre</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4">
+      <a *ngFor="let job of jobs" [routerLink]="['/offre-details']" class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all block">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xl font-bold">{{ job.title }}</h3>
+            <div class="text-sm text-slate-500 mt-1">{{ job.location }} • {{ job.type }} • Publié le {{ job.posted }}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-bold">{{ job.candidates }}</div>
+            <div class="text-xs text-slate-500 uppercase">Candidats</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Offered</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">2</span>
+</div>
+<div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-emerald-500 rounded-full w-[10%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg">
+<span class="material-symbols-outlined text-primary-blue">info</span>
+<p class="text-xs text-primary-blue font-medium">Hiring velocity is 12% faster than average for similar roles.</p>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Hiring Team</h3>
+<button class="text-slate-400 hover:text-primary-blue transition-colors">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjvjCmR1OrIIlFPmvqGA8M6h6FT_fCYh_V8o8YuQEpxxMENlwolI79VLQNlagoevnmV31Qt9bFXXT8Hjrh69rdUGIYLKGReftJ7_bIeBZ0OfpoSIGeyT--gDqEhzzhvABk0Z7ATD4PF7Sm95D7xJjKY3CzIs6BJLiGk92vq02rExzumFLIhABWMxA-s9amtfGevDR4pOP_4LwzaMk7Q_5LmrnyUcr9ePVThjqDkW1XaStu02oAMYKDRcYRKVkZJWomcSXlXtMzar6m')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Jean Dupont</p>
+<p class="text-xs text-slate-500">Hiring Manager</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Owner</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFYOoeWN9j2eOMMfVmh3RBGYWBnRkzUCqnyop10dq-hMHjdM_1Tk7GZFOR8je5VrR5Vf3zbQbjWaPwK307tKmzaZESqDTms14gOASoqEgZ-gc1SnRaAiGzFSMGNaOhgmC5VdstSi1hldS50ZPoLgkJDH9ZS4HXhv8o8W8KVxXUGZBrIW1Qu5qqm2DobdSfzpq2PR0vPWtSvukUeSaTuFPgedaPzgZ1yrmn1OTy4opr0SI3Tvqmkp8f7mfbHFIcu2mSy3hmAxaa0R8Y')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Sarah Lemoine</p>
+<p class="text-xs text-slate-500">Tech Lead</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Reviewer</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX')"></div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Marcus Valerius</p>
+<p class="text-xs text-slate-500">Recruiter</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Admin</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+
+</body></html>

@@ -1,0 +1,16 @@
+<div class="p-8">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 dark:text-white mb-1">Paramètres</h1>
+      <p class="text-sm text-slate-500">Gérez votre profil et les paramètres de votre entreprise.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <a routerLink="./profile" routerLinkActive="text-primary font-bold" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Profil</a>
+      <a routerLink="./company" routerLinkActive="text-primary font-bold" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Entreprise</a>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <router-outlet></router-outlet>
+  </div>
+</div>

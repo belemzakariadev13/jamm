@@ -1,0 +1,21 @@
+.group:hover .group-hover\:text-primary {
+    color: #104065;
+}
+
+.group:hover .group-hover\:border-primary\/10 {
+    border-color: rgba(16, 64, 101, 0.1);
+}
+
+.group-hover\:scale-102:hover {
+    transform: scale(1.02);
+}
+
+/* Animations that were implicit in HTML */
+@keyframes pulse {
+    50% {
+        opacity: .5;
+    }
+}
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

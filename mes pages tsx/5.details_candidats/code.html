@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAYA ATS - Candidate Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#104065",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121a20",
+                        "surface-dark": "#1a2630",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for a cleaner look */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111517] dark:text-gray-100 font-display h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f3f4] dark:border-gray-800 bg-white dark:bg-surface-dark px-6 py-3 shrink-0 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#111517] dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">diamond</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">GAYA ATS</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-[#647887] flex border-none bg-[#f0f3f4] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111517] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f3f4] dark:bg-gray-800 focus:border-none h-full placeholder:text-[#647887] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal font-body" placeholder="Search candidates..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-6 hidden md:flex">
+<a class="text-[#111517] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Jobs</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Candidates</a>
+<a class="text-[#111517] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Analytics</a>
+</div>
+<div class="h-6 w-px bg-gray-200 dark:bg-gray-700 mx-2 hidden md:block"></div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-[#f0f3f4] dark:bg-gray-800 text-[#111517] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white dark:border-gray-700 shadow-sm" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDb_hA4XT8Dv2_ajgWWyAckbRANRUnCtrHaHuj7IrrjNXkjouKUaMhM7xlNnyfYrbi0dDt_CUhqdbCB_P-Imo_85k7dRdNKkRmGkF2BqyDAX40R-DPWIreodM4i6f_38pJL11QeB8-fVyN2YyGtDH2cImscBHKCLTL91_rvGJHwv_eTKCw0LRsXsoGobToL2VkyXyFp8eVjjJehMRPRhtspSYpLZAQW54nKj2GHXHWwWhC-cVrySdDwpcYr0KKUdiCw4UUYM-UFLs7s");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Split Layout -->
+<main class="flex flex-1 overflow-hidden relative">
+<!-- Left Pane: PDF Viewer (Hidden on mobile, visible on lg) -->
+<section class="hidden lg:flex w-1/2 flex-col bg-[#525659] relative border-r border-gray-300 dark:border-gray-700">
+<!-- PDF Toolbar -->
+<div class="h-12 bg-[#323639] flex items-center justify-between px-4 shadow-md shrink-0 z-10">
+<div class="text-gray-300 text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">description</span>
+                    Alice_Martin_CV_2024.pdf
+                </div>
+<div class="flex items-center gap-4 text-gray-400">
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-xl">remove</span></button>
+<span class="text-xs bg-black/30 px-2 py-1 rounded">100%</span>
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-xl">add</span></button>
+<div class="h-4 w-px bg-gray-600"></div>
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-xl">print</span></button>
+</div>
+</div>
+<!-- PDF Content Area -->
+<div class="flex-1 overflow-y-auto custom-scroll p-8 flex justify-center bg-[#525659]">
+<!-- Simulated PDF Page -->
+<div class="w-full max-w-[700px] min-h-[1000px] bg-white shadow-2xl relative">
+<img class="w-full h-full object-cover opacity-90" data-alt="Blurred image representing a dense text document or resume" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_qL5Q1K1moDbRh4BKS5S4wE_UiV3iEDb60sYxq98kpSGJRWv1amL1t7S6821d1RWFMvgDrsjqXTP5JGMVLcS_YKYndkCeZ95KpBIX_QbmcmdOT_LUebxyEowvcRoM6ntifnZsyq7qlolSsjS1WcYKDdP4uvbMRBjYPLXqP6Z-H78HL8Qe9Lj_FvDA35HuydkzUa4VViSZfjTF1Oa1f41v49utAWJnR5ug1ZP1VDTkGq0YBhVAaqC_pAd4CSpZssp4AzbyhJzxM741"/>
+<!-- Overlay to make it look like a document -->
+<div class="absolute inset-0 bg-white/20 pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Candidate Intelligence -->
+<section class="w-full lg:w-1/2 flex flex-col bg-white dark:bg-background-dark overflow-hidden">
+<!-- Candidate Header & Actions (Sticky) -->
+<div class="border-b border-gray-100 dark:border-gray-800 bg-white/95 dark:bg-background-dark/95 backdrop-blur-sm z-10 px-6 py-4 shrink-0">
+<div class="flex flex-col gap-4">
+<!-- Breadcrumbs & Status -->
+<div class="flex items-center justify-between">
+<div class="flex flex-wrap items-center gap-2 text-sm">
+<a class="text-[#647887] font-medium hover:text-primary transition-colors" href="#">Jobs</a>
+<span class="text-[#647887] material-symbols-outlined text-sm">chevron_right</span>
+<a class="text-[#647887] font-medium hover:text-primary transition-colors" href="#">Senior React Developer</a>
+<span class="text-[#647887] material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold">Alice Martin</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold uppercase tracking-wide">
+                            Active
+                        </span>
+</div>
+<!-- Main Action Row -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-14 border-2 border-white dark:border-gray-700 shadow-md" data-alt="Candidate portrait photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlu68MjF1ixqIqAE0D2F2ln1On3mbqGxfT_tgi0FBCjXEqisii7M17Akhm3-COP4SJ_XRZWujGrWgdv8lt7ujgPYXawH5klZdn13EyfGWmuh_zTDNvpIHJX9XGgShRqcI0XWAtp8vDujU60MnrhlFGO-i-7ggyw89jUB2DoIU5IBy9htfZL5dZTzjmvD2g7tUODfjTEifs294VZtxF2TFh99p8an4t-DhkP0iCmyMBM5sj_2-_-x13__YmtWcfBZUYsXqSci8gX8p_");'></div>
+<div>
+<h1 class="text-[#111517] dark:text-white text-2xl font-bold leading-tight">Alice Martin</h1>
+<div class="flex items-center gap-2 text-[#647887] dark:text-gray-400 text-sm mt-1">
+<span class="material-symbols-outlined text-base">location_on</span> Paris, France
+                                     <span class="mx-1">•</span>
+<span class="material-symbols-outlined text-base">schedule</span> Applied 2 days ago
+                                 </div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all text-sm font-bold shadow-sm" title="Reject Candidate">
+<span class="material-symbols-outlined mr-2 text-lg">close</span>
+<span class="hidden sm:inline">Rejeter</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 border border-gray-300 dark:border-gray-600 text-primary dark:text-blue-300 bg-white dark:bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition-all text-sm font-bold shadow-sm">
+<span class="material-symbols-outlined mr-2 text-lg">calendar_month</span>
+<span class="hidden sm:inline">Entretien</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-5 bg-primary hover:bg-[#0d3350] text-white transition-all text-sm font-bold shadow-md shadow-blue-900/20">
+<span class="material-symbols-outlined mr-2 text-lg">check</span>
+<span class="hidden sm:inline">Approuver</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scroll p-6">
+<div class="max-w-4xl mx-auto flex flex-col gap-6">
+<!-- AI Intelligence Card -->
+<div class="rounded-xl border border-blue-100 dark:border-blue-900 bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/30 dark:to-background-dark p-6 shadow-sm relative overflow-hidden group">
+<!-- Decorative background element -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-200/50 dark:bg-blue-600/20 rounded-full blur-3xl group-hover:bg-blue-300/50 transition-colors duration-700"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary dark:text-blue-300">auto_awesome</span>
+<h3 class="text-sm font-bold text-primary dark:text-blue-300 uppercase tracking-wider">GAYA AI Analysis</h3>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<!-- Score -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="relative size-24">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+<!-- Background Circle -->
+<path class="text-blue-100 dark:text-blue-900" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<!-- Progress Circle -->
+<path class="text-primary dark:text-blue-400 drop-shadow-md" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="92, 100" stroke-width="3"></path>
+</svg>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+<span class="text-2xl font-bold text-primary dark:text-white">92%</span>
+</div>
+</div>
+<span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Match Score</span>
+</div>
+<!-- Analysis Content -->
+<div class="flex-1 space-y-4">
+<div class="p-4 bg-white/80 dark:bg-surface-dark/80 rounded-lg border border-blue-100 dark:border-blue-800 backdrop-blur-sm">
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-body">
+<span class="font-bold text-primary dark:text-blue-300">Strong Contender.</span> Alice shows strong tenure in Fintech (4+ years). Her GitHub activity suggests deep expertise in state management and performance optimization. Previous experience at TechFlow aligns perfectly with our stack.
+                                    </p>
+</div>
+<!-- Skill Chips -->
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800">
+<span class="material-symbols-outlined text-base">verified</span>
+<span class="text-sm font-bold">React Expert (95%)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+<span class="text-sm font-medium">TypeScript (90%)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+<span class="text-sm font-medium">Node.js (85%)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+<span class="text-sm font-medium">GraphQL (82%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact & Links -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Contact Information</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+<div class="size-8 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined text-lg">mail</span>
+</div>
+<span class="font-medium text-gray-900 dark:text-gray-200">alice.martin@example.com</span>
+</li>
+<li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+<div class="size-8 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined text-lg">call</span>
+</div>
+<span class="font-medium text-gray-900 dark:text-gray-200">+33 6 12 34 56 78</span>
+</li>
+</ul>
+</div>
+<div class="p-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Professional Links</h4>
+<div class="flex flex-col gap-2">
+<a class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-[#0077b5] transition-colors">public</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">LinkedIn Profile</span>
+</div>
+<span class="material-symbols-outlined text-gray-300 text-sm">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors">code</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">GitHub / Portfolio</span>
+</div>
+<span class="material-symbols-outlined text-gray-300 text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Historique & Notes -->
+<div class="flex flex-col gap-4 mt-2">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-[#111517] dark:text-white">Historique &amp; Notes</h3>
+<button class="text-primary text-sm font-medium hover:underline">View Full Log</button>
+</div>
+<div class="relative pl-4 border-l-2 border-gray-100 dark:border-gray-800 space-y-8 ml-2">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 bg-white dark:bg-background-dark p-1">
+<div class="size-2.5 rounded-full bg-primary ring-4 ring-blue-50 dark:ring-blue-900/20"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-sm font-bold text-gray-900 dark:text-white">AI Analysis Completed</span>
+<span class="text-xs text-gray-500">Today, 10:23 AM</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400 font-body">Automated screening completed with a score of 92%.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 bg-white dark:bg-background-dark p-1">
+<div class="size-2.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-sm font-bold text-gray-900 dark:text-white">Application Received</span>
+<span class="text-xs text-gray-500">Yesterday, 4:15 PM</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400 font-body">Applicant submitted via LinkedIn Easy Apply.</p>
+</div>
+</div>
+</div>
+<!-- Add Note Section -->
+<div class="mt-4 bg-[#f0f3f4] dark:bg-surface-dark p-4 rounded-xl">
+<label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Add Internal Note</label>
+<div class="relative">
+<textarea class="w-full bg-white dark:bg-background-dark border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-gray-400 resize-none font-body" placeholder="Write a note for the hiring team... @mention to notify" rows="3"></textarea>
+<div class="absolute bottom-2 right-2 flex items-center gap-2">
+<button class="p-1.5 text-gray-400 hover:text-primary transition-colors rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-lg">attach_file</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-md hover:bg-[#0d3350] transition-colors">
+                                        Post Note
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Extra space at bottom for scrolling -->
+<div class="h-10"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

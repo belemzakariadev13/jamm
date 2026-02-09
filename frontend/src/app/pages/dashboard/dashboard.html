@@ -1,0 +1,233 @@
+<!-- Dashboard Body -->
+<div class="p-10 space-y-8">
+    <!-- KPI Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a routerLink="/candidats" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all cursor-pointer">
+            <div class="flex justify-between items-start mb-4">
+                <span class="p-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg material-symbols-outlined group-hover:scale-110 transition-transform">assignment</span>
+                <span class="text-green-500 text-xs font-bold flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">+12% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">Total Candidatures</p>
+            <h3 class="kpi-val text-3xl font-bold text-slate-900 dark:text-white mt-1">128</h3>
+        </a>
+        <a routerLink="/candidats" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all cursor-pointer">
+            <div class="flex justify-between items-start mb-4">
+                <span class="p-2 bg-purple-50 dark:bg-purple-900/20 text-purple-600 rounded-lg material-symbols-outlined group-hover:scale-110 transition-transform">new_releases</span>
+                <span class="text-green-500 text-xs font-bold flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">+5% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">Nouveaux cette semaine</p>
+            <h3 class="kpi-val text-3xl font-bold text-slate-900 dark:text-white mt-1">24</h3>
+        </a>
+        <a routerLink="/analytics" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all cursor-pointer">
+            <div class="flex justify-between items-start mb-4">
+                <span class="p-2 bg-accent-gold/10 text-accent-gold rounded-lg material-symbols-outlined group-hover:scale-110 transition-transform">psychology</span>
+                <span class="text-red-500 text-xs font-bold flex items-center gap-1 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-full">-2% <span class="material-symbols-outlined text-[14px]">trending_down</span></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">Score IA moyen</p>
+            <div class="flex items-center gap-2 mt-1">
+                <h3 class="kpi-val text-3xl font-bold text-slate-900 dark:text-white">85%</h3>
+                <div class="w-2 h-2 rounded-full bg-accent-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"></div>
+            </div>
+        </a>
+        <a routerLink="/pipeline" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all cursor-pointer">
+            <div class="flex justify-between items-start mb-4">
+                <span class="p-2 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-lg material-symbols-outlined group-hover:scale-110 transition-transform">calendar_today</span>
+                <span class="text-green-500 text-xs font-bold flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">+8% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">Entretiens prévus</p>
+            <h3 class="kpi-val text-3xl font-bold text-slate-900 dark:text-white mt-1">12</h3>
+        </a>
+    </section>
+    <!-- Main Analytics Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <!-- Application Trends Chart -->
+        <div class="xl:col-span-2 bg-white dark:bg-slate-900 rounded-lg border border-card-border dark:border-slate-800 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tendances des candidatures</h3>
+                    <p class="text-sm text-slate-500">Volume quotidien des 30 derniers jours</p>
+                </div>
+                <select class="bg-slate-50 dark:bg-slate-800 border-none text-xs font-bold rounded-lg focus:ring-0">
+                    <option>30 derniers jours</option>
+                    <option>3 derniers mois</option>
+                </select>
+            </div>
+            <div class="h-64 w-full mt-4">
+                <svg class="w-full h-full overflow-visible" viewbox="0 0 800 200">
+                    <!-- Chart Area -->
+                    <defs>
+                        <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#104065" stop-opacity="0.2"></stop>
+                            <stop offset="100%" stop-color="#104065" stop-opacity="0"></stop>
+                        </lineargradient>
+                    </defs>
+                    <!-- Grid lines -->
+                    <line class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="1" x1="0" x2="800" y1="0" y2="0"></line>
+                    <line class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+                    <line class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+                    <line class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+                    <line class="text-slate-100 dark:text-slate-800" stroke="currentColor" stroke-width="1" x1="0" x2="800" y1="200" y2="200"></line>
+                    <!-- Path -->
+                    <path d="M0,150 Q50,140 100,160 T200,100 T300,120 T400,40 T500,80 T600,30 T700,60 T800,20" fill="none" stroke="#104065" stroke-linecap="round" stroke-width="3"></path>
+                    <path d="M0,150 Q50,140 100,160 T200,100 T300,120 T400,40 T500,80 T600,30 T700,60 T800,20 V200 H0 Z" fill="url(#chartGradient)"></path>
+                    <!-- Active point -->
+                    <circle cx="600" cy="30" fill="#D4AF37" r="6" stroke="white" stroke-width="2"></circle>
+                </svg>
+                <div class="flex justify-between mt-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span>Jour 1</span>
+                    <span>Jour 10</span>
+                    <span>Jour 20</span>
+                    <span>Jour 30</span>
+                </div>
+            </div>
+        </div>
+        <!-- Status Donut Chart -->
+        <a routerLink="/pipeline" class="bg-white dark:bg-slate-900 rounded-lg border border-card-border dark:border-slate-800 shadow-sm p-6 flex flex-col group cursor-pointer hover:shadow-md transition-shadow">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 group-hover:text-primary transition-colors">Répartition par statut</h3>
+            <div class="flex-1 flex items-center justify-center relative">
+                <svg class="w-48 h-48 -rotate-90">
+                    <circle class="text-slate-100 dark:text-slate-800" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="20"></circle>
+                    <circle cx="96" cy="96" fill="transparent" r="80" stroke="#104065" stroke-dasharray="502" stroke-dashoffset="150" stroke-linecap="round" stroke-width="20"></circle>
+                    <circle cx="96" cy="96" fill="transparent" r="80" stroke="#D4AF37" stroke-dasharray="502" stroke-dashoffset="400" stroke-linecap="round" stroke-width="20"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-2xl font-bold text-slate-900 dark:text-white">128</span>
+                    <span class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Candidats</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-primary"></div>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">Sourcing (45)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-accent-gold"></div>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">Qualification (32)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">Entretien (28)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">Proposition (23)</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <!-- Bottom Section: Candidates & Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Recent Candidates List -->
+        <div class="bg-white dark:bg-slate-900 rounded-lg border border-card-border dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-card-border dark:border-slate-800 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">5 derniers candidats</h3>
+                <a routerLink="/candidats" class="text-primary text-sm font-bold hover:underline cursor-pointer">Tout voir</a>
+            </div>
+            <div class="divide-y divide-card-border dark:divide-slate-800">
+                <!-- Candidate Item -->
+                <div class="p-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="Candidate profile Sarah L." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFYOoeWN9j2eOMMfVmh3RBGYWBnRkzUCqnyop10dq-hMHjdM_1Tk7GZFOR8je5VrR5Vf3zbQbjWaPwK307tKmzaZESqDTms14gOASoqEgZ-gc1SnRaAiGzFSMGNaOhgmC5VdstSi1hldS50ZPoLgkJDH9ZS4HXhv8o8W8KVxXUGZBrIW1Qu5qqm2DobdSfzpq2PR0vPWtSvukUeSaTuFPgedaPzgZ1yrmn1OTy4opr0SI3Tvqmkp8f7mfbHFIcu2mSy3hmAxaa0R8Y')"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Sarah Lemoine</p>
+                            <p class="text-sm text-slate-500">Senior UX Designer</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <div class="inline-flex items-center gap-1 px-3 py-1 bg-accent-gold/10 text-accent-gold rounded-full text-xs font-bold border border-accent-gold/20">
+                                <span class="material-symbols-outlined text-sm">bolt</span>
+                                94% IA Match
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">Étape Qualification</p>
+                        </div>
+                        <button class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                            <span class="material-symbols-outlined text-slate-400">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Candidate Item -->
+                <div class="p-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="Candidate profile Marcus V." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX')"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Marcus Valerius</p>
+                            <p class="text-sm text-slate-500">Product Manager</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <div class="inline-flex items-center gap-1 px-3 py-1 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700">
+                                <span class="material-symbols-outlined text-sm">bolt</span>
+                                89% IA Match
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">Étape Entretien</p>
+                        </div>
+                        <button class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                            <span class="material-symbols-outlined text-slate-400">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Candidate Item -->
+                <div class="p-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-cover bg-center" data-alt="Candidate profile Elena G." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAq7qn-R3Ne1hCBkdQt7_CH1l39k5eACPf4lqYRMA9omLC0ighyU1VnIYG0ptQDVYITfmncqyEc5CI2GHJdcL9j9mTxoMo-MpDs32IZkkgUASnFsnDik7OTx8G8Jfl-QFlG2VjH5F94T1Zi3s2Tw40FeWOvbsVTpZAARUxvRboN635Xr3XT7HAod7-GJb3iSY-2WQqT0iVnIlpzK7Oqq3gfTR0PkOZglAG9dTUU8FVhnz0Jptqw2WG4pdSldqh592Hwp2za9gbzD0c')"></div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Elena Garret</p>
+                            <p class="text-sm text-slate-500">Lead Dev Ops</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <div class="inline-flex items-center gap-1 px-3 py-1 bg-accent-gold/10 text-accent-gold rounded-full text-xs font-bold border border-accent-gold/20">
+                                <span class="material-symbols-outlined text-sm">bolt</span>
+                                92% IA Match
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">Étape Sourcing</p>
+                        </div>
+                        <button class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                            <span class="material-symbols-outlined text-slate-400">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Recent Activity Timeline -->
+        <div class="bg-white dark:bg-slate-900 rounded-lg border border-card-border dark:border-slate-800 shadow-sm p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Activité récente</h3>
+            <div class="space-y-6 relative before:absolute before:inset-0 before:left-4 before:h-full before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
+                <div class="relative pl-10">
+                    <div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 border-2 border-white dark:border-slate-900 z-10">
+                        <span class="material-symbols-outlined text-[16px]">mail</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">Proposition envoyée à Sarah Lemoine</p>
+                    <p class="text-xs text-slate-500 mt-1">Hier à 16:32 • Par Jean Dupont</p>
+                </div>
+                <div class="relative pl-10">
+                    <div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 border-2 border-white dark:border-slate-900 z-10">
+                        <span class="material-symbols-outlined text-[16px]">event_available</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">Entretien prévu avec Tech Lead</p>
+                    <p class="text-xs text-slate-500 mt-1">Il y a 2 heures • Automatisé par GAYA AI</p>
+                </div>
+                <div class="relative pl-10">
+                    <div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 border-2 border-white dark:border-slate-900 z-10">
+                        <span class="material-symbols-outlined text-[16px]">person_add</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">5 nouvelles candidatures pour Product Manager</p>
+                    <p class="text-xs text-slate-500 mt-1">Il y a 5 heures • Acquisition de talents</p>
+                </div>
+                <div class="relative pl-10">
+                    <div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-accent-gold/10 flex items-center justify-center text-accent-gold border-2 border-white dark:border-slate-900 z-10">
+                        <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">Score IA calculé pour Elena G.</p>
+                    <p class="text-xs text-slate-500 mt-1">24 Oct • Score: 92/100</p>
+                </div>
+            </div>
+            <a routerLink="/analytics" class="block w-full text-center mt-8 py-3 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
+                Voir l'historique complet
+            </a>
+        </div>
+    </div>
+</div>

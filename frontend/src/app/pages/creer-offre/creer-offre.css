@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* Component-specific tweaks */
+.font-body { font-family: 'DM Sans', sans-serif; }
+.font-display { font-family: 'Space Grotesk', sans-serif; }

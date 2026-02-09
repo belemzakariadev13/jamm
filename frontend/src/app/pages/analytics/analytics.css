@@ -1,0 +1,9 @@
+:host {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.chart-gradient-blue {
+    background: linear-gradient(180deg, rgba(16, 64, 101, 0.15) 0%, rgba(16, 64, 101, 0) 100%);
+}

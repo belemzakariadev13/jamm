@@ -1,0 +1,125 @@
+<div class="p-10 space-y-8">
+    <!-- Page Title -->
+    <div class="mb-10">
+    <h1 class="text-3xl font-bold text-navy-custom dark:text-white mb-2">Création d'offre</h1>
+    <p class="text-slate-500 font-body">Remplissez les informations essentielles pour publier votre nouvelle opportunité.</p>
+    </div>
+    <!-- Stepper Component -->
+    <div class="mb-12">
+    <div class="flex items-center justify-between relative">
+        <!-- Line Background -->
+        <div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-200 dark:bg-slate-800 -translate-y-1/2 z-0"></div>
+        <!-- Step 1: Active -->
+        <div class="relative z-10 flex flex-col items-center gap-3 group">
+        <div class="size-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20 font-bold">1</div>
+        <span class="text-sm font-bold text-primary bg-background-light dark:bg-background-dark px-2">Infos Générales</span>
+        </div>
+        <!-- Step 2: Inactive -->
+        <div class="relative z-10 flex flex-col items-center gap-3 group">
+        <div class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 flex items-center justify-center font-bold">2</div>
+        <span class="text-sm font-medium text-slate-400 bg-background-light dark:bg-background-dark px-2">Critères IA</span>
+        </div>
+        <!-- Step 3: Inactive -->
+        <div class="relative z-10 flex flex-col items-center gap-3 group">
+        <div class="size-10 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 flex items-center justify-center font-bold">3</div>
+        <span class="text-sm font-medium text-slate-400 bg-background-light dark:bg-background-dark px-2">Configuration</span>
+        </div>
+    </div>
+    </div>
+    <!-- Form Card -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden transition-all">
+    <div class="p-8 space-y-8">
+        <!-- Field: Job Title -->
+        <div class="space-y-2">
+        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200" for="job-title">
+            Intitulé de l'offre
+        </label>
+        <input class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text"/>
+        </div>
+        <!-- Field: Recruitment Email -->
+        <div class="space-y-2">
+        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200" for="recruit-email">
+            Email de recrutement
+        </label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+            <input class="font-body w-full pl-11 pr-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="recruit-email" placeholder="recrutement@gaya.com" type="email"/>
+        </div>
+        <p class="text-xs text-slate-500 font-body italic">L'adresse qui recevra les notifications de candidature et les rapports IA.</p>
+        </div>
+        <!-- Field: Rich Text Editor Mockup -->
+        <div class="space-y-2">
+        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200">
+            Description de l'offre
+        </label>
+        <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden flex flex-col focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+            <!-- Toolbar -->
+            <div class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 p-2 flex flex-wrap gap-1">
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">format_bold</span>
+            </button>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">format_italic</span>
+            </button>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">format_underlined</span>
+            </button>
+            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1 self-center"></div>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">format_list_bulleted</span>
+            </button>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">format_list_numbered</span>
+            </button>
+            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1 self-center"></div>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">link</span>
+            </button>
+            <button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors text-slate-600 dark:text-slate-300">
+                <span class="material-symbols-outlined text-lg">image</span>
+            </button>
+            </div>
+            <!-- Content Area -->
+            <textarea class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..."></textarea>
+        </div>
+        </div>
+    </div>
+    </div>
+    <!-- Action Buttons Footer -->
+    <div class="bg-slate-50 dark:bg-slate-800/30 px-8 py-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+    <button class="px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+        Annuler
+    </button>
+    <div class="flex items-center gap-3">
+        <button class="bg-navy-custom hover:bg-navy-custom/90 text-white px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-navy-custom/20 transition-all">
+        Suivant
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </button>
+    </div>
+    </div>
+    <!-- Quick Tips Sidebar Mockup (Floating info) -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-primary/5 border border-primary/10 rounded-xl p-5 flex gap-4">
+        <div class="text-primary">
+        <span class="material-symbols-outlined">lightbulb</span>
+        </div>
+        <div>
+        <h4 class="font-bold text-sm text-navy-custom dark:text-primary mb-1">Conseil d'expert</h4>
+        <p class="text-xs font-body text-slate-600 dark:text-slate-400 leading-relaxed">
+            Un intitulé clair et précis augmente le taux de clics de 25%. Évitez les termes trop originaux comme "Design Guru".
+        </p>
+        </div>
+    </div>
+    <div class="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 rounded-xl p-5 flex gap-4">
+        <div class="text-amber-500">
+        <span class="material-symbols-outlined">magic_button</span>
+        </div>
+        <div>
+        <h4 class="font-bold text-sm text-amber-700 dark:text-amber-500 mb-1">IA Recruteur</h4>
+        <p class="text-xs font-body text-slate-600 dark:text-slate-400 leading-relaxed">
+            À l'étape suivante, notre IA analysera votre description pour générer automatiquement les critères de sélection idéaux.
+        </p>
+        </div>
+    </div>
+    </div>
+</div>

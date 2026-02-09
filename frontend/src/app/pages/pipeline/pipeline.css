@@ -1,0 +1,20 @@
+.kanban-column {
+    min-width: 320px;
+    max-width: 320px;
+}
+.custom-scrollbar::-webkit-scrollbar {
+    height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #dce1e5;
+    border-radius: 10px;
+}
+
+:host {
+    display: block;
+    height: 100%;
+    width: 100%;
+}

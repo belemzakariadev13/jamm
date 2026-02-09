@@ -1,0 +1,335 @@
+<div class="flex w-full h-[calc(100vh-80px)] overflow-hidden relative">
+    <!-- Sidebar Filters -->
+    <aside class="w-72 hidden lg:flex flex-col border-r border-card-border dark:border-slate-800 bg-white dark:bg-slate-900 p-6 gap-8 overflow-y-auto h-full">
+        <div>
+            <h3 class="text-slate-900 dark:text-white text-lg font-bold mb-5 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">filter_list</span>
+                Filters
+            </h3>
+            <!-- GAYA Score Slider -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="text-slate-900 dark:text-slate-200 text-sm font-bold">GAYA Score</label>
+                    <span class="text-primary text-xs font-bold bg-background-light px-2 py-1 rounded">70% - 100%</span>
+                </div>
+                <div class="relative h-2 bg-gray-200 rounded-full">
+                    <div class="absolute h-full bg-primary rounded-full left-[20%] right-0"></div>
+                    <div class="absolute -top-1.5 left-[20%] size-5 bg-white border-2 border-primary rounded-full shadow cursor-pointer"></div>
+                    <div class="absolute -top-1.5 right-0 size-5 bg-white border-2 border-primary rounded-full shadow cursor-pointer"></div>
+                </div>
+            </div>
+            <!-- Experience Level -->
+            <div class="mb-8">
+                <label class="text-slate-900 dark:text-slate-200 text-sm font-bold mb-3 block">Experience</label>
+                <div class="space-y-3">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input checked="" class="size-5 rounded border-2 border-slate-300 text-primary focus:ring-0 focus:ring-offset-0 transition-colors" type="checkbox"/>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Senior (5+ yrs)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input class="size-5 rounded border-2 border-slate-300 text-primary focus:ring-0 focus:ring-offset-0 transition-colors" type="checkbox"/>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Mid-Level (2-5 yrs)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input class="size-5 rounded border-2 border-slate-300 text-primary focus:ring-0 focus:ring-offset-0 transition-colors" type="checkbox"/>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Junior (0-2 yrs)</span>
+                    </label>
+                </div>
+            </div>
+            <!-- Skills Tag Cloud -->
+            <div class="mb-8">
+                <label class="text-slate-900 dark:text-slate-200 text-sm font-bold mb-3 block">Skills</label>
+                <div class="flex flex-wrap gap-2">
+                    <button class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-bold border border-primary/20 hover:bg-primary/20 transition-colors">React</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-gray-600 text-xs font-bold hover:border-primary hover:text-primary transition-colors">Node.js</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-gray-600 text-xs font-bold hover:border-primary hover:text-primary transition-colors">Python</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-gray-600 text-xs font-bold hover:border-primary hover:text-primary transition-colors">Figma</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-gray-600 text-xs font-bold hover:border-primary hover:text-primary transition-colors">AWS</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-gray-600 text-xs font-bold hover:border-primary hover:text-primary transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">add</span> More
+                    </button>
+                </div>
+            </div>
+            <!-- Status -->
+            <div>
+                <label class="text-slate-900 dark:text-slate-200 text-sm font-bold mb-3 block">Status</label>
+                <div class="space-y-3">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="size-2 rounded-full bg-green-500"></div>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">New Application</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="size-2 rounded-full bg-yellow-500"></div>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Interviewing</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="size-2 rounded-full bg-blue-500"></div>
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-400 group-hover:text-primary transition-colors">Offer Sent</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-auto pt-6 border-t border-card-border dark:border-slate-800">
+            <button class="w-full py-2 text-sm font-bold text-gray-500 hover:text-primary transition-colors">Reset All Filters</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6 lg:p-10 overflow-y-auto h-full">
+        <!-- Content Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-slate-900 dark:text-white text-[32px] font-bold leading-tight tracking-tight">Talent Pool</h1>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Found <span class="font-bold text-primary dark:text-white">124 candidates</span> matching your criteria</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="hidden md:flex items-center justify-center rounded-xl h-10 px-5 bg-primary hover:bg-[#0c304d] transition-colors text-white text-sm font-bold shadow-soft">
+                    <span class="mr-2 material-symbols-outlined text-[18px]">upload_file</span>
+                    <span class="truncate">Upload CVs</span>
+                </button>
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-card-border dark:border-slate-800">
+                    <span class="text-sm text-gray-500 font-medium">Sort by:</span>
+                    <select class="bg-transparent border-none text-sm font-bold text-slate-900 dark:text-white p-0 pr-6 focus:ring-0 cursor-pointer">
+                        <option>Best Match</option>
+                        <option>Newest First</option>
+                        <option>Experience</option>
+                    </select>
+                </div>
+                <button class="lg:hidden flex size-10 items-center justify-center rounded-xl bg-white border border-card-border dark:border-slate-800 text-slate-900">
+                    <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                </button>
+            </div>
+        </div>
+        <!-- Chips Row -->
+        <div class="flex gap-3 mb-8 overflow-x-auto pb-2 hide-scrollbar">
+            <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-white pl-3 pr-4 shadow-sm cursor-pointer hover:bg-[#0c304d] transition-colors">
+                <span class="material-symbols-outlined text-[18px]">group</span>
+                <p class="text-sm font-bold leading-normal">All Candidates</p>
+            </div>
+            <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white border border-card-border dark:bg-slate-900 dark:border-slate-800 pl-3 pr-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-gray-500">code</span>
+                <p class="text-slate-900 dark:text-gray-300 text-sm font-medium leading-normal">Engineering</p>
+            </div>
+            <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white border border-card-border dark:bg-slate-900 dark:border-slate-800 pl-3 pr-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-gray-500">brush</span>
+                <p class="text-slate-900 dark:text-gray-300 text-sm font-medium leading-normal">Design</p>
+            </div>
+            <div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white border border-card-border dark:bg-slate-900 dark:border-slate-800 pl-3 pr-4 cursor-pointer hover:bg-gray-50 transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-gray-500">campaign</span>
+                <p class="text-slate-900 dark:text-gray-300 text-sm font-medium leading-normal">Marketing</p>
+            </div>
+        </div>
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 92%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">92<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
+                        <img class="w-full h-full object-cover" data-alt="Alice Martin headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs2dc2M80JvKaPfFqlSn46Q_nwFa3b9BQ-sQpAMxSmFO2hpLYph632bjIG7FqMskrnXXL3VsAU6ECTpuOAR_sbQsrER_wT1ZbyXzj7XS-XdVWCaPUYOtSYICq6JH5e9UYVjoBvmYGv1Boah3xdZHYhXqjv8B7700mVsKKvyAqQPBElR7lzWr_szm4fmyVL5aeARb4bOitIJvLqjD5qJYcI6DofKNjaKNhuZqbpzGv8rj9nca4lyogYmzHU5MZdh6C7nnX22pG5KyJ_"/>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Alice Martin</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Senior Frontend Dev</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        London, UK • 5y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">React</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">TypeScript</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Node</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+            <!-- Card 2 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 87%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">87<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
+                        <img class="w-full h-full object-cover" data-alt="Marcus Johnson headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0A3XoIHx-6GjADVzTWIReOZsdbvipFOyzshwTTYbz29636sf6qAjshX_fYx6IYgVfvBnEUF7cQ8TM9mrAdZGxNNqi_dahx7IoJHD-jzitrNHDdEcbP3LUzwyb8SxU9tzjj9uk8mwzhhzCqZOx9D6TyYLDKITpK1R8HFS2de6aIv7ibbJyxV1JHwFU3OuBb1SwWBDga0ydJ-clsDFxg7HoyA6-_-fMnYWJbE7Rhw43KhrzgpAmY0cwFUIoQOMsuv4kx52oFiqmMzuG"/>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Marcus Johnson</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Product Designer</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        Berlin, DE • 4y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Figma</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Prototyping</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">UI/UX</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+            <!-- Card 3 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined fill-current">bookmark</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 79%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">79<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-bold mb-3">
+                        <span class="text-xl">ES</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Elena Silva</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Backend Engineer</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        Madrid, ES • 3y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Python</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Django</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">AWS</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+            <!-- Card 4 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 95%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">95<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
+                        <img class="w-full h-full object-cover" data-alt="David Kim headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjWU3scrL2cemhHStVuYn2E09ODZLXIabl-miRUmndYzOCyJhk-T36vKdtAGuvCfEuVth3jogbJYuesirVbp9QQQ6HSuKJN2yiALsxWDYybnZ3k-kWtcWCuDi5wkxd_DnSFCyh5t3mnoSPE2smU5RAMNuUI83y4lC2a_iL9Dt7KAeuIuSeM7LZdOiRzCbLjEY3e2cu4RDBZ5F-MEcYOJSp7npMiz2GDm_vOTfjPClog_gQGYFN2wxCggVSMq5-LbsMuTERFWL_XfJ"/>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">David Kim</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Full Stack Dev</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        Remote • 6y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">React</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Go</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Postgres</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+            <!-- Card 5 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 74%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">74<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
+                        <img class="w-full h-full object-cover" data-alt="Sarah Chen headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiK3WrbiDn3v_R8ESoEOi755-muCwYDmjDBnmTfI5TvGbbSAr9AWW7Mi6L-pvwGVh7EtddmjJd_qL5wHb13PUSg3r7NuXfFwYXGZdblA29iaFF8sQBsuaJNWB-8OOnoz0CqKOIA_qIzm_OuhONfwftW5mV4NgZNX9350T5u26ZuoBGfxSoCqSL4QuABnuP72cd8COS4ZwKIsmgDlX7B_ivV9s-n9wTzxn5Z3020zsXc9vB6mBTcoGyQFFK1H4eQ8A7oDPX4KkqSUbh"/>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Sarah Chen</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Product Manager</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        New York, USA • 7y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Agile</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Strategy</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Jira</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+            <!-- Card 6 -->
+            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <!-- Conic Gradient Ring for Score -->
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 82%, #e5e9eb 0%); padding: 3px;">
+                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">82<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="size-16 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl font-bold mb-3">
+                        <span class="text-xl">MJ</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mike Jones</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">DevOps Engineer</p>
+                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
+                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                        London, UK • 4y Exp
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Docker</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">K8s</span>
+                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Terraform</span>
+                    </div>
+                    <button class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                        View Profile
+                    </button>
+                </div>
+            </article>
+        </div>
+        <div class="flex justify-center mt-10 mb-4">
+            <button class="flex items-center justify-center rounded-xl h-10 px-6 bg-white border border-card-border text-slate-900 hover:bg-background-light text-sm font-bold transition-colors dark:bg-slate-900 dark:border-slate-800 dark:text-white dark:hover:bg-slate-800">
+                Load more candidates
+             </button>
+        </div>
+    </div>
+</div>

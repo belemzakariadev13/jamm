@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAYA ATS - Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#104065",
+                        secondary: "#B6A10F",
+                        "background-light": "#F8F9FC",
+                        "background-dark": "#121a20",
+                    },
+                    fontFamily: {
+                        display: ["Space Grotesk", "sans-serif"],
+                        body: ["DM Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for sidebar if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-body antialiased min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1a2632] px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-10 rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined">work</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold font-display tracking-tight">GAYA ATS</h2>
+</div>
+<!-- Search Bar (Hidden on mobile) -->
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 py-2.5 pl-10 pr-3 text-sm placeholder-slate-500 focus:border-primary focus:ring-primary sm:text-sm" placeholder="Search candidates, jobs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-secondary rounded-full border-2 border-white dark:border-[#1a2632]"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-3 pl-1 pr-2 py-1 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<div class="size-8 rounded-full bg-slate-200 bg-cover bg-center" data-alt="User profile avatar of Alex Morgan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDnKT-rbxYi4buO4yb4AazGmtyDUZO1RKvMmFb-wHsgwtXa0EDCRUhQqPSfX8Mh9-x8dKFCdzLjF8yUAkcJLQHDoBDWB_kgAqXWwRAJNqcgIazjWhoSTge_1Q0a1tjVNcEtI0IqpSbF5IxVQBFN8yQi7X6jHRnIeFWx8Gw2XQKNKWith9E2N2DHX3-xTQfk5WagE5qxy_KlH5XFVj0SK8s-7RgfxC4B7QzD42LUHy_PsgadKLEyN3ioN1asSe0snJ9Q_tqm-9guGGDK');"></div>
+<div class="hidden sm:flex flex-col items-start">
+<span class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Morgan</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Admin</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</button>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex flex-1 max-w-[1400px] w-full mx-auto px-4 py-8 md:px-8 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-64 flex-shrink-0 hidden md:flex flex-col gap-8">
+<div>
+<h1 class="font-display text-3xl font-bold text-slate-900 dark:text-white mb-2">Settings</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Manage your account settings and preferences.</p>
+</div>
+<nav class="flex flex-col gap-1">
+<!-- Active Item -->
+<a class="group flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary dark:text-white rounded-xl font-medium border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined filled">person</span>
+                    Profile &amp; Security
+                </a>
+<!-- Inactive Items -->
+<a class="group flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">business</span>
+                    Company
+                </a>
+<a class="group flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">groups</span>
+                    Team
+                </a>
+<a class="group flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                    Intelligence (IA)
+                    <span class="ml-auto text-[10px] font-bold bg-secondary/20 text-secondary px-2 py-0.5 rounded-full uppercase tracking-wider">New</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">extension</span>
+                    Integrations
+                </a>
+<a class="group flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">credit_card</span>
+                    Billing
+                </a>
+</nav>
+<div class="mt-auto p-4 rounded-2xl bg-gradient-to-br from-primary to-[#0A2A45] text-white">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium opacity-80">Current Plan</span>
+<span class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded text-white">PRO</span>
+</div>
+<p class="text-xs opacity-70 mb-4">You are using 80% of your candidate slots.</p>
+<button class="w-full py-2 text-sm font-bold bg-secondary text-primary rounded-lg hover:bg-[#c9b312] transition-colors">Upgrade Plan</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col gap-6 w-full min-w-0">
+<!-- Mobile Navigation (Visible only on small screens) -->
+<div class="md:hidden mb-4 overflow-x-auto no-scrollbar pb-2">
+<div class="flex gap-2">
+<button class="whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm">Profile</button>
+<button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Company</button>
+<button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Team</button>
+<button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Integrations</button>
+</div>
+</div>
+<!-- Profile Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col sm:flex-row items-start justify-between gap-6 border-b border-slate-100 dark:border-slate-700 pb-8 mb-8">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<div class="size-24 rounded-full bg-cover bg-center ring-4 ring-slate-50 dark:ring-slate-800 shadow-sm" data-alt="User profile avatar of Alex Morgan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyGOsZux1ZiSTqGpopbCrrOiRH7sKPUr-O-ewfkZOc4MOG4yuLBWuqZ3Jav-z1MhBstpPRHV1-UmjCmU9lq7rimlSY1FtcxZIlJ1WoadE-PqHX72TfFXtHfH1Y2Dy5rSUdwYElx111ZpVpktku3Zh3lh2cQkjzYHRKQLeJM4l0g-R5xCfhgQuEuNlRYIM25vCggfRN181p370-ovhLFJDCTWt1MPCoGoFgRsbUmT1TyaNsu2sXDrZgM-5ZxapZAPabB78XaY5t6SZm');"></div>
+<button class="absolute bottom-0 right-0 p-1.5 bg-white dark:bg-slate-700 rounded-full shadow-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div>
+<h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Alex Morgan</h2>
+<p class="text-slate-500 dark:text-slate-400 mb-2">Recruitment Manager at GAYA</p>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span> Verified Account
+                            </span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                            Remove Photo
+                        </button>
+<button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-[#0d3454] transition-colors shadow-sm shadow-blue-900/10">
+                            Upload New
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="firstName">First Name</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="firstName" name="firstName" type="text" value="Alex"/>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="lastName">Last Name</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="lastName" name="lastName" type="text" value="Morgan"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="email">Email Address</label>
+<div class="relative rounded-lg shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">mail</span>
+</div>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm h-11" id="email" name="email" type="email" value="alex.morgan@gaya.com"/>
+</div>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="bio">Bio</label>
+<textarea class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm resize-none" id="bio" placeholder="Tell us a little about yourself..." rows="3"></textarea>
+<p class="text-xs text-slate-500">Brief description for your profile. URLs are hyperlinked.</p>
+</div>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="mb-6">
+<h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Interface Theme</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Customize how GAYA looks on your device.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<label class="cursor-pointer group">
+<input checked="" class="peer sr-only" name="theme" type="radio" value="light"/>
+<div class="relative aspect-video rounded-xl bg-slate-100 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+<div class="absolute inset-0 flex flex-col p-3 gap-2">
+<div class="h-2 w-3/4 bg-white rounded shadow-sm"></div>
+<div class="flex gap-2 h-full">
+<div class="w-1/4 h-full bg-white rounded shadow-sm"></div>
+<div class="w-3/4 h-full bg-white rounded shadow-sm"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+<div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">Light Mode</span>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" name="theme" type="radio" value="dark"/>
+<div class="relative aspect-video rounded-xl bg-slate-800 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+<div class="absolute inset-0 flex flex-col p-3 gap-2 opacity-60">
+<div class="h-2 w-3/4 bg-slate-700 rounded"></div>
+<div class="flex gap-2 h-full">
+<div class="w-1/4 h-full bg-slate-700 rounded"></div>
+<div class="w-3/4 h-full bg-slate-700 rounded"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+<div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">Dark Mode</span>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" name="theme" type="radio" value="system"/>
+<div class="relative aspect-video rounded-xl bg-gradient-to-br from-slate-100 to-slate-800 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-400 mix-blend-difference">settings_brightness</span>
+</div>
+<div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+<div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">System Preference</span>
+</label>
+</div>
+</section>
+<!-- Password Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="mb-6 flex items-start justify-between">
+<div>
+<h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Password &amp; Security</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Ensure your account is using a long, random password to stay secure.</p>
+</div>
+<button class="text-sm text-primary font-bold hover:underline">Forgot Password?</button>
+</div>
+<div class="max-w-2xl space-y-6">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="currentPassword">Current Password</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="currentPassword" type="password"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="newPassword">New Password</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="newPassword" type="password"/>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="confirmPassword">Confirm Password</label>
+<input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="confirmPassword" type="password"/>
+</div>
+</div>
+<div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary dark:text-blue-400 shrink-0">info</span>
+<div class="text-sm text-blue-900 dark:text-blue-200">
+<p class="font-bold mb-1">Password requirements:</p>
+<ul class="list-disc list-inside space-y-1 opacity-90">
+<li>Minimum 8 characters long - the more, the better</li>
+<li>At least one lowercase character</li>
+<li>At least one number, symbol, or whitespace character</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions Footer -->
+<div class="sticky bottom-4 z-40 mt-4 flex items-center justify-between rounded-xl bg-slate-900 text-white p-4 shadow-xl shadow-slate-900/20">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<span class="text-sm font-medium">You have unsaved changes</span>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 text-sm font-bold text-white hover:bg-white/10 rounded-lg transition-colors">
+                        Discard
+                    </button>
+<button class="px-6 py-2 text-sm font-bold text-primary bg-secondary rounded-lg hover:bg-[#c9b312] transition-colors shadow-lg shadow-black/20">
+                        Save Changes
+                    </button>
+</div>
+</div>
+<div class="h-8"></div> <!-- Spacer for footer -->
+</main>
+</div>
+</body></html>

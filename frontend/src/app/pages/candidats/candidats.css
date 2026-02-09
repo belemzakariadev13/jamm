@@ -1,0 +1,23 @@
+/* Custom styles for range slider thumb */
+:host {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #104065;
+    cursor: pointer;
+    margin-top: -6px;
+}
+/* Custom scrollbar for sidebar if needed */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

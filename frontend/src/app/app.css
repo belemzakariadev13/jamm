@@ -1,0 +1,14 @@
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+h1, h2, h3, .nav-text, .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.active-nav {
+    background-color: rgba(212, 175, 55, 0.1);
+    border-right: 4px solid #D4AF37;
+    color: #D4AF37 !important;
+}

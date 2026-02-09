@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAYA ATS - Offres d'emploi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#104065",
+                        "primary-dark": "#001D25",
+                        "neutral-text": "#C6C6D0",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121a20",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111517] overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="flex w-72 flex-col justify-between bg-primary-dark text-white border-r border-[#1e293b]/20">
+<div class="flex flex-col">
+<!-- Logo -->
+<div class="p-6 pb-8">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-white">diamond</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-xl font-bold tracking-wide">GAYA</h1>
+<p class="text-neutral-text text-xs tracking-wider uppercase opacity-70">Premium ATS</p>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2 px-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-neutral-text hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-sm font-medium">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary/40 text-white border border-white/10 shadow-sm relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-amber-400 to-orange-500 rounded-r-full"></div>
+<span class="material-symbols-outlined fill-1">work</span>
+<span class="text-sm font-bold">Offres d'emploi</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-neutral-text hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">group</span>
+<span class="text-sm font-medium">Candidats</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-neutral-text hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">analytics</span>
+<span class="text-sm font-medium">Rapports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-neutral-text hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="text-sm font-medium">Paramètres</span>
+</a>
+</nav>
+</div>
+<!-- User Profile -->
+<div class="p-4 border-t border-white/5">
+<button class="flex items-center gap-3 w-full p-2 rounded-xl hover:bg-white/5 transition-colors text-left">
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Portrait of the current user" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD54cxhckqnezY5inbs4Qo218IDjCpwOjSubtFC25B4xMNLtpCJEerercYl4kxL-KUZWFD4gVB4EyAtTEuwUtlwTfCGdeqH4SOD4X2tP7xy_Di16InqfP3aL6fmSuc6qlR_J0kWtNJP8BNr_g_QGqwaUFwMXbbECKdmWm4D0SyKv2e5KKhrPw4sxayQ7c02zDCI_h1IKQAxZtvMJBhi1PBm0J0OO9lIpbQ-SwyEYK6wJqSUlTH_0HFkGUyeBkhEnK3mffN0d41r3C5z')"></div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-sm font-bold truncate text-white">Sophie Martin</p>
+<p class="text-xs text-neutral-text truncate">Recruteur Senior</p>
+</div>
+<span class="material-symbols-outlined text-neutral-text text-lg">more_vert</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full bg-[#f8fafc] overflow-hidden relative">
+<!-- Background decoration -->
+<div class="absolute top-0 right-0 w-1/3 h-64 bg-gradient-to-bl from-primary/5 to-transparent pointer-events-none"></div>
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-6xl mx-auto flex flex-col gap-8">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h2 class="text-3xl font-bold text-primary-dark tracking-tight">Offres d'emploi</h2>
+<p class="text-slate-500 mt-1 text-sm">Gérez vos recrutements et suivez vos candidats.</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
+<span class="material-symbols-outlined text-xl">add</span>
+<span class="font-bold text-sm tracking-wide">Nouvelle offre</span>
+</button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap items-center gap-2">
+<!-- Search -->
+<div class="flex-1 min-w-[280px] bg-slate-50 rounded-xl px-4 py-3 flex items-center gap-3 focus-within:ring-2 ring-primary/10 transition-all">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none outline-none w-full text-slate-700 placeholder:text-slate-400 text-sm font-medium" placeholder="Rechercher par poste, mot-clé ou lieu..." type="text"/>
+</div>
+<!-- Divider -->
+<div class="w-px h-8 bg-slate-200 mx-1 hidden md:block"></div>
+<!-- Filters -->
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 px-1 md:px-0">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Statut: Tout</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Lieu: Tous</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Date: Ce mois-ci</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Job Cards List -->
+<div class="flex flex-col gap-4">
+<!-- Card 1: React Dev -->
+<div class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-green-500 rounded-l-2xl"></div>
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+<div class="flex flex-col gap-3 flex-1">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-bold uppercase tracking-wider border border-green-100">Ouverte</span>
+<span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span> 4.8
+                                        </span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">Senior React Developer</h3>
+<div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">location_on</span> Paris, France (Hybride)
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">schedule</span> Publié le 12 Oct
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">work</span> CDI
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold text-slate-900">24</span>
+<span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>
+</div>
+<div class="flex flex-col items-center relative">
+<div class="absolute -top-2 -right-3 size-2.5 rounded-full bg-orange-500 animate-pulse"></div>
+<span class="text-2xl font-bold text-orange-500">12</span>
+<span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>
+</div>
+<div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>
+<button class="hidden md:flex items-center justify-center size-10 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Action button only visible on hover for desktop -->
+<div class="absolute right-6 bottom-6 md:top-6 md:bottom-auto opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors">Gérer</button>
+</div>
+</div>
+<!-- Card 2: Product Manager -->
+<div class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden opacity-90 hover:opacity-100">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-slate-400 rounded-l-2xl"></div>
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+<div class="flex flex-col gap-3 flex-1">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wider border border-slate-200">Fermée</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">Product Manager</h3>
+<div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">location_on</span> Lyon, France
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">schedule</span> Publié le 05 Sept
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">work</span> Temps plein
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold text-slate-900">45</span>
+<span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>
+</div>
+<div class="flex flex-col items-center opacity-40 grayscale">
+<span class="text-2xl font-bold text-slate-400">0</span>
+<span class="text-xs text-slate-400 font-bold uppercase tracking-wide">Nouveaux</span>
+</div>
+<div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>
+<button class="hidden md:flex items-center justify-center size-10 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: UX Designer (Extra) -->
+<div class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-green-500 rounded-l-2xl"></div>
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+<div class="flex flex-col gap-3 flex-1">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-bold uppercase tracking-wider border border-green-100">Ouverte</span>
+<span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span> 4.5
+                                        </span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">UX/UI Designer</h3>
+<div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">location_on</span> Télétravail
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">schedule</span> Publié hier
+                                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">work</span> Freelance
+                                            </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-bold text-slate-900">8</span>
+<span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>
+</div>
+<div class="flex flex-col items-center relative">
+<div class="absolute -top-2 -right-3 size-2.5 rounded-full bg-orange-500 animate-pulse"></div>
+<span class="text-2xl font-bold text-orange-500">3</span>
+<span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>
+</div>
+<div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>
+<button class="hidden md:flex items-center justify-center size-10 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Footer -->
+<div class="flex items-center justify-between pt-4 border-t border-slate-200 text-slate-500 text-sm">
+<p>Affichage de 1 à 3 sur 12 offres</p>
+<div class="flex gap-2">
+<button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center bg-primary text-white font-bold shadow-md shadow-primary/20">1</button>
+<button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">2</button>
+<button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">3</button>
+<button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

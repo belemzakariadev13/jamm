@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecruitHub - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FBCB5E",
+              "background-light": "#F2F4F7",
+              "background-dark": "#0F172A",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .bg-pattern {
+            background: radial-gradient(circle at top left, #FBCB5E10 0%, transparent 40%),
+                        radial-gradient(circle at bottom right, #FBCB5E15 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="h-full bg-background-light dark:bg-background-dark transition-colors duration-300">
+<div class="h-full w-full flex items-center justify-center p-4 lg:p-12 bg-pattern">
+<main class="relative w-full max-w-7xl h-full lg:h-[800px] bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl flex flex-col lg:flex-row overflow-hidden border border-white/20">
+<section class="w-full lg:w-[45%] p-8 lg:p-16 flex flex-col justify-between relative bg-white dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-icons text-slate-900">hub</span>
+</div>
+<span class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">RecruitHub</span>
+</div>
+<div class="max-w-md mx-auto w-full py-12">
+<div class="mb-10 text-center lg:text-left">
+<h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">Welcome Back</h1>
+<p class="text-slate-500 dark:text-slate-400">Streamline your hiring process today.</p>
+</div>
+<form action="#" class="space-y-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1" for="email">Email Address</label>
+<input class="w-full px-6 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" id="email" placeholder="alex@company.com" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="password">Password</label>
+<a class="text-xs font-medium text-slate-500 hover:text-primary transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<input class="w-full px-6 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-all" id="password" placeholder="••••••••" type="password"/>
+<span class="material-icons absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer text-xl">visibility_off</span>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-yellow-400 text-slate-900 font-bold py-4 rounded-2xl transition-all transform hover:scale-[1.01] active:scale-95 shadow-lg shadow-primary/20" type="submit">
+                            Log In
+                        </button>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100 dark:border-slate-800"></div></div>
+<div class="relative flex justify-center text-xs uppercase"><span class="bg-white dark:bg-slate-900 px-4 text-slate-400 font-medium">Or continue with</span></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZGO6b8ZkttIUSVTVAtAd1R-zXOsUo2K1Pe8f8KHkUcBVmicyssoiUgFYlpBQTl2PIY0XXvoes2jAIAlYgczC_Bvm7CImamJKLi07LLcBzT1gQEmY-vMjz83pIdyVCZQaZ_DfOytpoUtz1EOabNh4Z2JbEUSBByKuEOgFqpXcRQyMP-8_fLNGXEle8sqY5HNNKvhhCuegfs-O_9c0BgxO39_6j5T3qy3WSZfD9Cef9qcoz-XgGHHApo6mNXxpW5_F9QEVjl37G8fw"/>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">
+<svg class="w-5 h-5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">LinkedIn</span>
+</button>
+</div>
+</form>
+</div>
+<div class="flex flex-col sm:flex-row justify-between items-center text-sm gap-4">
+<p class="text-slate-500 dark:text-slate-400">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline" href="#">Sign up</a>
+</p>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" href="#">Help Center</a>
+<a class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" href="#">Terms</a>
+</div>
+</div>
+</section>
+<section class="hidden lg:block w-[55%] relative p-6">
+<div class="h-full w-full rounded-[2rem] overflow-hidden relative">
+<img alt="Professional recruitment team collaborating" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyR6iH4C8-VwyPivq46w0_ckbKmXjvXHm4iMselOaho7POTfMEfplY1Uq_pLtwXog0gmQ70Y92se2f3E1bHvq_r84-eiQAflBgO_D1pOZ8tejwf92hX-QI4x6OtLVwGY48gQaa7YKaPgJH0EKn0A2GZnY9N7OIKKSrl7TSjlUOZfT3NNQbJy6TMMbVauGGAk9WBFwq4L6uauGB0HWaRFL0qbQDb1LeBV_0uBZSmMoVCvdttTxc3Rfx6fm9wcE8pbs-tlzU5zg9uY8"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-slate-900/60 via-transparent to-slate-900/20"></div>
+<div class="absolute top-8 right-8 z-20">
+<button class="w-10 h-10 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-all">
+<span class="material-icons">close</span>
+</button>
+</div>
+<div class="absolute top-12 left-12 glass p-5 rounded-3xl w-72 shadow-2xl animate-bounce-slow">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-slate-900">
+<span class="material-icons">person_add</span>
+</div>
+<div>
+<h4 class="text-slate-900 dark:text-white font-bold text-sm">New Candidate Applied</h4>
+<p class="text-slate-700 dark:text-slate-300 text-xs mt-1">Senior UX Designer</p>
+<p class="text-[10px] text-slate-600 dark:text-slate-400 mt-2 opacity-70">2 minutes ago</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 right-12 glass p-6 rounded-[2rem] w-80 shadow-2xl">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-slate-900 dark:text-white font-bold">Interview Schedule</h4>
+<span class="material-icons text-slate-500 dark:text-slate-400 text-sm">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-12 bg-primary rounded-full"></div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-xs font-bold text-slate-800 dark:text-white">Amelie Laurent</p>
+<p class="text-[10px] text-slate-500">10:00 AM</p>
+</div>
+<p class="text-[10px] text-slate-600 dark:text-slate-400">Technical Interview</p>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-2 h-12 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-xs font-bold text-slate-800 dark:text-white">Marcus Finch</p>
+<p class="text-[10px] text-slate-500">01:30 PM</p>
+</div>
+<p class="text-[10px] text-slate-600 dark:text-slate-400">Culture Fit Check</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-[11px] font-bold text-slate-900 dark:text-white bg-white/30 dark:bg-white/10 rounded-xl hover:bg-white/50 transition-colors uppercase tracking-wider">
+                            View Pipeline
+                        </button>
+</div>
+<div class="absolute bottom-12 left-12 glass px-6 py-4 rounded-3xl shadow-xl flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400">Mon</span>
+<span class="text-lg font-extrabold text-slate-900 dark:text-white">22</span>
+</div>
+<div class="flex flex-col items-center text-primary">
+<span class="text-[10px] uppercase font-bold">Tue</span>
+<span class="text-lg font-extrabold">23</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400">Wed</span>
+<span class="text-lg font-extrabold text-slate-900 dark:text-white">24</span>
+</div>
+<div class="w-px h-8 bg-slate-400/20"></div>
+<div class="flex -space-x-3">
+<img alt="Recruiter 1" class="w-8 h-8 rounded-full border-2 border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA388hSWcuvgpTBxQdxJeSJ0wE7bYV9z0IJRmkY9bx2002rlwt3AWHcfV3qEvdzKStcFp8WYBaVDcd8SODTcd2en0i5vK5wkjU-HCjZFDR3QgSQm157xpXukJHkKd6UCSYUZrp_SDamA_B3cPGE5E1V0UzRI0aLCA1I9Q1PNtv5a_3GisV_4PVz2-Dr6zXx_lCCGuZtKPlH4JAPsNQInA6ol0TjvgKnZDemhWtc9DadPgxxCH07YfxLRgVYqOMwaEwe9P9N3pv2_wk"/>
+<img alt="Recruiter 2" class="w-8 h-8 rounded-full border-2 border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgV9SF7n5zWa9lseBixbr4Q4NMZuWf8H84G4nspuTnc8uKU85zcQ3M4k1EN7L8uRwsdgmJha7hszPLFeSr9TLjzHJiNDSnoy0_TSK1d_ahYQsgD5EMGwpiDMqjbiMuHeZYRnV7aXGj8gJFrrxm9vqZd9eOFmdNoL9-wHQQNsMFWl-35IrVR1lKagEcB6H1xWdYNFr7mV5BCCzK7USsszEF7DrLywF7_myvMQd2JF5Q8QoqyWGNoBG3Cc8xT4iuIh-Dwl8x6RSt0wo"/>
+<div class="w-8 h-8 rounded-full bg-slate-800/80 flex items-center justify-center text-[10px] text-white font-bold border-2 border-white/50">+4</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="fixed bottom-6 right-6 flex gap-2">
+<button class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white hover:scale-110 transition-transform" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons text-xl block dark:hidden">dark_mode</span>
+<span class="material-icons text-xl hidden dark:block">light_mode</span>
+</button>
+</div>
+<style>
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 4s infinite;
+        }
+    </style>
+
+</body></html>

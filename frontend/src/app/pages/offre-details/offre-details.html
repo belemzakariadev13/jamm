@@ -1,0 +1,128 @@
+<div *ngIf="job" class="p-8">
+  <div class="max-w-6xl mx-auto">
+    <a routerLink="/offres-emplois" class="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary-blue">
+      <span class="material-symbols-outlined">arrow_back</span>
+      Retour aux offres
+    </a>
+
+    <header class="mt-6 mb-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">{{ job.title }}</h1>
+          <div class="text-sm text-slate-500 mt-1">{{ job.location }} • {{ job.experience }} • {{ job.salary }}</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+            LIVE
+          </span>
+          <button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm">Edit</button>
+          <button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm">Close</button>
+          <button class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm">Share Job</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-8 text-sm text-slate-500 dark:text-slate-400 mt-4">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">location_on</span>{{ job.location }}</div>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">work_history</span>{{ job.experience }}</div>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">payments</span>{{ job.salary }}</div>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">calendar_today</span>Publié {{ job.posted }}</div>
+      </div>
+    </header>
+
+    <div class="bg-white dark:bg-slate-900 border-b border-card-border dark:border-slate-800">
+      <div class="flex gap-8">
+        <div class="flex-1 xl:col-span-2 space-y-8">
+          <section class="bg-white dark:bg-slate-900 p-8 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+            <h3 class="text-xl font-bold mb-6 text-slate-800 dark:text-white">Job Description</h3>
+            <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4 leading-relaxed">
+              <p>{{ job.description }}</p>
+              <h4 class="font-bold text-slate-800 dark:text-white mt-6">Responsibilities:</h4>
+              <ul class="list-disc pl-5 space-y-2">
+                <li>Design and implement complex frontend architectures using React and TypeScript.</li>
+                <li>Optimize application performance for maximum speed and scalability.</li>
+                <li>Mentor junior developers and lead code reviews to ensure best practices.</li>
+                <li>Collaborate with backend engineers to integrate RESTful and GraphQL APIs.</li>
+              </ul>
+              <h4 class="font-bold text-slate-800 dark:text-white mt-6">Requirements:</h4>
+              <ul class="list-disc pl-5 space-y-2">
+                <li>Deep expertise in React, including Hooks, Context, and performance optimization.</li>
+                <li>Strong command of TypeScript and modern JavaScript (ES6+).</li>
+                <li>Experience with state management libraries (Redux Toolkit, Zustand).</li>
+                <li>Familiarity with Tailwind CSS and modern styling patterns.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="bg-white dark:bg-slate-900 p-8 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold text-slate-800 dark:text-white">AI-Weighted Skills</h3>
+              <span class="text-xs bg-primary-blue/10 text-primary-blue px-2 py-1 rounded font-bold uppercase tracking-wider">Smart Ranking Active</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-2 h-2 rounded-full bg-accent-gold"></span>
+                  <span class="font-bold text-slate-700 dark:text-slate-200">React Core</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Weight: 40%</span>
+                  <div class="w-24 h-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden">
+                    <div class="w-[90%] h-full bg-accent-gold"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- other cards omitted for brevity -->
+            </div>
+          </section>
+        </div>
+
+        <aside class="w-72 space-y-8 shrink-0">
+          <section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Pipeline Health</h3>
+            <div class="space-y-4">
+              <div class="relative">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-sm font-medium text-slate-600 dark:text-slate-400">New Applications</span>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">24</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+                  <div class="h-full bg-primary-blue rounded-full w-[80%]"></div>
+                </div>
+              </div>
+              <!-- more items -->
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg">
+                <span class="material-symbols-outlined text-primary-blue">info</span>
+                <p class="text-xs text-primary-blue font-medium">Hiring velocity is 12% faster than average for similar roles.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Hiring Team</h3>
+              <button class="text-slate-400 hover:text-primary-blue transition-colors">
+                <span class="material-symbols-outlined">person_add</span>
+              </button>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjvjCmR1OrIIlFPmvqGA8M6h6FT_fCYh_V8o8YuQEpxxMENlwolI79VLQNlagoevnmV31Qt9bFXXT8Hjrh69rdUGIYLKGReftJ7_bIeBZ0OfpoSIGeyT--gDqEhzzhvABk0Z7ATD4PF7Sm95D7xJjKY3CzIs6BJLiGk92vq02rExzumFLIhABWMxA-s9amtfGevDR4pOP_4LwzaMk7Q_5LmrnyUcr9ePVThjqDkW1XaStu02oAMYKDRcYRKVkZJWomcSXlXtMzar6m')"></div>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">Jean Dupont</p>
+                    <p class="text-xs text-slate-500">Hiring Manager</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Owner</span>
+              </div>
+              <!-- other team members -->
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

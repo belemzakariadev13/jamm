@@ -1,0 +1,159 @@
+<!-- Mobile Navigation (Visible only on small screens) -->
+<div class="md:hidden mb-4 overflow-x-auto no-scrollbar pb-2">
+  <div class="flex gap-2">
+    <button class="whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-sm">Profile</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Company</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Team</button>
+    <button class="whitespace-nowrap px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700">Integrations</button>
+  </div>
+</div>
+
+<!-- Profile Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="flex flex-col sm:flex-row items-start justify-between gap-6 border-b border-slate-100 dark:border-slate-700 pb-8 mb-8">
+    <div class="flex items-center gap-6">
+      <div class="relative group">
+        <div class="size-24 rounded-full bg-cover bg-center ring-4 ring-slate-50 dark:ring-slate-800 shadow-sm" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyGOsZux1ZiSTqGpopbCrrOiRH7sKPUr-O-ewfkZOc4MOG4yuLBWuqZ3Jav-z1MhBstpPRHV1-UmjCmU9lq7rimlSY1FtcxZIlJ1WoadE-PqHX72TfFXtHfH1Y2Dy5rSUdwYElx111ZpVpktku3Zh3lh2cQkjzYHRKQLeJM4l0g-R5xCfhgQuEuNlRYIM25vCggfRN181p370-ovhLFJDCTWt1MPCoGoFgRsbUmT1TyaNsu2sXDrZgM-5ZxapZAPabB78XaY5t6SZm');"></div>
+        <button class="absolute bottom-0 right-0 p-1.5 bg-white dark:bg-slate-700 rounded-full shadow-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+        </button>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Alex Morgan</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-2">Recruitment Manager</p>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium">
+          <span class="material-symbols-outlined text-[14px]">verified</span> Verified Account
+        </span>
+      </div>
+    </div>
+    <div class="flex gap-3 w-full sm:w-auto">
+      <button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Remove Photo</button>
+      <button class="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-[#0d3454] transition-colors shadow-sm shadow-blue-900/10">Upload New</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="firstName">Prénom</label>
+      <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="firstName" name="firstName" type="text" value="Alex" />
+    </div>
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="lastName">Nom</label>
+      <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="lastName" name="lastName" type="text" value="Morgan" />
+    </div>
+    <div class="space-y-2 md:col-span-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="email">Email</label>
+      <div class="relative rounded-lg shadow-sm">
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+          <span class="material-symbols-outlined text-slate-400 text-[20px]">mail</span>
+        </div>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pl-10 focus:border-primary focus:ring-primary sm:text-sm h-11" id="email" name="email" type="email" value="alex.morgan@gaya.com" />
+      </div>
+    </div>
+    <div class="space-y-2 md:col-span-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="bio">Bio</label>
+      <textarea class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm resize-none" id="bio" placeholder="Parlez un peu de vous..." rows="3"></textarea>
+      <p class="text-xs text-slate-500">Courte description pour votre profil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Appearance Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="mb-6">
+    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Thème de l'interface</h3>
+    <p class="text-slate-500 dark:text-slate-400 text-sm">Personnalisez l'apparence de l'application.</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <label class="cursor-pointer group">
+      <input checked class="peer sr-only" name="theme" type="radio" value="light" />
+      <div class="relative aspect-video rounded-xl bg-slate-100 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+        <div class="absolute inset-0 flex flex-col p-3 gap-2">
+          <div class="h-2 w-3/4 bg-white rounded shadow-sm"></div>
+          <div class="flex gap-2 h-full">
+            <div class="w-1/4 h-full bg-white rounded shadow-sm"></div>
+            <div class="w-3/4 h-full bg-white rounded shadow-sm"></div>
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+        <div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+          <span class="material-symbols-outlined text-[14px]">check</span>
+        </div>
+      </div>
+      <span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">Mode clair</span>
+    </label>
+    <label class="cursor-pointer group">
+      <input class="peer sr-only" name="theme" type="radio" value="dark" />
+      <div class="relative aspect-video rounded-xl bg-slate-800 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+        <div class="absolute inset-0 flex flex-col p-3 gap-2 opacity-60">
+          <div class="h-2 w-3/4 bg-slate-700 rounded"></div>
+          <div class="flex gap-2 h-full">
+            <div class="w-1/4 h-full bg-slate-700 rounded"></div>
+            <div class="w-3/4 h-full bg-slate-700 rounded"></div>
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+        <div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+          <span class="material-symbols-outlined text-[14px]">check</span>
+        </div>
+      </div>
+      <span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">Mode sombre</span>
+    </label>
+    <label class="cursor-pointer group">
+      <input class="peer sr-only" name="theme" type="radio" value="system" />
+      <div class="relative aspect-video rounded-xl bg-gradient-to-br from-slate-100 to-slate-800 border-2 border-transparent peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all overflow-hidden mb-3 group-hover:shadow-md">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="material-symbols-outlined text-4xl text-slate-400 mix-blend-difference">settings_brightness</span>
+        </div>
+        <div class="absolute inset-0 bg-primary/5 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+        <div class="absolute top-2 right-2 size-5 bg-primary text-white rounded-full flex items-center justify-center opacity-0 peer-checked:opacity-100 scale-0 peer-checked:scale-100 transition-all">
+          <span class="material-symbols-outlined text-[14px]">check</span>
+        </div>
+      </div>
+      <span class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors block text-center">Préférence du système</span>
+    </label>
+  </div>
+</section>
+
+<!-- Password Section -->
+<section class="bg-white dark:bg-[#1a2632] rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+  <div class="mb-6 flex items-start justify-between">
+    <div>
+      <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Mot de passe &amp; sécurité</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm">Assurez-vous que votre compte utilise un mot de passe long et aléatoire pour rester sécurisé.</p>
+    </div>
+    <button class="text-sm text-primary font-bold hover:underline">Mot de passe oublié ?</button>
+  </div>
+  <div class="max-w-2xl space-y-6">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="currentPassword">Mot de passe actuel</label>
+      <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="currentPassword" type="password" />
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-2">
+        <label class="block text-sm font medium text-slate-700 dark:text-slate-300" for="newPassword">Nouveau mot de passe</label>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="newPassword" type="password" />
+      </div>
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="confirmPassword">Confirmer le mot de passe</label>
+        <input class="block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11" id="confirmPassword" type="password" />
+      </div>
+    </div>
+    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 flex gap-3 items-start">
+      <span class="material-symbols-outlined text-primary dark:text-blue-400 shrink-0">info</span>
+      <div class="text-sm text-blue-900 dark:text-blue-200">
+        <p class="font-bold mb-1">Exigences du mot de passe :</p>
+        <ul class="list-disc list-inside space-y-1 opacity-90">
+          <li>Minimum 8 caractères - plus c'est long, mieux c'est</li>
+          <li>Au moins une minuscule</li>
+          <li>Au moins un chiffre, symbole ou espace</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mt-6 flex justify-end">
+  <button class="px-6 py-2 text-sm font-bold text-white bg-primary rounded-lg hover:bg-[#0d3454] transition-colors">Enregistrer</button>
+</div>
+<div class="h-8"></div> <!-- Spacer -->
