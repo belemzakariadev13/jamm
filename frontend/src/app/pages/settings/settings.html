@@ -5,8 +5,8 @@
       <p class="text-sm text-slate-500">Gérez votre profil et les paramètres de votre entreprise.</p>
     </div>
     <div class="flex items-center gap-2">
-      <a routerLink="./profile" routerLinkActive="text-primary font-bold" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Profil</a>
-      <a routerLink="./company" routerLinkActive="text-primary font-bold" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Entreprise</a>
+      <a routerLink="./profile" routerLinkActive="bg-primary text-white font-bold" [routerLinkActiveOptions]="{ exact: true }" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Profil</a>
+      <a routerLink="./company" routerLinkActive="bg-primary text-white font-bold" [routerLinkActiveOptions]="{ exact: true }" class="px-4 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Entreprise</a>
     </div>
   </div>
 
