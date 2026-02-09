@@ -11,8 +11,8 @@ import { CommonModule } from '@angular/common';
 })
 export class OffresEmplois {
   jobs = [
-    { id: '1', title: 'Senior React Developer', location: 'Paris, France', type: 'Full-time', posted: '12 days ago', candidates: 48 },
-    { id: '2', title: 'Backend Developer (Go)', location: 'Lyon, France', type: 'Full-time', posted: '8 days ago', candidates: 32 },
-    { id: '3', title: 'Product Designer', location: 'Remote', type: 'Contract', posted: '3 days ago', candidates: 12 }
+    { id: '1', title: 'Senior React Developer', location: 'Paris, France (Hybride)', type: 'CDI', posted: 'Publié le 12 Oct', candidates: 24, newCandidates: 12, rating: 4.8, status: 'open', statusLabel: 'Ouverte' },
+    { id: '2', title: 'Product Manager', location: 'Lyon, France', type: 'Temps plein', posted: 'Publié le 05 Sept', candidates: 45, newCandidates: 0, rating: 4.6, status: 'closed', statusLabel: 'Fermée' },
+    { id: '3', title: 'UX/UI Designer', location: 'Télétravail', type: 'Freelance', posted: 'Publié hier', candidates: 8, newCandidates: 3, rating: 4.5, status: 'open', statusLabel: 'Ouverte' }
   ];
 }

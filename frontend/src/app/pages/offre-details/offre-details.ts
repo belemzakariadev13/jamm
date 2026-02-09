@@ -15,7 +15,7 @@ export class OffreDetails implements OnInit {
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id') || this.route.snapshot.queryParamMap.get('id');
     this.job = {
       id,
       title: 'Senior React Developer',
