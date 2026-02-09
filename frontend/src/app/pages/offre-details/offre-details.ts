@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-offre-details',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [CommonModule],
   templateUrl: './offre-details.html',
   styleUrls: ['./offre-details.css'],
 })
@@ -13,6 +13,7 @@ export class OffreDetails implements OnInit {
   job: any = null;
 
   constructor(private route: ActivatedRoute) {}
+
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id') || this.route.snapshot.queryParamMap.get('id');
@@ -57,4 +58,20 @@ export class OffreDetails implements OnInit {
       ]
     };
   }
+
+  edit() {
+    // Placeholder - open edit modal or route
+    console.log('Edit offer', this.job?.id);
+  }
+
+  close() {
+    // Placeholder - mark as closed
+    console.log('Close offer', this.job?.id);
+  }
+
+  share() {
+    // Placeholder - open share dialog
+    console.log('Share offer', this.job?.id);
+  }
 }
+

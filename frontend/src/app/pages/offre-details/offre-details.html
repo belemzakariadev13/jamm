@@ -16,9 +16,9 @@
             <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
             LIVE
           </span>
-          <button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm">Edit</button>
-          <button class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm">Close</button>
-          <button class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm">Share Job</button>
+        <button (click)="edit()" aria-label="Edit offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">edit</span>Edit</button>
+        <button (click)="close()" aria-label="Close offer" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">block</span>Close</button>
+        <button (click)="share()" aria-label="Share offer" class="px-4 py-2 bg-primary-blue text-white rounded-lg font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-lg">share</span>Share Job</button>
         </div>
       </div>
 
