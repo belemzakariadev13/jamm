@@ -1,11 +1,16 @@
 <div class="flex w-full h-[calc(100vh-80px)] overflow-hidden relative">
     <!-- Sidebar Filters -->
-    <aside class="w-72 hidden lg:flex flex-col border-r border-card-border dark:border-slate-800 bg-white dark:bg-slate-900 p-6 gap-8 overflow-y-auto h-full">
-        <div>
+    <div *ngIf="showFilters" class="fixed inset-0 bg-black/40 lg:hidden z-40" (click)="closeFilters()"></div>
+    <aside *ngIf="showFilters" class="w-72 flex flex-col border-r border-card-border dark:border-slate-800 bg-white dark:bg-slate-900 p-6 gap-8 overflow-y-auto h-full absolute lg:static z-50">
+        <div class="flex items-start justify-between">
             <h3 class="text-slate-900 dark:text-white text-lg font-bold mb-5 flex items-center gap-2">
                 <span class="material-symbols-outlined text-primary">filter_list</span>
                 Filters
             </h3>
+            <button class="lg:hidden p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" (click)="closeFilters()" aria-label="Close filters">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
             <!-- GAYA Score Slider -->
             <div class="mb-8">
                 <div class="flex justify-between items-center mb-3">
@@ -68,7 +73,6 @@
                     </label>
                 </div>
             </div>
-        </div>
         <div class="mt-auto pt-6 border-t border-card-border dark:border-slate-800">
             <button class="w-full py-2 text-sm font-bold text-gray-500 hover:text-primary transition-colors">Reset All Filters</button>
         </div>
@@ -95,7 +99,13 @@
                         <option>Experience</option>
                     </select>
                 </div>
-                <button class="lg:hidden flex size-10 items-center justify-center rounded-xl bg-white border border-card-border dark:border-slate-800 text-slate-900">
+                <!-- Desktop filter toggle -->
+                <button (click)="toggleFilters()" class="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-card-border dark:border-slate-800 text-slate-900 hover:bg-background-light">
+                    <span class="material-symbols-outlined">filter_list</span>
+                    <span class="text-sm font-bold">Filters</span>
+                </button>
+                <!-- Mobile filter toggle -->
+                <button (click)="toggleFilters()" aria-pressed="{{showFilters}}" class="lg:hidden flex size-10 items-center justify-center rounded-xl bg-white border border-card-border dark:border-slate-800 text-slate-900">
                     <span class="material-symbols-outlined text-[20px]">filter_list</span>
                 </button>
             </div>
@@ -120,7 +130,7 @@
             </div>
         </div>
         <!-- Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+        <div [ngClass]="showFilters ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-6'">
             <!-- Card 1 -->
             <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
                 <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
