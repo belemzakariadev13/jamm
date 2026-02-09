@@ -12,6 +12,9 @@ import { CommonModule } from '@angular/common';
 export class OffreDetails implements OnInit {
   job: any = null;
 
+  candidates: any[] = [];
+  selectedTab: string = 'overview';
+
   constructor(private route: ActivatedRoute) {}
 
 
@@ -57,6 +60,21 @@ export class OffreDetails implements OnInit {
         { name: 'Marcus Valerius', role: 'Recruiter', avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX', tag: 'Admin' }
       ]
     };
+
+    // sample candidates for the Candidates tab
+    this.candidates = [
+      { id: 'c1', name: 'Alice Martin', appliedAt: '3 days ago', status: 'Screening', score: 82 },
+      { id: 'c2', name: 'Bob Laurent', appliedAt: '1 week ago', status: 'Interview', score: 75 },
+      { id: 'c3', name: 'Caroline Petit', appliedAt: '5 days ago', status: 'Applied', score: 68 }
+    ];
+  }
+
+  switchTab(tab: string) {
+    this.selectedTab = tab;
+  }
+
+  viewCandidate(id: string) {
+    console.log('View candidate', id);
   }
 
   edit() {
