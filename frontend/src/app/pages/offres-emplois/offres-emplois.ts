@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-offres-emplois',
   standalone: true,
   imports: [RouterLink, CommonModule],
-  templateUrl: './offres-emplois.clean.html',
+  templateUrl: './offres-emplois.html',
   styleUrls: ['./offres-emplois.css'],
 })
 export class OffresEmplois {
