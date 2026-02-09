@@ -25,7 +25,7 @@
     </div>
 
     <div class="flex flex-col gap-4">
-      <a *ngFor="let job of jobs" [routerLink]="['/offre-details']" [queryParams]="{id: job.id}" class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 relative overflow-hidden">
+      <a *ngFor="let job of jobs" [routerLink]="['/offres', job.id]" class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 relative overflow-hidden">
         <div class="absolute left-0 top-0 bottom-0 w-1.5" [ngClass]="{
             'bg-green-500': job.status==='open',
             'bg-slate-400': job.status==='closed'

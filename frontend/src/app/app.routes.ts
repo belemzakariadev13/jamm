@@ -15,6 +15,7 @@ import { SettingsCompany } from './pages/settings-company/settings-company';
 export const routes: Routes = [
     { path: 'dashboard', component: Dashboard },
     { path: 'offres-emplois', component: OffresEmplois },
+    { path: 'offres/:id', component: OffreDetails },
     { path: 'offre-details', component: OffreDetails },
     { path: 'creer-offre', component: CreerOffre },
     { path: 'candidats', component: Candidats },
