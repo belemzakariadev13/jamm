@@ -25,6 +25,34 @@ async function main() {
   let jobOffer = await prisma.jobOffers.findFirst({ where: { recruiterEmail: 'seed@seed.co' } });
   if (!jobOffer) jobOffer = await prisma.jobOffers.create({ data: { companyId: company.id, createdById: recruiter.id, title: 'Seed Job', recruiterEmail: 'seed@seed.co', rawDescription: 'seeded job', status: 'OPEN' } });
 
+  // Ensure pipeline stages exist for this job (idempotent)
+  let stages = await prisma.pipelineStage.findMany({ where: { jobOfferId: jobOffer.id }, orderBy: { position: 'asc' } });
+  if (!stages || stages.length === 0) {
+    const names = ['Nouveaux', 'À évaluer', 'Shortlist', 'Entretien', 'Offre envoyée', 'Embauché'];
+    for (let i = 0; i < names.length; i++) {
+      await prisma.pipelineStage.create({ data: { jobOfferId: jobOffer.id, name: names[i], position: i } });
+    }
+    stages = await prisma.pipelineStage.findMany({ where: { jobOfferId: jobOffer.id }, orderBy: { position: 'asc' } });
+  }
+
+  // Create a couple of seed candidates and applications if none exist
+  let cand1 = await prisma.candidates.findFirst({ where: { email: 'seed.cand1@seed.co' } });
+  if (!cand1) cand1 = await prisma.candidates.create({ data: { email: 'seed.cand1@seed.co', firstName: 'Alexandre', lastName: 'Dubois' } });
+  let cand2 = await prisma.candidates.findFirst({ where: { email: 'seed.cand2@seed.co' } });
+  if (!cand2) cand2 = await prisma.candidates.create({ data: { email: 'seed.cand2@seed.co', firstName: 'Clara', lastName: 'Petit' } });
+
+  let app1 = await prisma.applications.findFirst({ where: { candidateId: cand1.id, jobOfferId: jobOffer.id } });
+  if (!app1) app1 = await prisma.applications.create({ data: { candidateId: cand1.id, jobOfferId: jobOffer.id, rawText: 'Resume text' } });
+  let app2 = await prisma.applications.findFirst({ where: { candidateId: cand2.id, jobOfferId: jobOffer.id } });
+  if (!app2) app2 = await prisma.applications.create({ data: { candidateId: cand2.id, jobOfferId: jobOffer.id, rawText: 'Resume text' } });
+
+  // Create pipeline items if missing
+  const existingItems = await prisma.pipelineItem.findMany({ where: { applicationId: { in: [app1.id, app2.id] } } });
+  if (!existingItems || existingItems.length === 0) {
+    await prisma.pipelineItem.create({ data: { applicationId: app1.id, stageId: stages[0].id, position: 0 } });
+    await prisma.pipelineItem.create({ data: { applicationId: app2.id, stageId: stages[1].id, position: 0 } });
+  }
+
   console.log('Seeded:', { companyId: company.id, recruiterId: recruiter.id, jobOfferId: jobOffer.id });
   // Store ids to a file for CI or tests if needed
 }

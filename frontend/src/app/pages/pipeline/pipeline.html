@@ -17,6 +17,8 @@
         </div>
     </div>
 
+    <div class="sr-only" aria-live="polite">{{ liveMessage }}</div>
+
     <!-- Tabs & Filters -->
     <div class="px-10 mb-6">
         <div class="flex items-center justify-between border-b border-[#dce1e5] dark:border-gray-800">
@@ -46,199 +48,50 @@
     <!-- Kanban Board Container -->
     <div class="flex-1 overflow-x-auto px-10 pb-10 custom-scrollbar">
         <div class="flex gap-6 min-h-[calc(100vh-320px)]">
-            <!-- Column: Nouveaux -->
-            <div class="kanban-column flex flex-col gap-4">
+            <div *ngFor="let col of columns; let colIndex = index" class="kanban-column flex flex-col gap-4">
                 <div class="flex items-center justify-between px-2">
                     <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">Nouveaux</h3>
-                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">12</span>
+                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">{{ col.title }}</h3>
+                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">{{ col.count ?? (col.items?.length || 0) }}</span>
                     </div>
                     <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
                 </div>
-                <div class="flex flex-col gap-3 p-3 bg-gray-100/50 dark:bg-gray-900/50 rounded-xl flex-1 border border-dashed border-gray-300 dark:border-gray-700">
-                    <!-- Candidate Card -->
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow group">
+                <div class="flex flex-col gap-3 p-3 rounded-xl flex-1 border border-dashed"
+                     aria-dropeffect="move"
+                     [ngClass]="{
+                        'bg-gray-100/50 dark:bg-gray-900/50 border-gray-300 dark:border-gray-700': true,
+                        'bg-primary/5 dark:bg-primary/20 border-primary/30': col.id === 'shortlist'
+                     }"
+                     (dragover)="onDragOver($event, colIndex)"
+                     (dragleave)="onDragLeave($event, colIndex)"
+                     (drop)="onDrop($event, colIndex)"
+                     [class.drag-over]="dragOverCol === colIndex">
+
+                    <div *ngFor="let item of col.items; let i = index" class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow"
+                         [class.dragging]="dragging === item"
+                         draggable="true"
+                         role="listitem"
+                         tabindex="0"
+                         (keydown)="onCardKeydown($event, colIndex, i)"
+                         (dragstart)="onDragStart($event, item, colIndex, i)"
+                         (dragend)="onDragEnd($event)">
                         <div class="flex justify-between items-start mb-3">
                             <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAQ2NVZHfcpn8YUwXGx9gFe59QijIAIVolQJnVX_Ekg7L44eRPU1Bnl6AiIg6lSq2ezu5JcVARALv50Ol-alf-wqBDpa6HE8tKzyF867HhUhcdntQXwhZLOTZD5Ui2XBskE5_PY97xjhgL-NYzie7lYcJWSI_zmxMhzFWUp7TxT0lbaRKLgHCrjIVNYdeZpyfg1r_H3-esLEH6HcAdeR0dGCVpvN0TX0akPrrLeo8o69JAavxBWIE78BoV5kFau7jo4X0H9j9zsClz3');"></div>
+                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" [style.background-image]="item.avatar ? 'url(' + item.avatar + ')' : ''"></div>
                                 <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Alexandre Dubois</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">Applied 2d ago</p>
+                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">{{ item.name }}</p>
+                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">{{ item.sub }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
                                 <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">94</span>
+                                <span class="text-xs font-black">{{ item.score ?? '-' }}</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 text-[#647887] text-xs">
-                            <span class="material-symbols-outlined text-sm">description</span> Resume.pdf
-                        </div>
-                    </div>
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJyZGvRdSy3NBuzgs7AcaAKJCARgmIxuS0YNDmciBTT5Wz9hjcd_bhBJ80n8nzC7qMhpXf3ohiJY8Q3EmefhJ-1XWqNerjd1AaXy1ZR3SYXKkZi3wmyUEv7DBmnYG_doTTd0JAiSFxAOlVbbNJckkU8nrI5gyiyYl2xFT0xbufo_CW8H557S8vi1XEXTLGa9uMYulPhrTr_6xeuKxWDI0T1S4-iyaf6i9bTg2m5EooapKiAUUAN5O4q7SUntDSJR-ZVvepn0_aLFDx');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Sarah Meyer</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">Applied 5h ago</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-yellow-50 text-yellow-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">78</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 text-[#647887] text-xs">
-                            <span class="material-symbols-outlined text-sm">language</span> Portfolio.co
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Column: À évaluer -->
-            <div class="kanban-column flex flex-col gap-4">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">À évaluer</h3>
-                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">8</span>
-                    </div>
-                    <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
-                </div>
-                <div class="flex flex-col gap-3 p-3 bg-gray-100/50 dark:bg-gray-900/50 rounded-xl flex-1 border border-dashed border-gray-300 dark:border-gray-700">
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC26ydYGbk9NUCUzvwu_JQExWfS5i2pTagATs7ij9lxqsbOrk78PlQmOhoxXPIeAfmQsJ82zvhsgXGRO8JHAXZrIXU26xiaMT0K3pD9gkaizIrVn1cT3G_cLZAu01SFt2G835ogdyRHSspyXItNw1KmuUnQc1vBE2Dyuz55dG0zwqzh4XEMr5pfSTHhX54tiEGaYx40qmjkQppsGMozJQ3m3QzQ4-8nQuImNNhTmh5VSDPoDPshBHrmroBQDaMySThOlQ22twrhZSQs');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Julien Lefebvre</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">In review</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">89</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">UX RESEARCH</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">FIGMA</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Column: Shortlist -->
-            <div class="kanban-column flex flex-col gap-4">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">Shortlist</h3>
-                        <span class="bg-primary text-white px-2 py-0.5 rounded-full text-xs font-bold">5</span>
-                    </div>
-                    <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
-                </div>
-                <div class="flex flex-col gap-3 p-3 bg-primary/5 dark:bg-primary/20 rounded-xl flex-1 border border-dashed border-primary/30">
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-primary/20 cursor-pointer relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-1 h-full bg-primary"></div>
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAADH_uq_auKjW4Io6tO-qUDa78yfp3r9ErrfvKv0n5llMQebCV9mcUwoQ6xdBfL9I0rxyAKXaFUQbTxoZzRlKqGMGv-FT59G549oGWxdkhn58A1-uN6rzldXu0ksAxLyo2qdpOTia3pTcsv3bzY9I9dgcLtkKXa8DwXp6amM4acCF0_MNmvSMrGExs5Z1ybLgfUf7ZNgdCXmw2xs60L9BuQvz86Bq1uKK5f9WV3FlcdYG8AOzBqybpMmimKG4zEop5mOxywKkZOoIx');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Emma Watson</p>
-                                    <p class="text-[10px] text-primary uppercase font-bold">Top Match</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">98</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 text-[#647887] text-xs">
-                            <span class="material-symbols-outlined text-sm">schedule</span> Last active 10m ago
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Column: Entretien -->
-            <div class="kanban-column flex flex-col gap-4">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">Entretien</h3>
-                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">3</span>
-                    </div>
-                    <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
-                </div>
-                <div class="flex flex-col gap-3 p-3 bg-gray-100/50 dark:bg-gray-900/50 rounded-xl flex-1 border border-dashed border-gray-300 dark:border-gray-700">
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYCWnujDzF7wxvv0T4TmVew83NjF6GjuJ2wOVlKCeRoNOiTmUPg_XU5sI-1ACA-eCxzVXMoyT8Q4xkTTw0gcKE1smGAdPPeu1pJi-JJWFwUe_mbT6g1YjflbMqOavVvqQgNead0ow1ffA6kyvLSUJdl5AGNOlyEoibmDSgDooejBsMugGVPi9uWiA6UDkUcrV-PDaVUCVnvxjmfSeAWyznjHSsTYtwFetr0KUv5bGi6ahfJQI4rclXOEUDY5EfZwJjEDkAvSckm31K');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Thomas Martin</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">Stage: Culture Fit</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">82</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-center gap-2 bg-primary text-white py-2 rounded-lg text-xs font-bold">
-                            <span class="material-symbols-outlined text-sm">calendar_today</span> Oct 12, 14:00
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Column: Offre envoyée -->
-            <div class="kanban-column flex flex-col gap-4">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">Offre envoyée</h3>
-                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">2</span>
-                    </div>
-                    <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
-                </div>
-                <div class="flex flex-col gap-3 p-3 bg-gray-100/50 dark:bg-gray-900/50 rounded-xl flex-1 border border-dashed border-gray-300 dark:border-gray-700">
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkD-GOJhJkv4RLT4vKTSlbuTgfs_Tn7Vf5tV2dEyX5OFCHWv3XhWab19YTJE7A8Keg3o1vZdZbGRqU_6FX22B7kM8C0o5ClCALv3zw6TFMzrRN00H9Jl1GaBeIG4pBHZtOUqjqyaH1Za_RPCI3a4Q5HV6wv-LMlpfviT5X0jKkOaD4d1ykd4msPAMuqswWFGVVyQITcx430SwTNitARUQSFUOHl7MKNiwSFqyDJAbD-mKfjKCeSnRIGCtm1KuAN0Rz8bQerEnsIIHs');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Lucas Bernard</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">Sent 1d ago</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">bolt</span>
-                                <span class="text-xs font-black">91</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 text-primary text-xs font-bold">
-                            <span class="material-symbols-outlined text-sm">mark_email_read</span> Waiting for signature
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Column: Embauché -->
-            <div class="kanban-column flex flex-col gap-4">
-                <div class="flex items-center justify-between px-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-sm text-primary dark:text-white uppercase tracking-wider">Embauché</h3>
-                        <span class="bg-[#e2e8f0] dark:bg-gray-700 text-[#475569] dark:text-gray-300 px-2 py-0.5 rounded-full text-xs font-bold">1</span>
-                    </div>
-                    <button class="text-[#647887] hover:text-primary transition-colors"><span class="material-symbols-outlined">add</span></button>
-                </div>
-                <div class="flex flex-col gap-3 p-3 bg-gray-100/50 dark:bg-gray-900/50 rounded-xl flex-1 border border-dashed border-gray-300 dark:border-gray-700">
-                    <div class="bg-white/60 dark:bg-gray-800/60 p-4 rounded-xl shadow-sm border border-[#dce1e5] dark:border-gray-700 cursor-pointer opacity-75 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
-                        <div class="flex justify-between items-start mb-3">
-                            <div class="flex items-center gap-3">
-                                <div class="size-10 rounded-full bg-cover bg-center" data-alt="Candidate profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9XcfshH1tCVuAuyXsK9nmzXb_GCgs6p6NmRmw9rTQ-zSkbsOoj3SxrtB2eTwJNfZl0heDBnKagtA2rI6RRYc9rfp9X8AhvkUghkiPHCvCGDem01aP1K4bMAoOijgyPXvwaxIKXv3RMxfK_So6e1rhgqlELS9lgZ6X4o6q9f2vEEoR--ML-caSV5aVBm3SHqnvjyR24Bu1DFqT8a00fj3tJfCH_5gxdhS2eCx4ZXIfb1B1LcUSqtfT7RwyxAbd2OulR2xwJdRrzfod');"></div>
-                                <div>
-                                    <p class="font-bold text-sm leading-tight text-slate-900 dark:text-white">Clara Petit</p>
-                                    <p class="text-[10px] text-[#647887] uppercase font-semibold">Hired on Oct 1</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-lg">
-                                <span class="material-symbols-outlined text-sm font-bold">verified</span>
-                            </div>
+                            <span class="material-symbols-outlined text-sm">description</span>
+                            <span *ngIf="item.meta">{{ item.meta }}</span>
+                            <span *ngIf="!item.meta">&nbsp;</span>
                         </div>
                     </div>
                 </div>

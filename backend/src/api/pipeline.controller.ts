@@ -170,21 +170,67 @@ export class PipelineController {
       if (!job) throw new Error('Job not found');
       if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-      // Update item stage and position
-      const updated = await this.prisma.pipelineItem.update({ where: { id }, data: { stageId: dto.toStageId, position: dto.position || 0 } });
+      // Default desired position
+      const toPos = typeof dto.position === 'number' ? dto.position : null;
 
-      // Create event
-      await this.prisma.pipelineEvent.create({
-        data: {
-          pipelineItemId: id,
-          fromStageId: fromStage.id,
-          toStageId: toStage.id,
-          byRecruiterId: recruiter ? recruiter.id : null,
-          meta: (dto.meta || {}) as any
+      // Transactional reorder:
+      const result = await this.prisma.$transaction(async (tx) => {
+        // Refresh item inside transaction
+        const current = await tx.pipelineItem.findUnique({ where: { id } });
+        if (!current) throw new Error('Item not found inside transaction');
+
+        // If moving within the same stage, reorder siblings appropriately
+        if (current.stageId === dto.toStageId) {
+          const fromPos = current.position ?? 0;
+          const desired = toPos ?? (await tx.pipelineItem.count({ where: { stageId: dto.toStageId } }));
+          if (fromPos < desired) {
+            // moving down: decrement positions between (fromPos+1 .. desired)
+            await tx.pipelineItem.updateMany({
+              where: { stageId: dto.toStageId, position: { gt: fromPos, lte: desired } },
+              data: { position: { decrement: 1 } }
+            });
+          } else if (fromPos > desired) {
+            // moving up: increment positions between (desired .. fromPos-1)
+            await tx.pipelineItem.updateMany({
+              where: { stageId: dto.toStageId, position: { gte: desired, lt: fromPos } },
+              data: { position: { increment: 1 } }
+            });
+          }
+
+          // Update the item position
+          return tx.pipelineItem.update({ where: { id }, data: { position: desired } });
         }
+
+        // Moving to a different stage:
+        const sourcePos = current.position ?? 0;
+        // Close gap in source stage: decrement positions > sourcePos
+        await tx.pipelineItem.updateMany({ where: { stageId: current.stageId, position: { gt: sourcePos } }, data: { position: { decrement: 1 } } });
+
+        // Destination position (end if not provided)
+        const destCount = await tx.pipelineItem.count({ where: { stageId: dto.toStageId } });
+        const destPos = toPos !== null ? Math.max(0, Math.min(toPos, destCount)) : destCount;
+
+        // Make room in destination: increment positions >= destPos
+        await tx.pipelineItem.updateMany({ where: { stageId: dto.toStageId, position: { gte: destPos } }, data: { position: { increment: 1 } } });
+
+        // Move item
+        const updated = await tx.pipelineItem.update({ where: { id }, data: { stageId: dto.toStageId, position: destPos } });
+
+        // Create event
+        await tx.pipelineEvent.create({
+          data: {
+            pipelineItemId: id,
+            fromStageId: fromStage.id,
+            toStageId: toStage.id,
+            byRecruiterId: recruiter ? recruiter.id : null,
+            meta: (dto.meta || {}) as any
+          }
+        });
+
+        return updated;
       });
 
-      return updated;
+      return result;
     } catch (e: any) {
       throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
     }
