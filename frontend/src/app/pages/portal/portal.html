@@ -1,0 +1,50 @@
+<div class="pt-8 pr-11 pb-8 pl-11 w-full">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-[32px] font-black tracking-tight text-primary dark:text-white">Portail</h1>
+      <p class="text-[#647887] dark:text-gray-400 text-sm">Accès rapide aux sections principales et ressources.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <a routerLink="/dashboard" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all">
+      <div class="flex items-center gap-4">
+        <div class="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">📊</div>
+        <div>
+          <h3 class="font-bold text-primary dark:text-white">Dashboard</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Vue d'ensemble des KPIs</p>
+        </div>
+      </div>
+    </a>
+
+    <a routerLink="/offres-emplois" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all">
+      <div class="flex items-center gap-4">
+        <div class="size-12 rounded-lg bg-accent-gold/10 text-accent-gold flex items-center justify-center">💼</div>
+        <div>
+          <h3 class="font-bold text-primary dark:text-white">Offres d'emploi</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Gérer vos offres publiées</p>
+        </div>
+      </div>
+    </a>
+
+    <a routerLink="/candidats" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all">
+      <div class="flex items-center gap-4">
+        <div class="size-12 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">🧑‍💻</div>
+        <div>
+          <h3 class="font-bold text-primary dark:text-white">Candidats</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Consulter et filtrer les candidatures</p>
+        </div>
+      </div>
+    </a>
+
+    <a routerLink="/analytics" class="group bg-white dark:bg-slate-900 p-6 rounded-lg shadow-sm border border-card-border dark:border-slate-800 hover:shadow-md transition-all">
+      <div class="flex items-center gap-4">
+        <div class="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center">📈</div>
+        <div>
+          <h3 class="font-bold text-primary dark:text-white">Analytics</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Rapports et insights</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

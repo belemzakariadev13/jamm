@@ -11,6 +11,7 @@ import { Connexion } from './pages/connexion/connexion';
 import { Settings } from './pages/settings/settings';
 import { SettingsProfil } from './pages/settings-profil/settings-profil';
 import { SettingsCompany } from './pages/settings-company/settings-company';
+import { Portal } from './pages/portal/portal';
 
 export const routes: Routes = [
     { path: 'dashboard', component: Dashboard },
@@ -22,6 +23,7 @@ export const routes: Routes = [
     { path: 'details-candidats', component: DetailsCandidats },
     { path: 'pipeline', component: Pipeline },
     { path: 'analytics', component: Analytics },
+    { path: 'portail', component: Portal },
     { path: 'settings', component: Settings, children: [
         { path: '', redirectTo: 'profile', pathMatch: 'full' },
         { path: 'profile', component: SettingsProfil },
