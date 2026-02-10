@@ -22,19 +22,19 @@ const AiResponseSchema = z.object({
 @Injectable()
 export class AiService {
   private readonly logger = new Logger(AiService.name);
-  private readonly openRouterKey = process.env.OPENROUTER_API_KEY;
-  private readonly openRouterUrl = process.env.OPENROUTER_API_URL || 'https://openrouter.ai/api/v1/chat/completions';
-  // Default OpenRouter model switched to Groq ('groq-1') — override with OPENROUTER_MODEL in .env if needed
-  private readonly openRouterModel = process.env.OPENROUTER_MODEL || 'groq-1';
+  // Prefer GROQ configuration; fall back to legacy OPENROUTER_* env vars for compatibility
+  private readonly groqKey = process.env.GROQ_API_KEY || process.env.OPENROUTER_API_KEY;
+  private readonly groqUrl = process.env.GROQ_API_URL || process.env.OPENROUTER_API_URL || 'https://api.groq.ai/v1/models/groq-1/outputs';
+  private readonly groqModel = process.env.GROQ_MODEL || process.env.OPENROUTER_MODEL || 'groq-1';
   private readonly deepSeekKey = process.env.DEEPSEEK_API_KEY || 'sk-b40f71a0ea1748e7b472cd2402e5aa60';
   private readonly deepSeekUrl = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/v1/chat/completions';
 
   // Quick name extraction for immediate display after text extraction
   async extractCandidateName(cvText: string): Promise<{ firstName: string | null; lastName: string | null }> {
-    // Try OpenRouter first for name extraction
-    if (this.openRouterKey) {
+    // Try GROQ first for name extraction (falls back to OpenRouter env if present)
+    if (this.groqKey) {
       try {
-        this.logger.log('Using OpenRouter for quick name extraction');
+        this.logger.log('Using Groq for quick name extraction');
         const messages = [
           { role: 'system', content: 'You are a CV parser. Extract only the candidate\'s first and last name from the CV text. Return a JSON object with firstName and lastName fields.' },
           { role: 'user', content: `Extract the candidate's name from this CV text. Return only a JSON object like {"firstName": "John", "lastName": "Smith"} or {"firstName": null, "lastName": null} if no name found.
@@ -43,16 +43,16 @@ CV Text: ${cvText.substring(0, 2000)}` },
         ];
 
         const resp = await axios.post(
-          this.openRouterUrl,
+          this.groqUrl,
           {
-            model: this.openRouterModel,
+            model: this.groqModel,
             messages,
             temperature: 0.1,
             max_tokens: 100,
           },
           {
             headers: {
-              Authorization: `Bearer ${this.openRouterKey}`,
+              Authorization: `Bearer ${this.groqKey}`,
               'Content-Type': 'application/json',
             },
             timeout: 15_000, // Shorter timeout for quick extraction
@@ -72,7 +72,7 @@ CV Text: ${cvText.substring(0, 2000)}` },
           this.logger.warn('Failed to parse name extraction response', content);
         }
       } catch (err: any) {
-        this.logger.error('OpenRouter name extraction failed', err?.message ?? err);
+        this.logger.error('Groq name extraction failed', err?.message ?? err);
       }
     }
 
@@ -198,9 +198,9 @@ CV Text: ${cvText.substring(0, 2000)}` },
   }
 
   async score(payload: any) {
-    if (this.openRouterKey) {
+    if (this.groqKey) {
       try {
-        this.logger.log(`Using OpenRouter AI provider with model: ${this.openRouterModel}`);
+        this.logger.log(`Using Groq AI provider with model: ${this.groqModel}`);
         const messages = [
           { role: 'system', content: 'You are a CV analysis assistant. Analyze the provided CV text and job offer, then return a JSON response with candidate information extraction and scoring.' },
           { role: 'user', content: `Please analyze this CV for the job position. Extract the candidate's name, email, phone, experience, and give a score from 0-100 on how well they match the job.
@@ -231,23 +231,23 @@ Return your response as a JSON object with this exact structure:
         ];
 
         const resp = await axios.post(
-          this.openRouterUrl,
+          this.groqUrl,
           {
-            model: this.openRouterModel,
+            model: this.groqModel,
             messages,
             temperature: 0.1,
             max_tokens: 1000,
           },
           {
             headers: {
-              Authorization: `Bearer ${this.openRouterKey}`,
+              Authorization: `Bearer ${this.groqKey}`,
               'Content-Type': 'application/json',
             },
             timeout: 45_000,
           },
         );
 
-        // OpenRouter/OpenAI-style response parsing
+        // Groq/OpenAI-style response parsing
         const content = resp?.data?.choices?.[0]?.message?.content ?? resp?.data?.choices?.[0]?.text ?? '';
 
         // Attempt to parse JSON from content
@@ -261,11 +261,11 @@ Return your response as a JSON object with this exact structure:
             try {
               parsed = JSON.parse(jsonMatch[0]);
             } catch (e) {
-              this.logger.error('Failed to parse JSON from OpenRouter response', content);
+              this.logger.error('Failed to parse JSON from Groq response', content);
               throw new Error('Could not parse JSON from model output');
             }
           } else {
-            this.logger.error('No JSON found in OpenRouter response', content);
+            this.logger.error('No JSON found in Groq response', content);
             throw new Error('Could not parse JSON from model output');
           }
         }
@@ -273,17 +273,17 @@ Return your response as a JSON object with this exact structure:
         // Validate response shape with zod
         const valid = AiResponseSchema.safeParse(parsed);
         if (!valid.success) {
-          this.logger.warn('OpenRouter response did not validate against schema', JSON.stringify(valid.error.format()));
+          this.logger.warn('Groq response did not validate against schema', JSON.stringify(valid.error.format()));
           // fallback to return raw parsed result with a low confidence
           parsed.confidence = parsed.confidence ?? 0.3;
           parsed.score = parsed.score ?? 0;
           return parsed;
         }
 
-        this.logger.log(`OpenRouter scoring done for ${payload.application_id ?? '(no id)'} -> ${valid.data.score}`);
+        this.logger.log(`Groq scoring done for ${payload.application_id ?? '(no id)'} -> ${valid.data.score}`);
         return valid.data as any;
       } catch (err: any) {
-        this.logger.error('OpenRouter scoring failed', err?.message ?? err);
+        this.logger.error('Groq scoring failed', err?.message ?? err);
         // fallback to other providers below
       }
     }

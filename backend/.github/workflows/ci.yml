@@ -67,11 +67,11 @@ jobs:
       - name: Optional: enforce secrets present (opt-in)
         if: secrets.ENFORCE_SECRETS == 'true'
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: |
           echo "Checking required secrets..."
-          if [ -z "$OPENROUTER_API_KEY" ]; then echo "Missing OPENROUTER_API_KEY"; exit 1; fi
+          if [ -z "$GROQ_API_KEY" ]; then echo "Missing GROQ_API_KEY"; exit 1; fi
           if [ -z "$JWT_SECRET" ]; then echo "Missing JWT_SECRET"; exit 1; fi
 
       - name: Validate OpenAPI spec is up-to-date
