@@ -72,4 +72,5 @@ async function testRealTextExtraction() {
   }
 }
 
-testRealTextExtraction();
+// Deprecated: moved to scripts/deprecated-tests/test-text-extraction.ts
+console.log('This manual test has been archived and moved to scripts/deprecated-tests/test-text-extraction.ts');

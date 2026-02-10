@@ -134,4 +134,5 @@ Téléphone: +33 1 23 45 67 89`;
   }
 }
 
-testFullCVUploadFlow();
+// Deprecated: moved to scripts/deprecated-tests/test-integration-cv.ts
+console.log('This manual integration test has been archived and moved to scripts/deprecated-tests/test-integration-cv.ts');

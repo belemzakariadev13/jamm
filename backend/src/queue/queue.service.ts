@@ -187,6 +187,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     let extractedText = '';
     // Declare candidateName at function level for broader scope
     let candidateName: { firstName: string | null; lastName: string | null } = { firstName: null, lastName: null };
+    // Buffer for attachment download is declared here so later image extraction can access it
+    let buffer: Buffer | null = null;
 
     console.log(`processJob start ${jobId}, dbService present=${!!(this as any).dbService}`);
     this.logger.log(`Starting processJob ${jobId}`);
@@ -198,7 +200,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         const first = attachments[0];
         const url = first.url;
         this.logger.log(`Downloading attachment ${url} for job ${jobId}`);
-        const buffer = await this.downloadAttachmentToBuffer(url);
+        buffer = await this.downloadAttachmentToBuffer(url);
 
         if (!buffer || buffer.length === 0) {
           this.logger.warn(`Attachment download failed or empty for job ${jobId}, falling back to email body text.`);
@@ -248,6 +250,16 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         metadata: data.meta ?? {},
       });
       const aiDuration = Date.now() - start;
+
+      // Summarize CV/email text and attach to aiResult.summary (async but done inline for now)
+      try {
+        const summary = await (this as any).aiService.summarize(extractedText);
+        if (summary && summary.length > 0) {
+          aiResult.summary = summary;
+        }
+      } catch (e) {
+        this.logger.warn('Summarization failed: ' + (e as any).message);
+      }
 
       // Metrics: observe duration and increment processed
       try {
@@ -310,7 +322,16 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       this.logger.debug(`Writing ai_result with persisted: ${JSON.stringify(persisted)}`);
       await writeFile(outPath, JSON.stringify({ jobId, aiResult, jobData: data, persisted }, null, 2), 'utf8');
       this.logger.log(`AI result written to ${outPath}`);
-
+    } catch (err: any) {
+      this.logger.error(`processJob failed for ${jobId}: ${err?.message ?? err}`);
+      // Persist failure log
+      try {
+        await (this as any).dbService.createAnalysisLog(null, 'FAILED', String(err?.message ?? err), 0);
+      } catch (e) {
+        this.logger.error('Failed to write analysis log for failure', e as any);
+      }
+      throw err;
+    }
   }
 
   // Extract images from a CV buffer by invoking the Python extraction script
@@ -343,17 +364,6 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       return parsed;
     } catch (e) {
       throw new Error('Failed to parse image extraction script output: ' + e);
-    }
-  }
-    } catch (err: any) {
-      this.logger.error(`processJob failed for ${jobId}: ${err?.message ?? err}`);
-      // Persist failure log
-      try {
-        await (this as any).dbService.createAnalysisLog(null, 'FAILED', String(err?.message ?? err), 0);
-      } catch (e) {
-        this.logger.error('Failed to write analysis log for failure', e as any);
-      }
-      throw err;
     }
   }
 

@@ -46,4 +46,21 @@ describe('AiService', () => {
     expect(out).toHaveProperty('score');
     expect(typeof out.score).toBe('number');
   });
+
+  it('uses GROQ env and sends Authorization header', async () => {
+    // Ensure GROQ env is preferred
+    process.env.GROQ_API_KEY = 'groq-test-key';
+    process.env.GROQ_API_URL = 'https://api.groq.com/openai/v1/responses';
+    const svc = new AiService();
+
+    const apiResponse = { data: { choices: [{ message: { content: JSON.stringify({ application_id: 'g1', score: 77 }) } }] } } as any;
+    mockedAxios.post.mockResolvedValueOnce(apiResponse);
+
+    const out = await svc.score({ application_id: 'g1', job_offer: {}, cv: { text: 'groq test' } });
+    expect(out.score).toBe(77);
+    // The file contains other tests which also call axios; assert that at least one of the calls used the GROQ Authorization header
+    const calls = mockedAxios.post.mock.calls as any[];
+    const found = calls.some(c => c[2]?.headers?.Authorization === `Bearer ${process.env.GROQ_API_KEY}`);
+    expect(found).toBeTruthy();
+  });
 });

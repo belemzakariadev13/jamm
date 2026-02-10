@@ -11,64 +11,64 @@ datasource db {
 }
 
 model Companies {
-  id          String   @id @default(uuid())
-  name        String
-  domain      String?
-  settings    Json?
-  website     String?
-  industry    String?
-  companySize String?
+  id            String       @id @default(uuid())
+  name          String
+  domain        String?
+  settings      Json?
+  website       String?
+  industry      String?
+  companySize   String?
   businessEmail String?
-  phoneNumber String?
-  address     String?
-  linkedin    String?
-  twitter     String?
-  facebook    String?
-  logoUrl     String?
-  plan        String?   // Plan / tier name (ex: 'Premium Enterprise')
-  isPremium   Boolean?  @default(false)
-  recruiters  Recruiters[]
-  jobOffers   JobOffers[]
-  portals     Portal[]
+  phoneNumber   String?
+  address       String?
+  linkedin      String?
+  twitter       String?
+  facebook      String?
+  logoUrl       String?
+  plan          String? // Plan / tier name (ex: 'Premium Enterprise')
+  isPremium     Boolean?     @default(false)
+  recruiters    Recruiters[]
+  jobOffers     JobOffers[]
+  portals       Portal[]
 }
 
 model Recruiters {
-  id            String   @id @default(uuid())
-  companyId     String
-  email         String   @unique
-  passwordHash  String
-  role          String
-  responsible   String?
-  firstName     String?
-  lastName      String?
-  bio           String?
-  avatarUrl     String?
-  isVerified    Boolean  @default(false)
-  themePref     String?   // 'light' | 'dark' | 'system'
-  company       Companies @relation(fields: [companyId], references: [id])
-  jobOffers     JobOffers[]
+  id              String            @id @default(uuid())
+  companyId       String
+  email           String            @unique
+  passwordHash    String
+  role            String
+  responsible     String?
+  firstName       String?
+  lastName        String?
+  bio             String?
+  avatarUrl       String?
+  isVerified      Boolean           @default(false)
+  themePref       String? // 'light' | 'dark' | 'system'
+  company         Companies         @relation(fields: [companyId], references: [id])
+  jobOffers       JobOffers[]
   recruiterEmails RecruiterEmails[]
-  refreshTokens RefreshTokens[]
-  candidateNotes CandidateNotes[]
-  jobOfferTeams JobOfferTeam[]
-  pipelineItems PipelineItem[]
-  pipelineEvents PipelineEvent[]
+  refreshTokens   RefreshTokens[]
+  candidateNotes  CandidateNotes[]
+  jobOfferTeams   JobOfferTeam[]
+  pipelineItems   PipelineItem[]
+  pipelineEvents  PipelineEvent[]
 }
 
 model RecruiterEmails {
-  id          String   @id @default(uuid())
+  id          String     @id @default(uuid())
   recruiterId String
   email       String
-  label       String?  // Libellé optionnel pour l'email (ex: "Principal", "Secondaire", etc.)
-  isPrimary   Boolean  @default(false)
-  createdAt   DateTime @default(now())
+  label       String? // Libellé optionnel pour l'email (ex: "Principal", "Secondaire", etc.)
+  isPrimary   Boolean    @default(false)
+  createdAt   DateTime   @default(now())
   recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
 
   @@unique([recruiterId, email])
 }
 
 model JobOffers {
-  id               String   @id @default(uuid())
+  id               String          @id @default(uuid())
   companyId        String
   createdById      String
   title            String
@@ -76,46 +76,46 @@ model JobOffers {
   rawDescription   String
   benchmarks       Json?
   status           String
-  contractType     String?    // CDI, CDD, Stage, Alternance
+  contractType     String? // CDI, CDD, Stage, Alternance
   workLocation     String?
-  workMode         String?    // Plein temps, Remote, Hybride
-  experience       String?    // e.g. "Senior", "Mid-Level"
-  rating           Float?     @default(0)
+  workMode         String? // Plein temps, Remote, Hybride
+  experience       String? // e.g. "Senior", "Mid-Level"
+  rating           Float?          @default(0)
   postedAt         DateTime?
-  expiresAt        DateTime?   // Expiration date and time for the job posting
+  expiresAt        DateTime? // Expiration date and time for the job posting
   responsibilities Json?
   requirements     Json?
   skills           Json?
   pipelineStats    Json?
   team             Json?
-  createdAt        DateTime @default(now())
-  company          Companies @relation(fields: [companyId], references: [id])
-  createdBy        Recruiters @relation(fields: [createdById], references: [id])
+  createdAt        DateTime        @default(now())
+  company          Companies       @relation(fields: [companyId], references: [id])
+  createdBy        Recruiters      @relation(fields: [createdById], references: [id])
   jobOfferTeams    JobOfferTeam[]
   applications     Applications[]
   pipelineStages   PipelineStage[]
 }
 
 model Candidates {
-  id                     String   @id @default(uuid())
-  email                  String   @unique
-  firstName              String?
-  lastName               String?
-  phone                  String?
-  linkedinUrl            String?
-  totalExperienceYears   Int?
-  title                  String?
-  location               String?
-  avatarUrl              String?
-  gayaScore              Float?
-  skills                 Json?
-  latestCvUrl            String?
-  applications           Applications[]
-  notes                  CandidateNotes[]
+  id                   String           @id @default(uuid())
+  email                String           @unique
+  firstName            String?
+  lastName             String?
+  phone                String?
+  linkedinUrl          String?
+  totalExperienceYears Int?
+  title                String?
+  location             String?
+  avatarUrl            String?
+  gayaScore            Float?
+  skills               Json?
+  latestCvUrl          String?
+  applications         Applications[]
+  notes                CandidateNotes[]
 }
 
 model Applications {
-  id               String   @id @default(uuid())
+  id               String         @id @default(uuid())
   jobOfferId       String?
   candidateId      String
   cvFileUrl        String?
@@ -123,15 +123,16 @@ model Applications {
   score            Float?
   aiAnalysisReport Json?
   status           String
-  receivedAt       DateTime @default(now())
-  jobOffer         JobOffers? @relation(fields: [jobOfferId], references: [id])
-  candidate        Candidates @relation(fields: [candidateId], references: [id])
+  receivedAt       DateTime       @default(now())
+  jobOffer         JobOffers?     @relation(fields: [jobOfferId], references: [id])
+  candidate        Candidates     @relation(fields: [candidateId], references: [id])
   analysisLogs     AnalysisLogs[]
   pipelineItem     PipelineItem?
+  cvImages         CvImages[]
 }
 
 model AnalysisLogs {
-  id            String   @id @default(uuid())
+  id            String       @id @default(uuid())
   applicationId String
   step          String
   errorMessage  String?
@@ -146,19 +147,19 @@ model CandidateNotes {
   content     String
   createdAt   DateTime @default(now())
 
-  candidate   Candidates @relation(fields: [candidateId], references: [id], onDelete: Cascade)
-  author      Recruiters? @relation(fields: [authorId], references: [id])
+  candidate Candidates  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  author    Recruiters? @relation(fields: [authorId], references: [id])
 }
 
 model JobOfferTeam {
-  id          String   @id @default(uuid())
+  id          String  @id @default(uuid())
   jobOfferId  String
   recruiterId String
   role        String?
   tag         String?
 
-  jobOffer    JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
-  recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+  jobOffer  JobOffers  @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+  recruiter Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
 }
 
 // -------------------------
@@ -174,7 +175,7 @@ model PipelineStage {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  jobOffer   JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+  jobOffer   JobOffers       @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
   items      PipelineItem[]
   eventsFrom PipelineEvent[] @relation("PipelineEvent_from")
   eventsTo   PipelineEvent[] @relation("PipelineEvent_to")
@@ -189,10 +190,10 @@ model PipelineItem {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  application   Applications @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  stage         PipelineStage @relation(fields: [stageId], references: [id], onDelete: Cascade)
-  assignedTo    Recruiters? @relation(fields: [assignedToId], references: [id])
-  events        PipelineEvent[]
+  application Applications    @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  stage       PipelineStage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  assignedTo  Recruiters?     @relation(fields: [assignedToId], references: [id])
+  events      PipelineEvent[]
 }
 
 model PipelineEvent {
@@ -204,39 +205,39 @@ model PipelineEvent {
   meta           Json?
   createdAt      DateTime @default(now())
 
-  pipelineItem   PipelineItem @relation(fields: [pipelineItemId], references: [id], onDelete: Cascade)
-  fromStage      PipelineStage? @relation("PipelineEvent_from", fields: [fromStageId], references: [id])
-  toStage        PipelineStage? @relation("PipelineEvent_to", fields: [toStageId], references: [id])
-  byRecruiter    Recruiters? @relation(fields: [byRecruiterId], references: [id])
+  pipelineItem PipelineItem   @relation(fields: [pipelineItemId], references: [id], onDelete: Cascade)
+  fromStage    PipelineStage? @relation("PipelineEvent_from", fields: [fromStageId], references: [id])
+  toStage      PipelineStage? @relation("PipelineEvent_to", fields: [toStageId], references: [id])
+  byRecruiter  Recruiters?    @relation(fields: [byRecruiterId], references: [id])
 }
 
 model Portal {
   id           String   @id @default(uuid())
-  companyId    String?  // optional: portal may be global or attached to a company
+  companyId    String? // optional: portal may be global or attached to a company
   title        String
   slug         String   @unique
   description  String?
   heroImageUrl String?
   ctaText      String?
   ctaUrl       String?
-  formConfig   Json?    // JSON schema/configuration for the candidate application form
+  formConfig   Json? // JSON schema/configuration for the candidate application form
   settings     Json?
   visibility   String?  @default("public") // 'public' | 'private' | 'company'
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  company      Companies? @relation(fields: [companyId], references: [id])
+  company Companies? @relation(fields: [companyId], references: [id])
 }
 
 model DlqEntries {
-  id            String   @id @default(uuid())
+  id            String    @id @default(uuid())
   originalJobId String
   payload       Json
   failedReason  String?
   attemptsMade  Int
-  movedAt       DateTime @default(now())
-  requeued      Boolean  @default(false)
+  movedAt       DateTime  @default(now())
+  requeued      Boolean   @default(false)
   resolvedAt    DateTime?
 }
 
@@ -249,7 +250,7 @@ model RefreshTokens {
   revoked     Boolean  @default(false)
   createdAt   DateTime @default(now())
 
-  recruiter   Recruiters @relation(fields: [recruiterId], references: [id])
+  recruiter Recruiters @relation(fields: [recruiterId], references: [id])
 }
 
 // Extracted CV images (stored when enabled)
@@ -263,6 +264,5 @@ model CvImages {
   isFace        Boolean  @default(false)
   uploadedAt    DateTime @default(now())
 
-  application   Applications @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  application Applications @relation(fields: [applicationId], references: [id], onDelete: Cascade)
 }
-

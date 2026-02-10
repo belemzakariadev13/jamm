@@ -24,8 +24,8 @@ export class AiService {
   private readonly logger = new Logger(AiService.name);
   // Prefer GROQ configuration; fall back to legacy OPENROUTER_* env vars for compatibility
   private readonly groqKey = process.env.GROQ_API_KEY || process.env.OPENROUTER_API_KEY;
-  private readonly groqUrl = process.env.GROQ_API_URL || process.env.OPENROUTER_API_URL || 'https://api.groq.ai/v1/models/groq-1/outputs';
-  private readonly groqModel = process.env.GROQ_MODEL || process.env.OPENROUTER_MODEL || 'groq-1';
+  private readonly groqUrl = process.env.GROQ_API_URL || process.env.OPENROUTER_API_URL || 'https://api.groq.com/openai/v1/responses';
+  private readonly groqModel = process.env.GROQ_MODEL || process.env.OPENROUTER_MODEL || 'llama-3.1-8b-instant';
   private readonly deepSeekKey = process.env.DEEPSEEK_API_KEY || 'sk-b40f71a0ea1748e7b472cd2402e5aa60';
   private readonly deepSeekUrl = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/v1/chat/completions';
 
@@ -46,9 +46,9 @@ CV Text: ${cvText.substring(0, 2000)}` },
           this.groqUrl,
           {
             model: this.groqModel,
-            messages,
+            input: messages,
             temperature: 0.1,
-            max_tokens: 100,
+            max_output_tokens: 100,
           },
           {
             headers: {
@@ -197,6 +197,42 @@ CV Text: ${cvText.substring(0, 2000)}` },
     return { firstName: null, lastName: null };
   }
 
+  // Summarize CV text in one sentence (French)
+  async summarize(text: string) {
+    if (!text || text.trim().length === 0) return '';
+    if (this.groqKey) {
+      try {
+        this.logger.log('Using Groq to summarize CV');
+        const messages = [
+          { role: 'system', content: 'Vous êtes un assistant qui résume des CV en une phrase en français.' },
+          { role: 'user', content: `Résume en une seule phrase (français) le texte suivant :\n\n${text.substring(0, 4000)}` },
+        ];
+
+        const resp = await axios.post(
+          this.groqUrl,
+          {
+            model: this.groqModel,
+            input: messages,
+            temperature: 0.2,
+            max_output_tokens: 120,
+          },
+          { headers: { Authorization: `Bearer ${this.groqKey}`, 'Content-Type': 'application/json' }, timeout: 45000 },
+        );
+
+        const content = resp?.data?.output?.find((o: any) => o.type === 'message')?.content?.[0]?.text ?? '';
+        // If content is JSON or contains the text, return text
+        if (typeof content === 'string' && content.trim().length > 0) return content.trim();
+      } catch (err: any) {
+        this.logger.error('Groq summarization failed', err?.message ?? err);
+      }
+    }
+
+    // Fallback: simple heuristic summary (first meaningful line)
+    const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+    if (lines.length > 0) return lines[0].slice(0, 300);
+    return text.slice(0, 300);
+  }
+
   async score(payload: any) {
     if (this.groqKey) {
       try {
@@ -234,9 +270,9 @@ Return your response as a JSON object with this exact structure:
           this.groqUrl,
           {
             model: this.groqModel,
-            messages,
+            input: messages,
             temperature: 0.1,
-            max_tokens: 1000,
+            max_output_tokens: 1000,
           },
           {
             headers: {

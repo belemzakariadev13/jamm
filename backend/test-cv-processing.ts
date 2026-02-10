@@ -54,11 +54,5 @@ async function testNameExtraction() {
   console.log(`✅ Nom extrait: ${firstName} ${lastName}`);
 }
 
-// Exécution des tests
-testCVProcessing().then(() => {
-  return testNameExtraction();
-}).then(() => {
-  console.log('\n✨ Tous les tests terminés avec succès !');
-}).catch((error) => {
-  console.error('\n💥 Erreur générale:', error);
-});
+// Deprecated: moved to scripts/deprecated-tests/test-cv-processing.ts
+console.log('This manual test has been archived and moved to scripts/deprecated-tests/test-cv-processing.ts');
