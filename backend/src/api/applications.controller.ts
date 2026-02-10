@@ -82,7 +82,7 @@ export class ApplicationsController {
 
     // Persist summary inside aiAnalysisReport JSON
     const existing = appRec.aiAnalysisReport ?? {};
-    const updated = { ...existing, summary };
+    const updated = { ...(existing as any), summary };
     await this.prisma.applications.update({ where: { id }, data: { aiAnalysisReport: updated } });
 
     return { summary };

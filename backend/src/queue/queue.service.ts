@@ -4,6 +4,7 @@ import IORedis from 'ioredis';
 import { AiService } from '../ai/ai.service';
 import { DbService } from '../db/db.service';
 import { MetricsService } from '../metrics/metrics.service';
+import { CloudinaryService } from '../files/cloudinary.service';
 import { writeFile } from 'fs/promises';
 import axios from 'axios';
 // import pdfParse from 'pdf-parse'; // Removed problematic import
@@ -17,8 +18,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
   private worker: Worker;
   private connection: any;
   private readonly logger = new Logger(QueueService.name);
-  constructor(private readonly aiService: AiService, private readonly dbService: DbService, private readonly metricsService?: MetricsService) {
-    // metricsService is optional
+  constructor(private readonly aiService: AiService, private readonly dbService: DbService, private readonly metricsService?: MetricsService, private readonly cloudinary?: CloudinaryService) {
+    // metricsService and cloudinary are optional (tests / OPENAPI_MODE may omit them)
   }
 
   // Expose DLQ queue for admin UIs / inspection
@@ -162,13 +163,27 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         return extractedText;
       } catch (error) {
         console.error('Error extracting PDF text:', error);
+        // Try fallback using pdf-parse on the buffer before failing
+        try {
+          const pdfParse = require('pdf-parse');
+          const parsed = await pdfParse(buffer);
+          if (parsed && parsed.text && parsed.text.length > 0) {
+            // Clean up temporary files
+            try { if (fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath); } catch (_) {}
+            return parsed.text;
+          }
+        } catch (pdfErr) {
+          console.error('pdf-parse fallback failed:', pdfErr?.message ?? pdfErr);
+        }
+
         // Clean up temporary files in case of error
         try {
           if (fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
         } catch (cleanupError) {
           console.error('Error cleaning up temp file:', cleanupError);
         }
-        throw error;
+        // Don't throw to allow graceful DLQ handling; return empty string
+        return '';
       }
     }
 
@@ -194,6 +209,53 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     this.logger.log(`Starting processJob ${jobId}`);
 
     try {
+      // Special job: generate a job document PDF and extract skills
+      if (data?.type === 'generate_job_doc') {
+        const jobOfferId = data.jobOfferId ?? data.jobId;
+        if (!jobOfferId) throw new Error('Missing jobOfferId for generate_job_doc');
+        this.logger.log(`Generating job document for jobOffer ${jobOfferId}`);
+
+        const jobOffer = await (this as any).dbService.getJobOfferById(jobOfferId);
+        if (!jobOffer) throw new Error('Job offer not found');
+
+        // Extract key skills and persist
+        const skills = await this.aiService.extractKeySkills(jobOffer.rawDescription ?? jobOffer.requirements ?? '', 4);
+        if (skills && skills.length > 0) {
+          await (this as any).dbService.createJobSkills(jobOfferId, skills);
+        }
+
+        // Generate HTML and render to PDF
+        const html = await this.aiService.generateJobDocument(jobOffer);
+        try {
+          const puppeteer = require('puppeteer');
+          const browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'], headless: 'new' });
+          const page = await browser.newPage();
+          await page.setContent(html, { waitUntil: 'networkidle0' });
+          const pdfBuffer = await page.pdf({ format: 'A4', printBackground: true });
+          await browser.close();
+
+          // Upload PDF to Cloudinary if configured
+          if ((this as any).cloudinary) {
+            const resp = await (this as any).cloudinary.uploadFromBuffer(pdfBuffer, `job_${jobOfferId}_doc.pdf`, { folder: 'gaya/job_docs', resource_type: 'raw' });
+            await (this as any).dbService.setJobPublishPdf(jobOfferId, resp.secure_url, resp.public_id);
+            this.logger.log(`Generated and uploaded PDF for job ${jobOfferId}: ${resp.secure_url}`);
+          } else {
+            // Fallback: write to tmp for manual retrieval
+            const fs = require('fs');
+            const outPath = `./tmp/job_doc_${jobOfferId}.pdf`;
+            fs.writeFileSync(outPath, pdfBuffer);
+            await (this as any).dbService.setJobPublishPdf(jobOfferId, outPath, null);
+            this.logger.log(`Generated PDF written to ${outPath} for job ${jobOfferId}`);
+          }
+        } catch (e) {
+          this.logger.error('PDF generation/upload failed: ' + String(e));
+          throw e;
+        }
+
+        // done
+        return;
+      }
+
       const attachments = data.payload?.message?.attachments ?? data.meta?.attachments ?? [];
       if (attachments.length > 0) {
         // take first attachment

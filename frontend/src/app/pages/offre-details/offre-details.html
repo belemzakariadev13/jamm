@@ -18,6 +18,11 @@
             <span class="material-symbols-outlined text-lg">share</span>
             <span class="ml-1">Share Job</span>
           </button>
+          <button (click)="generateDocument()" [disabled]="isGenerating" aria-label="Generate document" title="Generate PDF" class="px-4 py-2 bg-secondary text-white rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0 shadow-lg hover:bg-secondary/90 transition-colors">
+            <span *ngIf="!isGenerating" class="material-symbols-outlined text-lg">picture_as_pdf</span>
+            <span *ngIf="isGenerating" class="material-symbols-outlined animate-spin text-lg">autorenew</span>
+            <span class="ml-1">Générer document</span>
+          </button>
           <button (click)="close()" aria-label="Close offer" class="px-3 py-2 md:px-4 md:py-2 border border-slate-200 dark:border-slate-700 text-slate-600 rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0 hover:bg-red-50 hover:text-red-700 hover:border-red-200 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors">
             <span class="material-symbols-outlined text-lg">block</span>
             <span class="hidden sm:inline">Close</span>
@@ -91,6 +96,18 @@
                 </div>
               </div>
             </div>
+          </section>
+
+          <section class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-card-border dark:border-slate-800 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Job Document</h3>
+            <div *ngIf="job.publishPdfUrl; else noDoc">
+              <a [href]="job.publishPdfUrl" target="_blank" class="text-primary-blue font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined">picture_as_pdf</span> Télécharger le document</a>
+              <div *ngIf="generateMessage" class="text-xs text-slate-500 mt-2">{{ generateMessage }}</div>
+            </div>
+            <ng-template #noDoc>
+              <div class="text-sm text-slate-500">Aucun document généré pour le moment.</div>
+              <div *ngIf="generateMessage" class="text-xs text-slate-500 mt-2">{{ generateMessage }}</div>
+            </ng-template>
             <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
               <div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg">
                 <span class="material-symbols-outlined text-primary-blue">info</span>
@@ -147,8 +164,14 @@
               </div>
 
               <div class="size-16 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
-                <img *ngIf="c.avatarUrl" class="w-full h-full object-cover" [src]="c.avatarUrl" alt="{{ c.name }}" />
-                <span *ngIf="!c.avatarUrl" class="text-xl">{{ c.firstName? c.firstName[0] : (c.name? c.name[0] : 'U') }}</span>
+                <ng-container *ngIf="c.avatarUrl; else avatarFallback">
+                  <img class="w-full h-full object-cover" [src]="c.avatarUrl" alt="{{ c.name }}" />
+                </ng-container>
+                <ng-template #avatarFallback>
+                  <img *ngIf="c.gender === 'male'" class="w-full h-full object-cover" src="/assets/avatar_m.svg" alt="male avatar" />
+                  <img *ngIf="c.gender === 'female'" class="w-full h-full object-cover" src="/assets/avatar_f.svg" alt="female avatar" />
+                  <span *ngIf="!c.gender" class="text-xl">{{ c.firstName? c.firstName[0] : (c.name? c.name[0] : 'U') }}</span>
+                </ng-template>
               </div>
 
               <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ c.name || (c.firstName + ' ' + c.lastName) }}</h3>
@@ -164,9 +187,15 @@
                 <span *ngFor="let s of (c.skills || []).slice(0,3)" class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">{{ s.name || s }}</span>
               </div>
 
-              <button (click)="viewCandidate(c.id)" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                Voir
-              </button>
+              <div class="flex gap-2 w-full">
+                <a *ngIf="c.cvUrl" [href]="c.cvUrl" target="_blank" class="flex-1 py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20 text-center">
+                  <span class="material-symbols-outlined align-middle">picture_as_pdf</span>
+                  <span class="ml-2">CV</span>
+                </a>
+                <button (click)="viewCandidate(c.id)" class="flex-1 py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
+                  Voir
+                </button>
+              </div>
             </div>
           </article>
         </div>

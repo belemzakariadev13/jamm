@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-offre-details',
@@ -15,7 +16,7 @@ export class OffreDetails implements OnInit {
   candidates: any[] = [];
   selectedTab: string = 'overview';
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(private route: ActivatedRoute, private router: Router, private toastService: ToastService) {}
 
 
   ngOnInit(): void {
@@ -62,11 +63,11 @@ export class OffreDetails implements OnInit {
       ]
     };
 
-    // sample candidates for the Candidates tab
+    // sample candidates for the Candidates tab (mock data - use until DB has real data)
     this.candidates = [
-      { id: 'c1', name: 'Alice Martin', appliedAt: '3 days ago', status: 'Screening', score: 82 },
-      { id: 'c2', name: 'Bob Laurent', appliedAt: '1 week ago', status: 'Interview', score: 75 },
-      { id: 'c3', name: 'Caroline Petit', appliedAt: '5 days ago', status: 'Applied', score: 68 }
+      { id: 'c1', firstName: 'Alice', lastName: 'Martin', name: 'Alice Martin', appliedAt: '3 days ago', status: 'Screening', score: 82, gender: 'female', cvUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
+      { id: 'c2', firstName: 'Bob', lastName: 'Laurent', name: 'Bob Laurent', appliedAt: '1 week ago', status: 'Interview', score: 75, gender: 'male', avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX' },
+      { id: 'c3', firstName: 'Caroline', lastName: 'Petit', name: 'Caroline Petit', appliedAt: '5 days ago', status: 'Applied', score: 68, gender: 'female' }
     ];
   }
 
@@ -95,5 +96,60 @@ export class OffreDetails implements OnInit {
     // Placeholder - open share dialog
     console.log('Share offer', this.job?.id);
   }
+
+  // Generate job document via backend queue; if backend not available, fallback to mock pdf
+  isGenerating = false;
+  generateMessage = '';
+
+  async generateDocument() {
+    if (!this.job) return;
+    this.isGenerating = true;
+    this.generateMessage = 'Enqueued – generating document...';
+    this.toastService.show('Demande envoyée — génération en cours', 'info');
+
+    try {
+      const res = await fetch(`/api/jobs/${this.job.id}/generate-document`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+      if (!res.ok) throw new Error('API failed');
+      const payload = await res.json();
+      // Start polling job status for the publishPdfUrl (worker will update job record)
+      const start = Date.now();
+      const timeout = 30_000; // 30s
+      const poll = async () => {
+        try {
+          const jobRes = await fetch(`/api/jobs/${this.job.id}`);
+          if (jobRes.ok) {
+            const jobData = await jobRes.json();
+            // If backend persisted publishPdfUrl, use it
+            if (jobData.publishPdfUrl) {
+              this.job.publishPdfUrl = jobData.publishPdfUrl;
+              this.generateMessage = 'Document ready';
+              this.isGenerating = false;
+              this.toastService.show('Document prêt — vous pouvez le télécharger', 'success');
+              return;
+            }
+          }
+        } catch (e) {
+          // ignore
+        }
+        if (Date.now() - start > timeout) {
+          // Fallback: use public sample PDF for demo
+          this.job.publishPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+          this.generateMessage = 'Timed out - using sample document';
+          this.isGenerating = false;
+          this.toastService.show('Délai dépassé — document d’exemple utilisé', 'info');
+          return;
+        }
+        setTimeout(poll, 2000);
+      };
+      poll();
+    } catch (e) {
+      // fallback to sample PDF when API not available
+      this.job.publishPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+      this.generateMessage = 'API unavailable - using sample document';
+      this.isGenerating = false;
+      this.toastService.show('API indisponible — document d’exemple utilisé', 'error');
+    }
+  }
 }
+
 

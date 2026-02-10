@@ -5,13 +5,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import axios from 'axios';
 import { S3Service } from './s3.service';
 import { FilesUploadService } from './files-upload.service';
+import { FilesService } from './files.service';
 import { AiService } from '../ai/ai.service';
 import { QueueService } from '../queue/queue.service';
 import * as multer from 'multer';
 
 @Controller('files')
 export class FilesController {
-  constructor(private readonly prisma: PrismaService, private readonly s3: S3Service, private readonly uploadService: FilesUploadService, private readonly queueService: QueueService, private readonly aiService: AiService) {}
+  constructor(private readonly prisma: PrismaService, private readonly s3: S3Service, private readonly uploadService: FilesUploadService, private readonly queueService: QueueService, private readonly aiService: AiService, private readonly filesService: FilesService) {}
 
   @UseGuards(JwtGuard)
   @Get(':id')
@@ -70,14 +71,27 @@ export class FilesController {
     const results: { file: string; jobId: string | undefined; candidateName?: { firstName: string | null; lastName: string | null } }[] = [];
 
     for (const file of files) {
-      // Upload file to local storage (S3 not yet functional)
-      const fs = require('fs');
-      const path = require('path');
-      const uploadDir = path.join(process.cwd(), 'uploads');
-      if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-      const localPath = path.join(uploadDir, `cv-${Date.now()}-${Math.random().toString(36).substring(2)}-${file.originalname}`);
-      fs.writeFileSync(localPath, file.buffer);
-      const fileUrl = localPath;
+      // If a candidateId is provided, upload CV to Cloudinary and associate with candidate
+      let fileUrl: string | null = null;
+      if ((body as any)?.candidateId) {
+        try {
+          const resp = await this.filesService.uploadCvFromBuffer((body as any).candidateId, file.buffer, file.originalname);
+          fileUrl = resp.url;
+        } catch (e) {
+          console.warn('Cloudinary upload failed, falling back to local storage', e);
+        }
+      }
+
+      // Fallback: store locally if Cloudinary not used or failed
+      if (!fileUrl) {
+        const fs = require('fs');
+        const path = require('path');
+        const uploadDir = path.join(process.cwd(), 'uploads');
+        if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+        const localPath = path.join(uploadDir, `cv-${Date.now()}-${Math.random().toString(36).substring(2)}-${file.originalname}`);
+        fs.writeFileSync(localPath, file.buffer);
+        fileUrl = localPath;
+      }
 
       // Quick text extraction for immediate name extraction
       let extractedText = '';

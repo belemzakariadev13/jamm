@@ -47,11 +47,11 @@
                 <!-- Main Action Row -->
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex items-center gap-4">
-                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-14 border-2 border-white dark:border-gray-700 shadow-md" data-alt="Candidate portrait photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlu68MjF1ixqIqAE0D2F2ln1On3mbqGxfT_tgi0FBCjXEqisii7M17Akhm3-COP4SJ_XRZWujGrWgdv8lt7ujgPYXawH5klZdn13EyfGWmuh_zTDNvpIHJX9XGgShRqcI0XWAtp8vDujU60MnrhlFGO-i-7ggyw89jUB2DoIU5IBy9htfZL5dZTzjmvD2g7tUODfjTEifs294VZtxF2TFh99p8an4t-DhkP0iCmyMBM5sj_2-_-x13__YmtWcfBZUYsXqSci8gX8p_");'></div>
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-14 border-2 border-white dark:border-gray-700 shadow-md" data-alt="Candidate portrait photo" [style.background-image]="'url(' + (candidate?.avatarUrl || (candidate?.gender === 'female' ? '/assets/avatar_f.svg' : '/assets/avatar_m.svg')) + ')'" ></div>
                         <div>
-                            <h1 class="text-primary dark:text-white text-2xl font-bold leading-tight">Alice Martin</h1>
+                            <h1 class="text-primary dark:text-white text-2xl font-bold leading-tight">{{ candidate?.name }}</h1>
                             <div class="flex items-center gap-2 text-[#647887] dark:text-gray-400 text-sm mt-1">
-                                <span class="material-symbols-outlined text-base">schedule</span> Applied 2 days ago
+                                <span class="material-symbols-outlined text-base">schedule</span> {{ candidate?.appliedAt }}
                             </div>
                         </div>
                     </div>
@@ -65,6 +65,16 @@
                         <button class="flex items-center justify-center rounded-lg h-10 px-5 bg-primary hover:bg-[#0d3350] text-white transition-all text-sm font-bold shadow-md shadow-blue-900/20">
                             <span class="material-symbols-outlined mr-2 text-lg">check</span>
                             <span class="hidden sm:inline">Approuver</span>
+                        </button>
+
+                        <!-- CV Actions -->
+                        <button (click)="previewCV()" class="flex items-center justify-center rounded-lg h-10 px-4 border border-gray-300 dark:border-gray-600 text-primary bg-white hover:bg-gray-50 transition-colors text-sm font-bold">
+                            <span class="material-symbols-outlined mr-2 text-lg">visibility</span>
+                            <span class="hidden sm:inline">Aperçu CV</span>
+                        </button>
+                        <button (click)="downloadCV()" class="flex items-center justify-center rounded-lg h-10 px-4 border border-gray-300 dark:border-gray-600 text-primary bg-white hover:bg-gray-50 transition-colors text-sm font-bold">
+                            <span class="material-symbols-outlined mr-2 text-lg">download</span>
+                            <span class="hidden sm:inline">Télécharger CV</span>
                         </button>
                     </div>
                 </div>
@@ -218,4 +228,22 @@
             </div>
         </div>
     </section>
+
+    <!-- CV Preview Modal -->
+    <div *ngIf="showPreview" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-6">
+        <div class="bg-white dark:bg-background-dark rounded-lg w-full max-w-4xl h-[80vh] overflow-hidden relative">
+            <div class="flex items-center justify-between p-3 border-b">
+                <div class="font-bold">Aperçu CV — {{ candidate?.name }}</div>
+                <div class="flex items-center gap-2">
+                    <a *ngIf="previewUrl" class="px-3 py-1 bg-primary text-white rounded" [href]="previewUrl" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+                    <button (click)="closePreview()" class="px-3 py-1 bg-gray-100 rounded">Fermer</button>
+                </div>
+            </div>
+            <div class="h-full">
+                <object *ngIf="previewUrl" [data]="previewUrl" type="application/pdf" width="100%" height="100%">
+                    <p>Votre navigateur ne peut pas afficher l’aperçu. <a [href]="previewUrl" target="_blank">Télécharger le CV</a></p>
+                </object>
+            </div>
+        </div>
+    </div>
 </div>

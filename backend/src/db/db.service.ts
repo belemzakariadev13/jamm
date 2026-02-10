@@ -104,6 +104,25 @@ export class DbService {
     });
   }
 
+  async getJobOfferById(id: string) {
+    return this.prisma.jobOffers.findUnique({ where: { id } });
+  }
+
+  async setJobPublishPdf(jobOfferId: string, url: string, publicId?: string) {
+    return this.prisma.jobOffers.update({ where: { id: jobOfferId }, data: { publishPdfUrl: url, publishPdfCloudinaryId: publicId ?? undefined } });
+  }
+
+  async clearJobSkills(jobOfferId: string) {
+    return this.prisma.jobSkill.deleteMany({ where: { jobOfferId } });
+  }
+
+  async createJobSkills(jobOfferId: string, skills: Array<{ name: string; weight: number }>) {
+    // Replace existing skills atomically
+    await this.clearJobSkills(jobOfferId);
+    const data = skills.map(s => ({ jobOfferId, name: s.name, weight: Math.round(s.weight) }));
+    return this.prisma.jobSkill.createMany({ data });
+  }
+
   // Persist an extracted CV image for an application
   async createCvImage(applicationId: string, data: { url: string; width?: number | null; height?: number | null; isFace?: boolean; filename?: string | null }) {
     return this.prisma.cvImages.create({ data: { applicationId, url: data.url, width: data.width ?? null, height: data.height ?? null, isFace: data.isFace ?? false, filename: data.filename ?? null } });

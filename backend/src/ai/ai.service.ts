@@ -415,7 +415,9 @@ Return your response as a JSON object with this exact structure:
       }
     }
 
-    // Fallback to mocked behavior
+    // Helpers moved to class scope (implemented below)
+
+// Fallback to mocked behavior
     this.logger.warn('No AI API keys set or DeepSeek failed — using mocked AI');
     const score = Math.round(Math.random() * 10000) / 100;
 
@@ -454,5 +456,73 @@ Return your response as a JSON object with this exact structure:
       breakdown: { skills_match: 50, experience_match: 30 },
       raw_report: { notes: 'mock' },
     };
+  }
+
+  // --- AI helper methods ---
+  async extractKeySkills(jobDescription: string, count = 4) {
+    const prompt = `Extract ${count} key skills from the following job description. Return a JSON array of objects with keys "name" and "weight" (integers), total weights should sum to 100. Return ONLY valid JSON. Job: ${jobDescription.substring(0, 4000)}`;
+
+    const normalize = (items: Array<{ name: string; weight: number }>) => {
+      if (!items || items.length === 0) return [];
+      let total = items.reduce((s, i) => s + (i.weight ?? 0), 0);
+      if (total === 0) total = 1;
+      return items.map(i => ({ name: i.name, weight: Math.round(((i.weight ?? 0) / total) * 100) }));
+    };
+
+    if (this.groqKey) {
+      try {
+        this.logger.log('Using Groq to extract key skills');
+        const messages = [
+          { role: 'system', content: 'You extract top skills and return strict JSON only.' },
+          { role: 'user', content: prompt }
+        ];
+
+        const resp = await axios.post(this.groqUrl, { model: this.groqModel, input: messages, temperature: 0.1, max_output_tokens: 300 }, { headers: { Authorization: `Bearer ${this.groqKey}`, 'Content-Type': 'application/json' }, timeout: 30000 });
+        const content = resp?.data?.choices?.[0]?.message?.content ?? resp?.data?.choices?.[0]?.text ?? '';
+        let parsed;
+        try { parsed = JSON.parse(content); } catch (e) {
+          const jsonMatch = content.match(/\[[\s\S]*\]/);
+          if (jsonMatch) parsed = JSON.parse(jsonMatch[0]);
+        }
+        if (Array.isArray(parsed)) return normalize(parsed.slice(0, count));
+      } catch (err: any) {
+        this.logger.warn('Groq extractKeySkills failed: ' + (err?.message ?? err));
+      }
+    }
+
+    // Fallback: simple heuristic from description (split on sentences/commas and guess weights)
+    const candidates = Array.from(new Set(jobDescription.split(/[\.\n,;:\-]|\brequirements\b|\bskills\b/i).map(s => s.trim()).filter(Boolean))).slice(0, count);
+    if (candidates.length === 0) return [];
+    const base = Math.floor(100 / candidates.length);
+    const rest = 100 - base * candidates.length;
+    const result = candidates.map((c, i) => ({ name: c.split('\n').map(p => p.trim()).filter(Boolean)[0].slice(0, 80), weight: base + (i === 0 ? rest : 0) }));
+    return normalize(result).slice(0, count);
+  }
+
+  async generateJobDocument(jobOffer: any) {
+    const title = jobOffer?.title ?? 'Job Posting';
+    const description = jobOffer?.rawDescription ?? jobOffer?.description ?? '';
+    const prompt = `Create a clean, printable HTML job posting for HR from this job title and description. Include sections: Title, Short Summary, Responsibilities, Required Skills, Nice to Have, Benefits, How to Apply. Return HTML only.\n\nTitle: ${title}\nDescription:\n${description.substring(0, 6000)}`;
+
+    if (this.groqKey) {
+      try {
+        this.logger.log('Using Groq to generate job document HTML');
+        const messages = [
+          { role: 'system', content: 'You produce a clean, print-ready HTML document (no inline scripts).' },
+          { role: 'user', content: prompt }
+        ];
+
+        const resp = await axios.post(this.groqUrl, { model: this.groqModel, input: messages, temperature: 0.2, max_output_tokens: 1500 }, { headers: { Authorization: `Bearer ${this.groqKey}`, 'Content-Type': 'application/json' }, timeout: 60000 });
+        const content = resp?.data?.choices?.[0]?.message?.content ?? resp?.data?.choices?.[0]?.text ?? '';
+        // Prefer returning raw HTML string
+        if (typeof content === 'string' && content.trim().length > 0) return content;
+      } catch (err: any) {
+        this.logger.warn('Groq generateJobDocument failed: ' + (err?.message ?? err));
+      }
+    }
+
+    // Fallback: simple HTML template
+    const safeDesc = (description || '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+    return `<!doctype html><html><head><meta charset=\"utf-8\"><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px;line-height:1.4}h1{font-size:20px}h2{font-size:16px;margin-top:12px}section{margin-bottom:12px}</style></head><body><h1>${title}</h1><section><h2>Short Summary</h2><p>${safeDesc.substring(0,300)}</p></section><section><h2>Responsibilities</h2><p>See job description</p></section><section><h2>Required Skills</h2><p>Please refer to the job description</p></section><section><h2>How to Apply</h2><p>Submit your application via the company portal</p></section></body></html>`;
   }
 }

@@ -88,12 +88,15 @@ model JobOffers {
   skills           Json?
   pipelineStats    Json?
   team             Json?
+  publishPdfUrl    String?         // Cloudinary URL of generated PDF
+  publishPdfCloudinaryId String?    // Cloudinary public id for the generated PDF
   createdAt        DateTime        @default(now())
   company          Companies       @relation(fields: [companyId], references: [id])
   createdBy        Recruiters      @relation(fields: [createdById], references: [id])
   jobOfferTeams    JobOfferTeam[]
   applications     Applications[]
   pipelineStages   PipelineStage[]
+  jobSkills         JobSkill[]
 }
 
 model Candidates {
@@ -110,8 +113,20 @@ model Candidates {
   gayaScore            Float?
   skills               Json?
   latestCvUrl          String?
+  cvCloudinaryId       String?          // Cloudinary public id for the uploaded CV (raw/pdf or image)
+  cvUrl                String?          // direct URL (secure) to the CV on Cloudinary
   applications         Applications[]
   notes                CandidateNotes[]
+}
+
+model JobSkill {
+  id        String   @id @default(uuid())
+  jobOfferId String
+  name      String
+  weight    Int      // percentage 0-100
+  createdAt DateTime @default(now())
+
+  jobOffer  JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
 }
 
 model Applications {

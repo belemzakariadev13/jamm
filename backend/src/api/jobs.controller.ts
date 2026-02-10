@@ -54,6 +54,7 @@ export class JobsController {
       include: {
         company: true,
         createdBy: true,
+        jobSkills: true,
         applications: {
           include: {
             candidate: true,
@@ -119,6 +120,21 @@ export class JobsController {
         createdBy: true
       }
     });
+  }
+
+  @UseGuards(JwtGuard)
+  @Post(':id/generate-document')
+  async generateDocument(@Param('id') id: string, @Body() body: any, @Request() req: any) {
+    // Check access
+    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+    const jobOffer = await this.prisma.jobOffers.findUnique({ where: { id } });
+
+    if (!jobOffer || (recruiter && jobOffer.companyId !== recruiter.companyId)) {
+      throw new Error('Job offer not found or access denied');
+    }
+
+    const job = await this.queue.enqueueCV({ type: 'generate_job_doc', jobOfferId: id });
+    return { jobId: job };
   }
 
   @UseGuards(JwtGuard)

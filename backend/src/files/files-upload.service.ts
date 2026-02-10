@@ -13,6 +13,7 @@ export class FilesUploadService {
           cb(null, file.fieldname + '-' + uniqueSuffix + extname(file.originalname));
         },
       }),
+      storageStrategy: process.env.CLOUDINARY_SIGNED_UPLOAD === 'true' ? 'signed' : 'local',
       fileFilter: (req, file, cb) => {
         if (file.mimetype === 'application/pdf' || file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
           cb(null, true);
