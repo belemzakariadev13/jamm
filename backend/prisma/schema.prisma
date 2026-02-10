@@ -11,25 +11,46 @@ datasource db {
 }
 
 model Companies {
-  id       String   @id @default(uuid())
-  name     String
-  domain   String?
-  settings Json?
-  recruiters Recruiters[]
-  jobOffers JobOffers[]
+  id          String   @id @default(uuid())
+  name        String
+  domain      String?
+  settings    Json?
+  website     String?
+  industry    String?
+  companySize String?
+  businessEmail String?
+  phoneNumber String?
+  address     String?
+  linkedin    String?
+  twitter     String?
+  facebook    String?
+  logoUrl     String?
+  plan        String?   // Plan / tier name (ex: 'Premium Enterprise')
+  isPremium   Boolean?  @default(false)
+  recruiters  Recruiters[]
+  jobOffers   JobOffers[]
+  portals     Portal[]
 }
 
 model Recruiters {
-  id          String   @id @default(uuid())
-  companyId   String
-  email       String   @unique
-  passwordHash String
-  role        String
-  responsible String?
-  company     Companies @relation(fields: [companyId], references: [id])
-  jobOffers   JobOffers[]
+  id            String   @id @default(uuid())
+  companyId     String
+  email         String   @unique
+  passwordHash  String
+  role          String
+  responsible   String?
+  firstName     String?
+  lastName      String?
+  bio           String?
+  avatarUrl     String?
+  isVerified    Boolean  @default(false)
+  themePref     String?   // 'light' | 'dark' | 'system'
+  company       Companies @relation(fields: [companyId], references: [id])
+  jobOffers     JobOffers[]
   recruiterEmails RecruiterEmails[]
   refreshTokens RefreshTokens[]
+  candidateNotes CandidateNotes[]
+  jobOfferTeams JobOfferTeam[]
 }
 
 model RecruiterEmails {
@@ -59,6 +80,7 @@ model JobOffers {
   experience       String?    // e.g. "Senior", "Mid-Level"
   rating           Float?     @default(0)
   postedAt         DateTime?
+  expiresAt        DateTime?   // Expiration date and time for the job posting
   responsibilities Json?
   requirements     Json?
   skills           Json?
@@ -133,6 +155,25 @@ model JobOfferTeam {
 
   jobOffer    JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
   recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+}
+
+model Portal {
+  id           String   @id @default(uuid())
+  companyId    String?  // optional: portal may be global or attached to a company
+  title        String
+  slug         String   @unique
+  description  String?
+  heroImageUrl String?
+  ctaText      String?
+  ctaUrl       String?
+  formConfig   Json?    // JSON schema/configuration for the candidate application form
+  settings     Json?
+  visibility   String?  @default("public") // 'public' | 'private' | 'company'
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company      Companies? @relation(fields: [companyId], references: [id])
 }
 
 model DlqEntries {
