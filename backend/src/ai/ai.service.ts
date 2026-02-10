@@ -24,7 +24,8 @@ export class AiService {
   private readonly logger = new Logger(AiService.name);
   private readonly openRouterKey = process.env.OPENROUTER_API_KEY;
   private readonly openRouterUrl = process.env.OPENROUTER_API_URL || 'https://openrouter.ai/api/v1/chat/completions';
-  private readonly openRouterModel = process.env.OPENROUTER_MODEL || 'nvidia/nemotron-3-nano-30b-a3b:free';
+  // Default OpenRouter model switched to Groq ('groq-1') — override with OPENROUTER_MODEL in .env if needed
+  private readonly openRouterModel = process.env.OPENROUTER_MODEL || 'groq-1';
   private readonly deepSeekKey = process.env.DEEPSEEK_API_KEY || 'sk-b40f71a0ea1748e7b472cd2402e5aa60';
   private readonly deepSeekUrl = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/v1/chat/completions';
 
