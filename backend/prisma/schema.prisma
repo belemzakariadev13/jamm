@@ -51,6 +51,8 @@ model Recruiters {
   refreshTokens RefreshTokens[]
   candidateNotes CandidateNotes[]
   jobOfferTeams JobOfferTeam[]
+  pipelineItems PipelineItem[]
+  pipelineEvents PipelineEvent[]
 }
 
 model RecruiterEmails {
@@ -91,6 +93,7 @@ model JobOffers {
   createdBy        Recruiters @relation(fields: [createdById], references: [id])
   jobOfferTeams    JobOfferTeam[]
   applications     Applications[]
+  pipelineStages   PipelineStage[]
 }
 
 model Candidates {
@@ -124,6 +127,7 @@ model Applications {
   jobOffer         JobOffers? @relation(fields: [jobOfferId], references: [id])
   candidate        Candidates @relation(fields: [candidateId], references: [id])
   analysisLogs     AnalysisLogs[]
+  pipelineItem     PipelineItem?
 }
 
 model AnalysisLogs {
@@ -155,6 +159,55 @@ model JobOfferTeam {
 
   jobOffer    JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
   recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+}
+
+// -------------------------
+// Pipeline models
+// -------------------------
+model PipelineStage {
+  id         String   @id @default(uuid())
+  jobOfferId String
+  name       String
+  slug       String?  @unique
+  position   Int      @default(0)
+  color      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  jobOffer   JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+  items      PipelineItem[]
+  eventsFrom PipelineEvent[] @relation("PipelineEvent_from")
+  eventsTo   PipelineEvent[] @relation("PipelineEvent_to")
+}
+
+model PipelineItem {
+  id            String   @id @default(uuid())
+  applicationId String   @unique
+  stageId       String
+  position      Int      @default(0)
+  assignedToId  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  application   Applications @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  stage         PipelineStage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  assignedTo    Recruiters? @relation(fields: [assignedToId], references: [id])
+  events        PipelineEvent[]
+}
+
+model PipelineEvent {
+  id             String   @id @default(uuid())
+  pipelineItemId String
+  fromStageId    String?
+  toStageId      String?
+  byRecruiterId  String?
+  meta           Json?
+  createdAt      DateTime @default(now())
+
+  pipelineItem   PipelineItem @relation(fields: [pipelineItemId], references: [id], onDelete: Cascade)
+  fromStage      PipelineStage? @relation("PipelineEvent_from", fields: [fromStageId], references: [id])
+  toStage        PipelineStage? @relation("PipelineEvent_to", fields: [toStageId], references: [id])
+  byRecruiter    Recruiters? @relation(fields: [byRecruiterId], references: [id])
 }
 
 model Portal {

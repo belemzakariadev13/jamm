@@ -17,7 +17,7 @@ import { MetricsService } from '../metrics/metrics.service';
 @Module({
   imports: [AiModule, PrismaModule, forwardRef(() => AuthModule)],
   providers: [QueueService, DbService, DlqMonitorService, AdminService, BasicAuthGuard, MetricsService],
-  controllers: [AdminController, RefreshTokensController, ApplicationsController, CandidatesController, JobsController],
+  controllers: [AdminController, RefreshTokensController, ApplicationsController, CandidatesController, JobsController, require('../api/portals.controller').PortalsController, require('../api/pipeline.controller').PipelineController],
   exports: [QueueService, DbService],
 })
 export class QueueModule {}

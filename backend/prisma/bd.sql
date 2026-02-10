@@ -10,13 +10,37 @@ CREATE TABLE companies (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name text NOT NULL,
   domain text,
-  settings jsonb
+  settings jsonb,
+  website text,
+  industry text,
+  company_size text,
+  business_email text,
+  phone_number text,
+  address text,
+  linkedin text,
+  twitter text,
+  facebook text,
+  logo_url text,
+  plan text,
+  is_premium boolean NOT NULL DEFAULT false
 );
 COMMENT ON TABLE companies IS 'Sociétés (tenant / organisation)';
 COMMENT ON COLUMN companies.id IS 'Clé primaire (UUID) — identifiant unique généré automatiquement via gen_random_uuid()';
 COMMENT ON COLUMN companies.name IS "Nom affiché de l'entreprise, utilisé dans l'interface et la recherche";
 COMMENT ON COLUMN companies.domain IS 'Domaine optionnel (ex: example.com) utilisé pour le partitionnement des tenants ou pour les emails';
 COMMENT ON COLUMN companies.settings IS "Objet JSON contenant les paramètres/flags spécifiques à l'entreprise (ex: feature toggles, préférences d'envoi d'email)";
+COMMENT ON COLUMN companies.website IS "URL du site web de l'entreprise";
+COMMENT ON COLUMN companies.industry IS "Secteur d'activité (ex: 'Software', 'Finance')";
+COMMENT ON COLUMN companies.company_size IS "Taille de l'entreprise (ex: '1-10', '51-200')";
+COMMENT ON COLUMN companies.business_email IS "Adresse email professionnelle de contact";
+COMMENT ON COLUMN companies.phone_number IS "Numéro de téléphone de la société";
+COMMENT ON COLUMN companies.address IS "Adresse postale de l'entreprise";
+COMMENT ON COLUMN companies.linkedin IS "URL LinkedIn de l'entreprise";
+COMMENT ON COLUMN companies.twitter IS "URL Twitter de l'entreprise";
+COMMENT ON COLUMN companies.facebook IS "URL Facebook de l'entreprise";
+COMMENT ON COLUMN companies.logo_url IS "URL vers le logo de l'entreprise";
+COMMENT ON COLUMN companies.plan IS "Plan / niveau d'abonnement (ex: 'Premium Enterprise')";
+COMMENT ON COLUMN companies.is_premium IS "Booléen indiquant si l'entreprise est en plan premium";
 
 -- -------------------------
 -- Table: recruiters
@@ -28,6 +52,12 @@ CREATE TABLE recruiters (
   password_hash text NOT NULL,
   role text NOT NULL,
   responsible text,
+  first_name text,
+  last_name text,
+  bio text,
+  avatar_url text,
+  is_verified boolean NOT NULL DEFAULT false,
+  theme_pref text,
   FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE RESTRICT
 );
 COMMENT ON TABLE recruiters IS "Recruteurs / utilisateurs appartenant à une entreprise (comptes pour se connecter au back-office)";
@@ -36,6 +66,12 @@ COMMENT ON COLUMN recruiters.email IS "Email utilisé pour l'authentification et
 COMMENT ON COLUMN recruiters.password_hash IS 'Mot de passe haché (stocke le hash, pas le mot de passe en clair)';
 COMMENT ON COLUMN recruiters.role IS "Chaîne indiquant le rôle (ex: 'admin', 'recruiter'), utilisée pour l'autorisation";
 COMMENT ON COLUMN recruiters.responsible IS "Nom ou étiquette optionnelle de la personne responsable / superviseur";
+COMMENT ON COLUMN recruiters.first_name IS "Prénom du recruteur";
+COMMENT ON COLUMN recruiters.last_name IS "Nom du recruteur";
+COMMENT ON COLUMN recruiters.bio IS "Courte biographie / description";
+COMMENT ON COLUMN recruiters.avatar_url IS "URL vers l'avatar/photographie du recruteur";
+COMMENT ON COLUMN recruiters.is_verified IS "Indique si l'email/compte est vérifié";
+COMMENT ON COLUMN recruiters.theme_pref IS "Préférence de thème ('light'|'dark'|'system')";
 
 -- -------------------------
 -- Table: recruiter_emails
@@ -154,6 +190,76 @@ COMMENT ON COLUMN job_offer_team.job_offer_id IS "Référence vers job_offers.id
 COMMENT ON COLUMN job_offer_team.recruiter_id IS "Référence vers recruiters.id — recruteur membre de l'équipe";
 COMMENT ON COLUMN job_offer_team.role IS "Rôle dans l'équipe de recrutement (ex: propriétaire, intervieweur)";
 COMMENT ON COLUMN job_offer_team.tag IS "Tag court pour affichage (ex: 'Lead', 'Hiring Manager')";
+
+-- -------------------------
+-- Pipeline tables: pipeline_stages / pipeline_items / pipeline_events
+-- -------------------------
+CREATE TABLE pipeline_stages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  job_offer_id uuid NOT NULL,
+  name text NOT NULL,
+  slug text UNIQUE,
+  position integer NOT NULL DEFAULT 0,
+  color text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (job_offer_id) REFERENCES job_offers(id) ON DELETE CASCADE
+);
+COMMENT ON TABLE pipeline_stages IS "Étapes du pipeline de recrutement associées à une offre (ex: 'Screening', 'Interview')";
+COMMENT ON COLUMN pipeline_stages.job_offer_id IS "Référence vers job_offers.id — offre propriétaire de l'étape";
+COMMENT ON COLUMN pipeline_stages.name IS "Nom lisible de l'étape";
+COMMENT ON COLUMN pipeline_stages.slug IS "Identifiant unique lisible pour l'URL ou stockage";
+COMMENT ON COLUMN pipeline_stages.position IS "Position/order de l'étape (entier)";
+COMMENT ON COLUMN pipeline_stages.color IS "Couleur d'affichage optionnelle (hex ou nom CSS)";
+COMMENT ON COLUMN pipeline_stages.created_at IS "Horodatage UTC de création";
+COMMENT ON COLUMN pipeline_stages.updated_at IS "Horodatage UTC de la dernière mise à jour";
+
+CREATE TABLE pipeline_items (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  application_id uuid NOT NULL UNIQUE,
+  stage_id uuid NOT NULL,
+  position integer NOT NULL DEFAULT 0,
+  assigned_to_id uuid,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE,
+  FOREIGN KEY (stage_id) REFERENCES pipeline_stages(id) ON DELETE CASCADE,
+  FOREIGN KEY (assigned_to_id) REFERENCES recruiters(id) ON DELETE SET NULL
+);
+COMMENT ON TABLE pipeline_items IS "Éléments du pipeline (une candidature positionnée dans une étape)";
+COMMENT ON COLUMN pipeline_items.application_id IS "Référence unique vers applications.id (une application peut être dans une seule étape)";
+COMMENT ON COLUMN pipeline_items.stage_id IS "Référence vers pipeline_stages.id — étape courante";
+COMMENT ON COLUMN pipeline_items.position IS "Position/order dans l'étape pour le tri";
+COMMENT ON COLUMN pipeline_items.assigned_to_id IS "Référence optionnelle vers recruiters.id — personne assignée";
+COMMENT ON COLUMN pipeline_items.created_at IS "Horodatage UTC de création";
+COMMENT ON COLUMN pipeline_items.updated_at IS "Horodatage UTC de la dernière mise à jour";
+
+CREATE TABLE pipeline_events (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  pipeline_item_id uuid NOT NULL,
+  from_stage_id uuid,
+  to_stage_id uuid,
+  by_recruiter_id uuid,
+  meta jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (pipeline_item_id) REFERENCES pipeline_items(id) ON DELETE CASCADE,
+  FOREIGN KEY (from_stage_id) REFERENCES pipeline_stages(id) ON DELETE SET NULL,
+  FOREIGN KEY (to_stage_id) REFERENCES pipeline_stages(id) ON DELETE SET NULL,
+  FOREIGN KEY (by_recruiter_id) REFERENCES recruiters(id) ON DELETE SET NULL
+);
+COMMENT ON TABLE pipeline_events IS "Événements historique du pipeline (mouvements/interactions)";
+COMMENT ON COLUMN pipeline_events.pipeline_item_id IS "Référence vers pipeline_items.id — élément concerné";
+COMMENT ON COLUMN pipeline_events.from_stage_id IS "Étape source (nullable si création directe)";
+COMMENT ON COLUMN pipeline_events.to_stage_id IS "Étape destination (nullable si suppression)";
+COMMENT ON COLUMN pipeline_events.by_recruiter_id IS "Recruteur ayant effectué l'action";
+COMMENT ON COLUMN pipeline_events.meta IS "Métadonnées JSON (durée, raison, notes...)";
+COMMENT ON COLUMN pipeline_events.created_at IS "Horodatage UTC de l'événement";
+
+-- Add useful indexes for pipeline
+CREATE INDEX idx_pipeline_stages_job_offer_id ON pipeline_stages(job_offer_id);
+CREATE INDEX idx_pipeline_items_stage_id ON pipeline_items(stage_id);
+CREATE INDEX idx_pipeline_items_assigned_to_id ON pipeline_items(assigned_to_id);
+CREATE INDEX idx_pipeline_events_pipeline_item_id ON pipeline_events(pipeline_item_id);
 
 -- -------------------------
 -- Table: applications

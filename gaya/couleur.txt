@@ -1,4 +1,0 @@
-#006258, #000000 et #ffffff 
-
-ESA : pour le text 
-Montserrat : pour le menu

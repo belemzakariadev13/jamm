@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Candidate Application Portal - GAYA ATS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#104064",
+                        "primary-dark": "#0c3250",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#1a1e23",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#111418",
+                        "text-main": "#181711",
+                        "text-muted": "#64748b",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .file-upload-zone {
+            transition: all 0.3s ease;
+        }
+        .file-upload-zone:hover {
+            border-color: #104064;
+            background-color: rgba(16, 64, 100, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white min-h-screen flex flex-col antialiased transition-colors duration-300">
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col items-center justify-center min-h-[calc(100vh-64px)]">
+<div class="w-full max-w-[800px] bg-surface-light dark:bg-surface-dark rounded-2xl shadow-xl dark:shadow-none border border-border-light dark:border-border-dark overflow-hidden">
+<div class="h-32 w-full bg-cover bg-center relative" data-alt="Modern office workspace with natural light" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiYwvjt8ZLtkgGH9OALNRSQxEtoEh6qI9DfVODRDdeXQaEpDS6NFm0_nWON_V8rYBXa1Twn1-PdUJL40ry1ikX0qOtNayedaM-h7A7S2ltSMfxneV_C0wSk_BbMBQZLCCG8coVn6E6lmY_CNi_SE9e55njCoRH9-ANZoYNcsuC6E3kSHB4uXYFCUPJXoQHD4yEa7R4p2Uh58pTwuzytFJ89xgBs6qxrIi6ukQeymPj0Di52tkjWwKcFP_PzDJ24AizsQdIfupEttKz');">
+<div class="absolute inset-0 bg-gradient-to-t from-[#104064]/80 to-transparent"></div>
+<div class="absolute bottom-4 left-6 text-white">
+<h2 class="text-xl font-bold font-display">Formulaire de Candidature</h2>
+</div>
+</div>
+<form class="p-6 md:p-10 space-y-8">
+<div class="space-y-4">
+<label class="block text-sm font-bold text-text-main dark:text-white uppercase tracking-wider" for="job-select">Poste souhaité</label>
+<div class="relative">
+<select class="block w-full rounded-xl border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark py-4 pl-4 pr-10 text-base text-text-main dark:text-white focus:border-primary focus:ring-primary sm:text-sm shadow-sm transition-all cursor-pointer" id="job-select">
+<option value="">Sélectionner un poste...</option>
+<option value="dev">Développeur Fullstack Senior</option>
+<option value="design">Product Designer</option>
+<option value="marketing">Chef de Projet Marketing</option>
+<option value="sales">Commercial B2B</option>
+<option value="spontaneous">Candidature Spontanée</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-main dark:text-gray-300" for="lastname">Nom</label>
+<div class="relative">
+<input class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 py-3 px-4 text-text-main dark:text-white placeholder-text-muted focus:border-primary focus:ring-primary shadow-sm transition-all" id="lastname" placeholder="Votre nom" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-text-muted text-lg pointer-events-none">person</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-main dark:text-gray-300" for="firstname">Prénom</label>
+<div class="relative">
+<input class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 py-3 px-4 text-text-main dark:text-white placeholder-text-muted focus:border-primary focus:ring-primary shadow-sm transition-all" id="firstname" placeholder="Votre prénom" type="text"/>
+</div>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-sm font-medium text-text-main dark:text-gray-300" for="email">Email professionnel</label>
+<div class="relative">
+<input class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 py-3 px-4 text-text-main dark:text-white placeholder-text-muted focus:border-primary focus:ring-primary shadow-sm transition-all" id="email" placeholder="exemple@email.com" type="email"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-text-muted text-lg pointer-events-none">mail</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-sm font-medium text-text-main dark:text-gray-300" for="source">Comment avez-vous connu cette offre ?</label>
+<select class="block w-full rounded-lg border-border-light dark:border-border-dark bg-white dark:bg-black/20 py-3 px-4 text-text-main dark:text-white focus:border-primary focus:ring-primary shadow-sm transition-all" id="source">
+<option value="">Sélectionnez une option...</option>
+<option value="website">Site web</option>
+<option value="friends">Amis / Recommandation</option>
+<option value="linkedin">LinkedIn</option>
+<option value="whatsapp">WhatsApp</option>
+<option value="other">Autres</option>
+</select>
+</div>
+<div class="pt-4 border-t border-border-light dark:border-border-dark">
+<h3 class="text-lg font-bold font-display text-text-main dark:text-white mb-4">Documents</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="file-upload-zone group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border-light dark:border-border-dark p-6 text-center hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer bg-background-light dark:bg-background-dark/50">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-light dark:bg-surface-dark shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-2xl">description</span>
+</div>
+<h4 class="text-sm font-bold text-text-main dark:text-white">Votre CV</h4>
+<p class="mt-1 text-xs text-text-muted">Glissez-déposez ou cliquez pour télécharger</p>
+<p class="mt-2 text-[10px] text-text-muted uppercase tracking-wide">PDF, DOCX (Max 5Mo)</p>
+<input accept=".pdf,.doc,.docx" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" type="file"/>
+</div>
+<div class="file-upload-zone group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border-light dark:border-border-dark p-6 text-center hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer bg-background-light dark:bg-background-dark/50">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-light dark:bg-surface-dark shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-2xl">draft</span>
+</div>
+<h4 class="text-sm font-bold text-text-main dark:text-white">Lettre de Motivation</h4>
+<p class="mt-1 text-xs text-text-muted">Glissez-déposez ou cliquez pour télécharger</p>
+<p class="mt-2 text-[10px] text-text-muted uppercase tracking-wide">Optionnel</p>
+<input accept=".pdf,.doc,.docx" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" type="file"/>
+</div>
+</div>
+</div>
+<div class="pt-6">
+<button class="group relative w-full flex items-center justify-center overflow-hidden rounded-xl bg-primary hover:bg-primary-dark p-4 text-base font-bold text-white shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark" type="submit">
+<span class="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full transition-transform duration-1000 group-hover:translate-x-full"></span>
+<span class="relative flex items-center gap-2">
+                            Envoyer ma candidature
+                            <span class="material-symbols-outlined text-sm font-bold">send</span>
+</span>
+</button>
+<p class="mt-4 text-center text-xs text-text-muted">
+                        En cliquant sur envoyer, vous acceptez notre <a class="underline hover:text-primary" href="#">Politique de Confidentialité</a>.
+                    </p>
+</div>
+</form>
+</div>
+</main>
+<footer class="w-full py-8 text-center text-sm text-text-muted dark:text-gray-500 border-t border-border-light dark:border-border-dark mt-auto bg-surface-light dark:bg-surface-dark">
+<p>© 2024 GAYA ATS. Tous droits réservés.</p>
+</footer>
+
+</body></html>

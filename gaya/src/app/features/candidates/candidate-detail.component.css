@@ -1,6 +1,0 @@
-.candidate-grid { display:grid; grid-template-columns: 1fr 360px; gap: 1rem; align-items:start }
-.pdf-placeholder { min-height: 480px; background:#fff; border-radius:12px; box-shadow: 0 6px 20px rgba(16,24,40,0.06); display:flex; align-items:center; justify-content:center; color:var(--muted) }
-.right .header { display:flex; align-items:center; justify-content:space-between }
-.report h3 { margin-top: 0 }
-.report .actions { display:flex; gap: .5rem; margin-top: 1rem }
-@media (max-width: 900px) { .candidate-grid { grid-template-columns: 1fr; } }
