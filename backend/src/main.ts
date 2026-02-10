@@ -29,8 +29,15 @@ async function bootstrap() {
   // Ensure modules are initialized
   await app.init();
 
-  // Global validation pipe to validate incoming DTOs
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  // Global validation pipe to validate incoming DTOs (enable only if class-validator is installed)
+  try {
+    // Require here so we don't crash if the package is missing in some environments
+    require('class-validator');
+    require('class-transformer');
+    app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  } catch (e) {
+    console.warn('ValidationPipe not enabled (missing class-validator/class-transformer). Zod is used in controllers for validation.');
+  }
 
   // Correlation id middleware & logging interceptor
   try { const { correlationMiddleware } = require('./common/correlation.middleware'); app.use(correlationMiddleware); const { LoggingInterceptor } = require('./common/logging.interceptor'); app.useGlobalInterceptors(new LoggingInterceptor()); } catch(e) { console.warn('Could not mount correlation/logging middlewares', e); }
