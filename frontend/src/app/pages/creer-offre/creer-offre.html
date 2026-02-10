@@ -9,16 +9,17 @@
     <!-- Form Card -->
     <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden transition-all">
     <div class="p-8 space-y-8">
+        <h2 class="text-primary dark:text-white text-[20px] font-bold mb-4">Infos Générales</h2>
         <!-- Field: Job Title -->
         <div class="space-y-2">
-        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200" for="job-title">
+        <label class="block text-sm font-bold text-primary dark:text-white" for="job-title">
             Intitulé de l'offre
         </label>
         <input class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text"/>
         </div>
         <!-- Field: Recruitment Email -->
         <div class="space-y-2">
-        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200" for="recruit-email">
+        <label class="block text-sm font-bold text-primary dark:text-white" for="recruit-email">
             Email de recrutement
         </label>
         <div class="relative">
@@ -29,7 +30,7 @@
         </div>
         <!-- Field: Rich Text Editor Mockup -->
         <div class="space-y-2">
-        <label class="block text-sm font-bold text-navy-custom dark:text-slate-200">
+        <label class="block text-sm font-bold text-primary dark:text-white">
             Description de l'offre
         </label>
         <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden flex flex-col focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
@@ -63,17 +64,27 @@
             <textarea class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..."></textarea>
         </div>
         </div>
+        <!-- Critères IA -->
+        <div class="mt-8">
+            <h2 class="text-primary dark:text-white text-[20px] font-bold mb-4">Critères IA</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Configurez ici les critères utilisés par l'IA pour évaluer les candidatures.</p>
+        </div>
+        <!-- Configuration -->
+        <div class="mt-8">
+            <h2 class="text-primary dark:text-white text-[20px] font-bold mb-4">Configuration</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Options de publication et visibilité de l'offre.</p>
+        </div>
     </div>
     </div>
     <!-- Action Buttons Footer -->
     <div class="bg-slate-50 dark:bg-slate-800/30 px-8 py-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-    <button class="px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+    <button class="px-6 py-2.5 text-sm font-bold text-primary hover:text-primary-dark dark:text-white hover:bg-primary/5 rounded-lg transition-colors">
         Annuler
     </button>
     <div class="flex items-center gap-3">
-        <button class="bg-navy-custom hover:bg-navy-custom/90 text-white px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-navy-custom/20 transition-all">
-        Suivant
-        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        <button class="bg-accent-gold hover:bg-amber-400 text-slate-900 px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-accent-gold/20 transition-all">
+        Créer
+        <span class="material-symbols-outlined text-lg">add</span>
         </button>
     </div>
     </div>
