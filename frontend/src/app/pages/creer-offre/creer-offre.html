@@ -28,6 +28,32 @@
         </div>
         <p class="text-xs text-slate-500 font-body italic">L'adresse qui recevra les notifications de candidature et les rapports IA.</p>
         </div>
+
+        <!-- New Fields: Contract Type, Work Location, Mode -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-primary dark:text-white" for="contract-type">Type de contrat</label>
+                <select id="contract-type" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
+                    <option>CDI</option>
+                    <option>CDD</option>
+                    <option>Stage</option>
+                    <option>Alternance</option>
+                </select>
+            </div>
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-primary dark:text-white" for="work-location">Lieu de travail</label>
+                <input id="work-location" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Ex: Paris, France ou Remote" type="text" />
+            </div>
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-primary dark:text-white" for="work-mode">Mode</label>
+                <select id="work-mode" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
+                    <option>Plein temps</option>
+                    <option>Remote</option>
+                    <option>Hybride</option>
+                </select>
+            </div>
+        </div>
+
         <!-- Field: Rich Text Editor Mockup -->
         <div class="space-y-2">
         <label class="block text-sm font-bold text-primary dark:text-white">
