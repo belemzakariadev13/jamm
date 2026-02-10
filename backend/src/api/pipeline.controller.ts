@@ -1,6 +1,7 @@
-import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtGuard } from '../auth/jwt.guard';
+import { createStageSchema, updateStageSchema, createItemSchema, updateItemSchema, moveItemSchema } from './dto/pipeline.dto';
 
 @Controller('pipeline')
 export class PipelineController {
@@ -21,33 +22,43 @@ export class PipelineController {
   @UseGuards(JwtGuard)
   @Post('jobs/:jobId/stages')
   async createStage(@Param('jobId') jobId: string, @Body() body: any, @Request() req: any) {
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
-    const job = await this.prisma.jobOffers.findUnique({ where: { id: jobId } });
-    if (!job) throw new Error('Job not found');
-    if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
+    try {
+      const dto = createStageSchema.parse(body);
+      const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      const job = await this.prisma.jobOffers.findUnique({ where: { id: jobId } });
+      if (!job) throw new Error('Job not found');
+      if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-    return this.prisma.pipelineStage.create({
-      data: {
-        jobOfferId: jobId,
-        name: body.name,
-        slug: body.slug,
-        position: body.position || 0,
-        color: body.color || null
-      }
-    });
+      return this.prisma.pipelineStage.create({
+        data: {
+          jobOfferId: jobId,
+          name: dto.name,
+          slug: dto.slug,
+          position: dto.position || 0,
+          color: dto.color || null
+        }
+      });
+    } catch (e: any) {
+      throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
+    }
   }
 
   @UseGuards(JwtGuard)
   @Patch('stages/:id')
   async updateStage(@Param('id') id: string, @Body() body: any, @Request() req: any) {
-    const stage = await this.prisma.pipelineStage.findUnique({ where: { id } });
-    if (!stage) throw new Error('Stage not found');
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
-    const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
-    if (!job) throw new Error('Job not found');
-    if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
+    try {
+      const dto = updateStageSchema.parse(body);
+      const stage = await this.prisma.pipelineStage.findUnique({ where: { id } });
+      if (!stage) throw new Error('Stage not found');
+      const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
+      if (!job) throw new Error('Job not found');
+      if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-    return this.prisma.pipelineStage.update({ where: { id }, data: body });
+      return this.prisma.pipelineStage.update({ where: { id }, data: dto });
+    } catch (e: any) {
+      throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
+    }
   }
 
   @UseGuards(JwtGuard)
@@ -81,40 +92,50 @@ export class PipelineController {
   @UseGuards(JwtGuard)
   @Post('items')
   async createItem(@Body() body: any, @Request() req: any) {
-    // body: { applicationId, stageId, assignedToId?, position? }
-    const application = await this.prisma.applications.findUnique({ where: { id: body.applicationId } });
-    if (!application) throw new Error('Application not found');
-    const stage = await this.prisma.pipelineStage.findUnique({ where: { id: body.stageId } });
-    if (!stage) throw new Error('Stage not found');
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
-    const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
-    if (!job) throw new Error('Job not found');
-    if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
+    try {
+      const dto = createItemSchema.parse(body);
+      // body: { applicationId, stageId, assignedToId?, position? }
+      const application = await this.prisma.applications.findUnique({ where: { id: dto.applicationId } });
+      if (!application) throw new Error('Application not found');
+      const stage = await this.prisma.pipelineStage.findUnique({ where: { id: dto.stageId } });
+      if (!stage) throw new Error('Stage not found');
+      const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
+      if (!job) throw new Error('Job not found');
+      if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-    return this.prisma.pipelineItem.create({
-      data: {
-        applicationId: body.applicationId,
-        stageId: body.stageId,
-        position: body.position || 0,
-        assignedToId: body.assignedToId || null
-      },
-      include: { application: { include: { candidate: true } }, assignedTo: true }
-    });
+      return this.prisma.pipelineItem.create({
+        data: {
+          applicationId: dto.applicationId,
+          stageId: dto.stageId,
+          position: dto.position || 0,
+          assignedToId: dto.assignedToId || null
+        },
+        include: { application: { include: { candidate: true } }, assignedTo: true }
+      });
+    } catch (e: any) {
+      throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
+    }
   }
 
   @UseGuards(JwtGuard)
   @Patch('items/:id')
   async updateItem(@Param('id') id: string, @Body() body: any, @Request() req: any) {
-    const item = await this.prisma.pipelineItem.findUnique({ where: { id } });
-    if (!item) throw new Error('Item not found');
-    const stage = await this.prisma.pipelineStage.findUnique({ where: { id: item.stageId } });
-    if (!stage) throw new Error('Stage not found');
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
-    const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
-    if (!job) throw new Error('Job not found');
-    if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
+    try {
+      const dto = updateItemSchema.parse(body);
+      const item = await this.prisma.pipelineItem.findUnique({ where: { id } });
+      if (!item) throw new Error('Item not found');
+      const stage = await this.prisma.pipelineStage.findUnique({ where: { id: item.stageId } });
+      if (!stage) throw new Error('Stage not found');
+      const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      const job = await this.prisma.jobOffers.findUnique({ where: { id: stage.jobOfferId } });
+      if (!job) throw new Error('Job not found');
+      if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-    return this.prisma.pipelineItem.update({ where: { id }, data: body });
+      return this.prisma.pipelineItem.update({ where: { id }, data: dto });
+    } catch (e: any) {
+      throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
+    }
   }
 
   @UseGuards(JwtGuard)
@@ -135,33 +156,38 @@ export class PipelineController {
   // Move item and log event
   @UseGuards(JwtGuard)
   @Post('items/:id/move')
-  async moveItem(@Param('id') id: string, @Body() body: { toStageId: string, position?: number, meta?: any }, @Request() req: any) {
-    const item = await this.prisma.pipelineItem.findUnique({ where: { id } });
-    if (!item) throw new Error('Item not found');
-    const fromStage = await this.prisma.pipelineStage.findUnique({ where: { id: item.stageId } });
-    if (!fromStage) throw new Error('Source stage not found');
-    const toStage = await this.prisma.pipelineStage.findUnique({ where: { id: body.toStageId } });
-    if (!toStage) throw new Error('Destination stage not found');
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
-    const job = await this.prisma.jobOffers.findUnique({ where: { id: fromStage.jobOfferId } });
-    if (!job) throw new Error('Job not found');
-    if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
+  async moveItem(@Param('id') id: string, @Body() body: any, @Request() req: any) {
+    try {
+      const dto = moveItemSchema.parse(body);
+      const item = await this.prisma.pipelineItem.findUnique({ where: { id } });
+      if (!item) throw new Error('Item not found');
+      const fromStage = await this.prisma.pipelineStage.findUnique({ where: { id: item.stageId } });
+      if (!fromStage) throw new Error('Source stage not found');
+      const toStage = await this.prisma.pipelineStage.findUnique({ where: { id: dto.toStageId } });
+      if (!toStage) throw new Error('Destination stage not found');
+      const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      const job = await this.prisma.jobOffers.findUnique({ where: { id: fromStage.jobOfferId } });
+      if (!job) throw new Error('Job not found');
+      if (recruiter && job.companyId !== recruiter.companyId) throw new Error('Access denied');
 
-    // Update item stage and position
-    const updated = await this.prisma.pipelineItem.update({ where: { id }, data: { stageId: body.toStageId, position: body.position || 0 } });
+      // Update item stage and position
+      const updated = await this.prisma.pipelineItem.update({ where: { id }, data: { stageId: dto.toStageId, position: dto.position || 0 } });
 
-    // Create event
-    await this.prisma.pipelineEvent.create({
-      data: {
-        pipelineItemId: id,
-        fromStageId: fromStage.id,
-        toStageId: toStage.id,
-        byRecruiterId: recruiter ? recruiter.id : null,
-        meta: body.meta || {}
-      }
-    });
+      // Create event
+      await this.prisma.pipelineEvent.create({
+        data: {
+          pipelineItemId: id,
+          fromStageId: fromStage.id,
+          toStageId: toStage.id,
+          byRecruiterId: recruiter ? recruiter.id : null,
+          meta: (dto.meta || {}) as any
+        }
+      });
 
-    return updated;
+      return updated;
+    } catch (e: any) {
+      throw new BadRequestException(e?.errors || e?.message || 'Invalid payload');
+    }
   }
 
   @UseGuards(JwtGuard)

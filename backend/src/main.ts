@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { QueueService } from './queue/queue.service';
 import { MetricsService } from './metrics/metrics.service';
+import { ValidationPipe } from '@nestjs/common';
 
 async function basicAuthMiddleware(req: any, res: any, next: any) {
   const user = process.env.BULL_BOARD_USER;
@@ -27,6 +28,9 @@ async function bootstrap() {
 
   // Ensure modules are initialized
   await app.init();
+
+  // Global validation pipe to validate incoming DTOs
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
   // Correlation id middleware & logging interceptor
   try { const { correlationMiddleware } = require('./common/correlation.middleware'); app.use(correlationMiddleware); const { LoggingInterceptor } = require('./common/logging.interceptor'); app.useGlobalInterceptors(new LoggingInterceptor()); } catch(e) { console.warn('Could not mount correlation/logging middlewares', e); }
