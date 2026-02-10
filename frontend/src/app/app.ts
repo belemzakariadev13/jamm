@@ -11,6 +11,8 @@ import { filter } from 'rxjs/operators';
 export class App implements OnInit {
   protected readonly title = signal('frontend');
   showMenu = true;
+  // true when viewing a detail route like /offres/:id
+  isOffersDetail = false;
 
   constructor(private router: Router) {}
 
@@ -18,7 +20,11 @@ export class App implements OnInit {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      this.showMenu = !event.url.includes('/connexion');
+      const url = (event as NavigationEnd).url;
+      this.showMenu = !(url.includes('/connexion') || url.includes('/portail'));
+      // Only consider the offers detail route (e.g. /offres/123)
+      this.isOffersDetail = /^\/offres\/[^\/]+/.test(url);
+      console.debug('[App] nav ->', url, 'isOffersDetail=', this.isOffersDetail);
     });
   }
 }
