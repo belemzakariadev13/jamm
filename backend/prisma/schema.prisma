@@ -45,18 +45,30 @@ model RecruiterEmails {
 }
 
 model JobOffers {
-  id           String   @id @default(uuid())
-  companyId    String
-  createdById  String
-  title        String
-  recruiterEmail String? @unique
-  rawDescription String
-  benchmarks   Json?
-  status       String
-  createdAt    DateTime @default(now())
-  company      Companies @relation(fields: [companyId], references: [id])
-  createdBy    Recruiters @relation(fields: [createdById], references: [id])
-  applications Applications[]
+  id               String   @id @default(uuid())
+  companyId        String
+  createdById      String
+  title            String
+  recruiterEmail   String?
+  rawDescription   String
+  benchmarks       Json?
+  status           String
+  contractType     String?    // CDI, CDD, Stage, Alternance
+  workLocation     String?
+  workMode         String?    // Plein temps, Remote, Hybride
+  experience       String?    // e.g. "Senior", "Mid-Level"
+  rating           Float?     @default(0)
+  postedAt         DateTime?
+  responsibilities Json?
+  requirements     Json?
+  skills           Json?
+  pipelineStats    Json?
+  team             Json?
+  createdAt        DateTime @default(now())
+  company          Companies @relation(fields: [companyId], references: [id])
+  createdBy        Recruiters @relation(fields: [createdById], references: [id])
+  jobOfferTeams    JobOfferTeam[]
+  applications     Applications[]
 }
 
 model Candidates {
@@ -67,7 +79,14 @@ model Candidates {
   phone                  String?
   linkedinUrl            String?
   totalExperienceYears   Int?
+  title                  String?
+  location               String?
+  avatarUrl              String?
+  gayaScore              Float?
+  skills                 Json?
+  latestCvUrl            String?
   applications           Applications[]
+  notes                  CandidateNotes[]
 }
 
 model Applications {
@@ -92,6 +111,28 @@ model AnalysisLogs {
   errorMessage  String?
   durationMs    Int?
   application   Applications @relation(fields: [applicationId], references: [id])
+}
+
+model CandidateNotes {
+  id          String   @id @default(uuid())
+  candidateId String
+  authorId    String?
+  content     String
+  createdAt   DateTime @default(now())
+
+  candidate   Candidates @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  author      Recruiters? @relation(fields: [authorId], references: [id])
+}
+
+model JobOfferTeam {
+  id          String   @id @default(uuid())
+  jobOfferId  String
+  recruiterId String
+  role        String?
+  tag         String?
+
+  jobOffer    JobOffers @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+  recruiter   Recruiters @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
 }
 
 model DlqEntries {
