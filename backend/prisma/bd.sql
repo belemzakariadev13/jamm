@@ -13,10 +13,10 @@ CREATE TABLE companies (
   settings jsonb
 );
 COMMENT ON TABLE companies IS 'Sociétés (tenant / organisation)';
-COMMENT ON COLUMN companies.id IS 'Clé primaire (UUID)';
-COMMENT ON COLUMN companies.name IS "Nom affiché de l'entreprise";
-COMMENT ON COLUMN companies.domain IS 'Domaine optionnel utilisé pour le partitionnement des tenants';
-COMMENT ON COLUMN companies.settings IS "Configuration JSON / paramètres de l'entreprise";
+COMMENT ON COLUMN companies.id IS 'Clé primaire (UUID) — identifiant unique généré automatiquement via gen_random_uuid()';
+COMMENT ON COLUMN companies.name IS "Nom affiché de l'entreprise, utilisé dans l'interface et la recherche";
+COMMENT ON COLUMN companies.domain IS 'Domaine optionnel (ex: example.com) utilisé pour le partitionnement des tenants ou pour les emails';
+COMMENT ON COLUMN companies.settings IS "Objet JSON contenant les paramètres/flags spécifiques à l'entreprise (ex: feature toggles, préférences d'envoi d'email)";
 
 -- -------------------------
 -- Table: recruiters
@@ -30,12 +30,12 @@ CREATE TABLE recruiters (
   responsible text,
   FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE RESTRICT
 );
-COMMENT ON TABLE recruiters IS "Recruteurs / utilisateurs appartenant à une entreprise";
-COMMENT ON COLUMN recruiters.company_id IS 'Clé étrangère vers companies(id)';
-COMMENT ON COLUMN recruiters.email IS "Email de connexion (unique)";
-COMMENT ON COLUMN recruiters.password_hash IS 'Mot de passe haché';
-COMMENT ON COLUMN recruiters.role IS "Rôle (admin, recruteur, etc.)";
-COMMENT ON COLUMN recruiters.responsible IS "Nom/étiquette optionnelle de la personne responsable";
+COMMENT ON TABLE recruiters IS "Recruteurs / utilisateurs appartenant à une entreprise (comptes pour se connecter au back-office)";
+COMMENT ON COLUMN recruiters.company_id IS 'Clé étrangère vers companies(id) — entreprise à laquelle appartient l’utilisateur';
+COMMENT ON COLUMN recruiters.email IS "Email utilisé pour l'authentification et les notifications (unique)";
+COMMENT ON COLUMN recruiters.password_hash IS 'Mot de passe haché (stocke le hash, pas le mot de passe en clair)';
+COMMENT ON COLUMN recruiters.role IS "Chaîne indiquant le rôle (ex: 'admin', 'recruiter'), utilisée pour l'autorisation";
+COMMENT ON COLUMN recruiters.responsible IS "Nom ou étiquette optionnelle de la personne responsable / superviseur";
 
 -- -------------------------
 -- Table: recruiter_emails
@@ -50,9 +50,11 @@ CREATE TABLE recruiter_emails (
   FOREIGN KEY (recruiter_id) REFERENCES recruiters(id) ON DELETE CASCADE,
   UNIQUE (recruiter_id, email)
 );
-COMMENT ON TABLE recruiter_emails IS "Adresses email de contact multiples pour un recruteur (étiquetées)";
-COMMENT ON COLUMN recruiter_emails.is_primary IS "Indique l'email principal du recruteur";
-COMMENT ON COLUMN recruiter_emails.created_at IS "Horodatage de création de l'enregistrement";
+COMMENT ON TABLE recruiter_emails IS "Adresses email de contact supplémentaires pour un recruteur (avec libellé)";
+COMMENT ON COLUMN recruiter_emails.email IS "Adresse email de contact";
+COMMENT ON COLUMN recruiter_emails.label IS "Libellé optionnel (ex: 'principal', 'secondaire')";
+COMMENT ON COLUMN recruiter_emails.is_primary IS "Booléen indiquant si c'est l'adresse email principale";
+COMMENT ON COLUMN recruiter_emails.created_at IS "Horodatage UTC de création de l'enregistrement";
 
 -- -------------------------
 -- Table: candidates
@@ -73,10 +75,18 @@ CREATE TABLE candidates (
   latest_cv_url text
 );
 COMMENT ON TABLE candidates IS "Candidats (dossiers de postulants)";
-COMMENT ON COLUMN candidates.email IS "Email du candidat (unique)";
-COMMENT ON COLUMN candidates.gaya_score IS "Score GAYA numérique (0-100)";
-COMMENT ON COLUMN candidates.skills IS "Tableau/objet JSON des compétences / pondérations";
-COMMENT ON COLUMN candidates.latest_cv_url IS "Lien vers le CV le plus récent";
+COMMENT ON COLUMN candidates.email IS "Email du candidat (utilisé pour contact et identifiant unique)";
+COMMENT ON COLUMN candidates.first_name IS "Prénom du candidat";
+COMMENT ON COLUMN candidates.last_name IS "Nom de famille du candidat";
+COMMENT ON COLUMN candidates.phone IS "Numéro de téléphone (préférer format E.164)";
+COMMENT ON COLUMN candidates.linkedin_url IS "URL du profil LinkedIn";
+COMMENT ON COLUMN candidates.total_experience_years IS "Expérience totale en années (nombre entier)";
+COMMENT ON COLUMN candidates.title IS "Intitulé ou poste actuel du candidat";
+COMMENT ON COLUMN candidates.location IS "Localisation du candidat (ville, pays)";
+COMMENT ON COLUMN candidates.avatar_url IS "URL vers l'image de profil / avatar";
+COMMENT ON COLUMN candidates.gaya_score IS "Score GAYA calculé (ex: 0-100), utile pour le tri";
+COMMENT ON COLUMN candidates.skills IS "Objet JSON listant les compétences et pondérations (ex: [{name:'React', weight:0.9}])";
+COMMENT ON COLUMN candidates.latest_cv_url IS "URL vers le dernier CV téléchargé";
 
 -- -------------------------
 -- Table: job_offers
@@ -107,18 +117,25 @@ CREATE TABLE job_offers (
   FOREIGN KEY (created_by_id) REFERENCES recruiters(id) ON DELETE RESTRICT
 );
 COMMENT ON TABLE job_offers IS "Offres d'emploi";
+COMMENT ON COLUMN job_offers.company_id IS "Clé étrangère vers companies(id) — société propriétaire de l'offre";
+COMMENT ON COLUMN job_offers.created_by_id IS "Clé étrangère vers recruiters(id) — auteur / créateur de l'offre";
+COMMENT ON COLUMN job_offers.title IS "Intitulé du poste affiché";
 COMMENT ON COLUMN job_offers.recruiter_email IS "Email du recruteur en charge (optionnel)";
-COMMENT ON COLUMN job_offers.raw_description IS "Description complète du poste (HTML/markdown ou texte)";
-COMMENT ON COLUMN job_offers.contract_type IS "CDI, CDD, Stage, Alternance";
-COMMENT ON COLUMN job_offers.work_location IS "Chaîne de localisation lisible (ville, télétravail, etc.)";
-COMMENT ON COLUMN job_offers.work_mode IS "Plein temps, Télétravail, Hybride";
-COMMENT ON COLUMN job_offers.posted_at IS "Horodatage de publication (optionnel)";
-COMMENT ON COLUMN job_offers.expires_at IS "Date et heure d'expiration de l'offre";
-COMMENT ON COLUMN job_offers.responsibilities IS "Tableau JSON des responsabilités";
-COMMENT ON COLUMN job_offers.requirements IS "Tableau JSON des exigences";
-COMMENT ON COLUMN job_offers.skills IS "JSON des compétences avec pondérations (ou simple liste)";
-COMMENT ON COLUMN job_offers.pipeline_stats IS "Objet JSON contenant les métriques du pipeline";
-COMMENT ON COLUMN job_offers.team IS "Instantané pré-calculé de l'équipe (JSON)";
+COMMENT ON COLUMN job_offers.raw_description IS "Description complète du poste (HTML/markdown ou texte brut)";
+COMMENT ON COLUMN job_offers.benchmarks IS "JSON contenant repères / objectifs chiffrés pour le poste";
+COMMENT ON COLUMN job_offers.status IS "Statut de l'offre (ex: 'open', 'closed', 'draft')";
+COMMENT ON COLUMN job_offers.contract_type IS "Type de contrat attendu (CDI, CDD, Stage, Alternance)";
+COMMENT ON COLUMN job_offers.work_location IS "Lieu de travail (ex: 'Paris, France' ou 'Remote')";
+COMMENT ON COLUMN job_offers.work_mode IS "Mode de travail accepté (Plein temps, Remote, Hybride)";
+COMMENT ON COLUMN job_offers.experience IS "Niveau d'expérience requis (ex: 'Senior', 'Mid-Level')";
+COMMENT ON COLUMN job_offers.rating IS "Note agrégée / score interne de l'offre";
+COMMENT ON COLUMN job_offers.posted_at IS "Date/heure de publication effective de l'offre";
+COMMENT ON COLUMN job_offers.expires_at IS "Date/heure d'expiration : l'offre n'est plus visible après ce moment";
+COMMENT ON COLUMN job_offers.responsibilities IS "Liste JSON des responsabilités du poste";
+COMMENT ON COLUMN job_offers.requirements IS "Liste JSON des exigences / compétences requises";
+COMMENT ON COLUMN job_offers.skills IS "JSON décrivant les compétences et leur poids/importance";
+COMMENT ON COLUMN job_offers.pipeline_stats IS "JSON avec métriques du pipeline (ex: candidats par étape)";
+COMMENT ON COLUMN job_offers.team IS "Snapshot JSON de l'équipe de recrutement associée";
 
 -- -------------------------
 -- Table: job_offer_team
@@ -133,8 +150,10 @@ CREATE TABLE job_offer_team (
   FOREIGN KEY (recruiter_id) REFERENCES recruiters(id) ON DELETE CASCADE
 );
 COMMENT ON TABLE job_offer_team IS "Table d'association liant recruteurs et offres (membres de l'équipe de recrutement)";
+COMMENT ON COLUMN job_offer_team.job_offer_id IS "Référence vers job_offers.id — offre concernée";
+COMMENT ON COLUMN job_offer_team.recruiter_id IS "Référence vers recruiters.id — recruteur membre de l'équipe";
 COMMENT ON COLUMN job_offer_team.role IS "Rôle dans l'équipe de recrutement (ex: propriétaire, intervieweur)";
-COMMENT ON COLUMN job_offer_team.tag IS "Tag court (ex: Lead, Hiring Manager)";
+COMMENT ON COLUMN job_offer_team.tag IS "Tag court pour affichage (ex: 'Lead', 'Hiring Manager')";
 
 -- -------------------------
 -- Table: applications
@@ -153,8 +172,14 @@ CREATE TABLE applications (
   FOREIGN KEY (candidate_id) REFERENCES candidates(id) ON DELETE RESTRICT
 );
 COMMENT ON TABLE applications IS "Candidatures soumises par des candidats pour des offres";
-COMMENT ON COLUMN applications.cv_file_url IS "Lien stocké vers le CV du candidat";
-COMMENT ON COLUMN applications.ai_analysis_report IS "Résultat d'analyse IA (JSON)";
+COMMENT ON COLUMN applications.job_offer_id IS "Référence optionnelle vers job_offers.id (nullable si l'offre a été supprimée)";
+COMMENT ON COLUMN applications.candidate_id IS "Référence vers candidates.id (auteur de la candidature)";
+COMMENT ON COLUMN applications.cv_file_url IS "Lien (URL) vers le fichier CV téléchargé";
+COMMENT ON COLUMN applications.email_body IS "Contenu du message/email envoyé lors de la candidature (si existant)";
+COMMENT ON COLUMN applications.score IS "Score numérique attribué à la candidature (ex: 0-100)";
+COMMENT ON COLUMN applications.ai_analysis_report IS "Rapport JSON retourné par l'analyse IA (détails, entités, notes)";
+COMMENT ON COLUMN applications.status IS "Statut courant de la candidature (ex: 'new', 'screening', 'interview', 'hired')";
+COMMENT ON COLUMN applications.received_at IS "Horodatage de réception de la candidature";
 
 -- -------------------------
 -- Table: analysis_logs
@@ -168,7 +193,10 @@ CREATE TABLE analysis_logs (
   FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE
 );
 COMMENT ON TABLE analysis_logs IS "Logs de diagnostic/étapes pour le traitement IA des candidatures";
-COMMENT ON COLUMN analysis_logs.step IS "Nom de l'étape (ex: parse, extract-names, score)";
+COMMENT ON COLUMN analysis_logs.application_id IS "Référence vers applications.id — la candidature concernée";
+COMMENT ON COLUMN analysis_logs.step IS "Nom de l'étape (ex: 'parse', 'extract-names', 'score')";
+COMMENT ON COLUMN analysis_logs.error_message IS "Message d'erreur capturé si l'étape a échoué";
+COMMENT ON COLUMN analysis_logs.duration_ms IS "Durée d'exécution de l'étape en millisecondes";
 
 -- -------------------------
 -- Table: candidate_notes
@@ -183,7 +211,10 @@ CREATE TABLE candidate_notes (
   FOREIGN KEY (author_id) REFERENCES recruiters(id) ON DELETE SET NULL
 );
 COMMENT ON TABLE candidate_notes IS "Notes internes sur les candidats (visibles par l'équipe recrutement)";
-COMMENT ON COLUMN candidate_notes.author_id IS "FK vers recruiters (nullable si l'auteur est supprimé)";
+COMMENT ON COLUMN candidate_notes.candidate_id IS "Référence vers candidates.id — candidat concerné";
+COMMENT ON COLUMN candidate_notes.author_id IS "Référence vers recruiters.id — auteur de la note (nullable si supprimé)";
+COMMENT ON COLUMN candidate_notes.content IS "Texte de la note interne";
+COMMENT ON COLUMN candidate_notes.created_at IS "Horodatage UTC de création de la note";
 
 -- -------------------------
 -- Table: dlq_entries
@@ -199,7 +230,13 @@ CREATE TABLE dlq_entries (
   resolved_at timestamptz
 );
 COMMENT ON TABLE dlq_entries IS "Entrées de la file mort (DLQ) pour les tâches/jobs ayant échoué";
-COMMENT ON COLUMN dlq_entries.original_job_id IS "Identifiant original du job (chaîne car peut être externe)";
+COMMENT ON COLUMN dlq_entries.original_job_id IS "Identifiant original du job (chaîne car peut provenir d'un système externe)";
+COMMENT ON COLUMN dlq_entries.payload IS "Payload JSON original de la tâche qui a échoué";
+COMMENT ON COLUMN dlq_entries.failed_reason IS "Raison de l'échec (texte libre)";
+COMMENT ON COLUMN dlq_entries.attempts_made IS "Nombre de tentatives effectuées";
+COMMENT ON COLUMN dlq_entries.moved_at IS "Horodatage du moment où l'entrée a été déplacée vers la DLQ";
+COMMENT ON COLUMN dlq_entries.requeued IS "Booléen indiquant si l'entrée a été renvoyée en file d'attente";
+COMMENT ON COLUMN dlq_entries.resolved_at IS "Horodatage de résolution, si applicable";
 
 -- -------------------------
 -- Table: refresh_tokens
@@ -214,8 +251,13 @@ CREATE TABLE refresh_tokens (
   created_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY (recruiter_id) REFERENCES recruiters(id) ON DELETE CASCADE
 );
-COMMENT ON TABLE refresh_tokens IS "Tokens de session longue durée (refresh tokens)";
-COMMENT ON COLUMN refresh_tokens.session_id IS "Identifiant de session unique pour corréler les appareils/sessions";
+COMMENT ON TABLE refresh_tokens IS "Tokens de session longue durée (refresh tokens) utilisés pour renouveler l'authentification";
+COMMENT ON COLUMN refresh_tokens.token IS "Valeur du refresh token (doit être stockée en sécurité)";
+COMMENT ON COLUMN refresh_tokens.recruiter_id IS "Clé étrangère vers recruiters.id — propriétaire du token";
+COMMENT ON COLUMN refresh_tokens.session_id IS "Identifiant de session unique pour corréler appareils et sessions";
+COMMENT ON COLUMN refresh_tokens.expires_at IS "Date/heure d'expiration du refresh token";
+COMMENT ON COLUMN refresh_tokens.revoked IS "Indique si le token a été révoqué";
+COMMENT ON COLUMN refresh_tokens.created_at IS "Horodatage de création du token";
 -- Add useful indexes
 CREATE INDEX idx_job_offers_company_id ON job_offers(company_id);
 CREATE INDEX idx_applications_job_offer_id ON applications(job_offer_id);
