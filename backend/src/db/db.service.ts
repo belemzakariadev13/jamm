@@ -104,4 +104,13 @@ export class DbService {
     });
   }
 
+  // Persist an extracted CV image for an application
+  async createCvImage(applicationId: string, data: { url: string; width?: number | null; height?: number | null; isFace?: boolean; filename?: string | null }) {
+    return this.prisma.cvImages.create({ data: { applicationId, url: data.url, width: data.width ?? null, height: data.height ?? null, isFace: data.isFace ?? false, filename: data.filename ?? null } });
+  }
+
+  async listCvImages(applicationId: string) {
+    return this.prisma.cvImages.findMany({ where: { applicationId } });
+  }
+
 }

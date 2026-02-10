@@ -85,7 +85,8 @@ export class PipelineController {
 
     return this.prisma.pipelineItem.findMany({
       where: { stage: { jobOfferId: jobId } },
-      include: { application: { include: { candidate: true } }, assignedTo: true }
+      include: { application: { include: { candidate: true } }, assignedTo: true },
+      orderBy: { position: 'asc' }
     });
   }
 

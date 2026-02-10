@@ -1,10 +1,11 @@
-import { Controller, Get, Param, Patch, Body, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Patch, Body, Query, UseGuards, Req, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtGuard } from '../auth/jwt.guard';
+import { DbService } from '../db/db.service';
 
 @Controller('applications')
 export class ApplicationsController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly db: DbService) {}
 
   @UseGuards(JwtGuard)
   @Get()
@@ -22,6 +23,23 @@ export class ApplicationsController {
   @Get(':id')
   async get(@Param('id') id: string) {
     return this.prisma.applications.findUnique({ where: { id }, include: { candidate: true, analysisLogs: true } });
+  }
+
+  @UseGuards(JwtGuard)
+  @Get(':id/images')
+  async images(@Param('id') id: string, @Req() req: any) {
+    const appRec = await this.prisma.applications.findUnique({ where: { id }, include: { jobOffer: true } });
+    if (!appRec) throw new NotFoundException('Application not found');
+
+    const user = req.user as any;
+    if (!user) throw new ForbiddenException('Unauthorized');
+    if (user.role !== 'ADMIN') {
+      const ownerId = appRec.jobOffer?.createdById ?? null;
+      if (!ownerId || ownerId !== (user as any).sub) throw new ForbiddenException('Forbidden');
+    }
+
+    const images = await this.db.listCvImages(id);
+    return images;
   }
 
   @UseGuards(JwtGuard)

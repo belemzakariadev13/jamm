@@ -252,3 +252,17 @@ model RefreshTokens {
   recruiter   Recruiters @relation(fields: [recruiterId], references: [id])
 }
 
+// Extracted CV images (stored when enabled)
+model CvImages {
+  id            String   @id @default(uuid())
+  applicationId String
+  url           String
+  filename      String?
+  width         Int?
+  height        Int?
+  isFace        Boolean  @default(false)
+  uploadedAt    DateTime @default(now())
+
+  application   Applications @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+

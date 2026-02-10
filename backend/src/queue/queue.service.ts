@@ -286,11 +286,65 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       // Log persisted ids for debugging and ensure persisted keys are always present (use null when missing)
       this.logger.log(`Persisted candidate id: ${candidate?.id ?? 'null'}, application id: ${application?.id ?? 'null'}`);
 
+      // Optional: extract images from CV and persist them (uploads to Cloudinary if configured)
+      try {
+        if (process.env.ENABLE_CV_IMAGE_EXTRACTION === 'true' && buffer) {
+          const images: any[] = await this.extractImagesFromBuffer(buffer);
+          if (images && images.length > 0) {
+            for (const img of images) {
+              try {
+                await (this as any).dbService.createCvImage(application.id, { url: img.url, width: img.width ?? null, height: img.height ?? null, isFace: img.is_face ?? false, filename: img.filename ?? null });
+              } catch (e) {
+                this.logger.warn('Failed to persist cv image: ' + (e as any).message);
+              }
+            }
+            this.logger.log(`Extracted and persisted ${images.length} images for application ${application.id}`);
+          }
+        }
+      } catch (err: any) {
+        this.logger.warn(`Image extraction failed for job ${jobId}: ${err?.message ?? err}`);
+      }
+
       const outPath = `./tmp/ai_result_${jobId}.json`;
       const persisted = { candidateId: candidate?.id ?? null, applicationId: application?.id ?? null };
       this.logger.debug(`Writing ai_result with persisted: ${JSON.stringify(persisted)}`);
       await writeFile(outPath, JSON.stringify({ jobId, aiResult, jobData: data, persisted }, null, 2), 'utf8');
       this.logger.log(`AI result written to ${outPath}`);
+
+  }
+
+  // Extract images from a CV buffer by invoking the Python extraction script
+  async extractImagesFromBuffer(buffer: Buffer) {
+    if (process.env.ENABLE_CV_IMAGE_EXTRACTION !== 'true') return [];
+    const fs = require('fs');
+    const os = require('os');
+    const path = require('path');
+    const { spawnSync } = require('child_process');
+    const inFile = path.join(os.tmpdir(), `cv_images_${randomUUID()}.pdf`);
+    fs.writeFileSync(inFile, buffer);
+
+    const pythonPath = process.env.PYTHON_EXECUTABLE || 'python3';
+    const scriptPath = path.join(process.cwd(), 'scripts', 'extract_cv_images.py');
+    const args = [scriptPath, '--input', inFile, '--json-output'];
+    if (process.env.CV_IMAGE_MIN_WIDTH) args.push('--min-width', String(process.env.CV_IMAGE_MIN_WIDTH));
+    if (process.env.CV_IMAGE_MIN_HEIGHT) args.push('--min-height', String(process.env.CV_IMAGE_MIN_HEIGHT));
+    if (process.env.CV_FILTER_FACE_DETECTION === 'true') args.push('--face-detection');
+
+    this.logger.log(`Running image extraction script: ${pythonPath} ${args.join(' ')}`);
+    const res = spawnSync(pythonPath, args, { env: process.env, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+    if (res.error) throw res.error;
+    if (res.status !== 0) {
+      throw new Error(`Image extraction script failed: ${res.stderr || 'unknown error'}`);
+    }
+    const out = (res.stdout || '').trim();
+    if (!out) return [];
+    try {
+      const parsed = JSON.parse(out);
+      return parsed;
+    } catch (e) {
+      throw new Error('Failed to parse image extraction script output: ' + e);
+    }
+  }
     } catch (err: any) {
       this.logger.error(`processJob failed for ${jobId}: ${err?.message ?? err}`);
       // Persist failure log
