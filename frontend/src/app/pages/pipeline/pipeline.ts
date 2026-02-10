@@ -55,32 +55,41 @@ export class Pipeline implements OnInit {
       if (Array.isArray(jobs) && jobs.length > 0) {
         const job = jobs[0];
         this.jobId = job.id;
-
-        const stages: any = await this.http.get(`/api/pipeline/jobs/${this.jobId}/stages`).toPromise();
-        const items: any = await this.http.get(`/api/pipeline/jobs/${this.jobId}/items`).toPromise();
-
-        // Map stages to columns and attach items
-        this.columns = (stages || []).map((s: any) => ({
-          id: s.id,
-          title: s.name,
-          count: 0,
-          stageId: s.id,
-          items: (items || []).filter((it: any) => it.stageId === s.id).map((it: any) => ({
-            id: it.id,
-            backendId: it.id,
-            name: it.application?.candidate?.name || (it.application?.candidate?.firstName ? `${it.application.candidate.firstName} ${it.application.candidate.lastName}` : 'Candidate'),
-            sub: it.application?.candidate?.email || '',
-            score: it.application?.analysisScore ?? null,
-            meta: it.meta ?? null,
-            avatar: it.application?.candidate?.avatarUrl ?? null
-          }))
-        }));
-
-        this.columns.forEach(c => (c.count = c.items.length));
+        await this.loadPipeline();
       }
     } catch (e) {
       // Keep prototype columns (already set in constructor) if the backend call fails
       console.warn('Could not load pipeline from backend, using prototype', e);
+    }
+  }
+
+  // Load canonical pipeline from backend (stages + items ordered by position)
+  async loadPipeline() {
+    if (!this.jobId) return;
+    try {
+      const stages: any = await this.http.get(`/api/pipeline/jobs/${this.jobId}/stages`).toPromise();
+      const items: any = await this.http.get(`/api/pipeline/jobs/${this.jobId}/items`).toPromise();
+
+      // Map stages to columns and attach items (items expected ordered by position)
+      this.columns = (stages || []).map((s: any) => ({
+        id: s.id,
+        title: s.name,
+        count: 0,
+        stageId: s.id,
+        items: (items || []).filter((it: any) => it.stageId === s.id).map((it: any) => ({
+          id: it.id,
+          backendId: it.id,
+          name: it.application?.candidate?.name || (it.application?.candidate?.firstName ? `${it.application.candidate.firstName} ${it.application.candidate.lastName}` : 'Candidate'),
+          sub: it.application?.candidate?.email || '',
+            score: it.application?.score ?? null,
+          meta: it.meta ?? null,
+          avatar: it.application?.candidate?.avatarUrl ?? null
+        }))
+      }));
+
+      this.columns.forEach(c => (c.count = c.items.length));
+    } catch (e) {
+      console.warn('Could not refresh pipeline from backend', e);
     }
   }
 
@@ -154,6 +163,8 @@ export class Pipeline implements OnInit {
       const toStageId = this.columns[toColIndex].stageId;
       if (backendId && toStageId) {
         await this.http.post(`/api/pipeline/items/${backendId}/move`, { toStageId, position: this.columns[toColIndex].items.length - 1 }).toPromise();
+        // Refresh canonical state from server to ensure positions are consistent and survive reloads
+        await this.loadPipeline();
       }
       // Accessibility announcement
       this.liveMessage = `${removed.name || 'Candidate'} moved to ${this.columns[toColIndex].title}`;
@@ -204,6 +215,7 @@ export class Pipeline implements OnInit {
       const toStageId = this.columns[toCol].stageId;
       if (backendId && toStageId) {
         await this.http.post(`/api/pipeline/items/${backendId}/move`, { toStageId, position: this.columns[toCol].items.length - 1 }).toPromise();
+        await this.loadPipeline();
       }
       this.liveMessage = `${removed.name || 'Candidate'} moved to ${this.columns[toCol].title}`;
     } catch (e) {

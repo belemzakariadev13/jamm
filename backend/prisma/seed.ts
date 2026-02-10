@@ -42,9 +42,9 @@ async function main() {
   if (!cand2) cand2 = await prisma.candidates.create({ data: { email: 'seed.cand2@seed.co', firstName: 'Clara', lastName: 'Petit' } });
 
   let app1 = await prisma.applications.findFirst({ where: { candidateId: cand1.id, jobOfferId: jobOffer.id } });
-  if (!app1) app1 = await prisma.applications.create({ data: { candidateId: cand1.id, jobOfferId: jobOffer.id, rawText: 'Resume text' } });
+  if (!app1) app1 = await prisma.applications.create({ data: { candidateId: cand1.id, jobOfferId: jobOffer.id, emailBody: 'Resume text', cvFileUrl: null, status: 'TO_REVIEW' } });
   let app2 = await prisma.applications.findFirst({ where: { candidateId: cand2.id, jobOfferId: jobOffer.id } });
-  if (!app2) app2 = await prisma.applications.create({ data: { candidateId: cand2.id, jobOfferId: jobOffer.id, rawText: 'Resume text' } });
+  if (!app2) app2 = await prisma.applications.create({ data: { candidateId: cand2.id, jobOfferId: jobOffer.id, emailBody: 'Resume text', cvFileUrl: null, status: 'TO_REVIEW' } });
 
   // Create pipeline items if missing
   const existingItems = await prisma.pipelineItem.findMany({ where: { applicationId: { in: [app1.id, app2.id] } } });
