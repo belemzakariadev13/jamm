@@ -23,6 +23,6 @@ export type UpdateItemDto = z.infer<typeof updateItemSchema>;
 export const moveItemSchema = z.object({
   toStageId: z.string().uuid(),
   position: z.number().int().optional(),
-  meta: z.record(z.any()).optional(),
+  meta: z.record(z.string(), z.any()).optional(),
 });
 export type MoveItemDto = z.infer<typeof moveItemSchema>;
