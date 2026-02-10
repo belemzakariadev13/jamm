@@ -217,6 +217,41 @@ COMMENT ON COLUMN candidate_notes.content IS "Texte de la note interne";
 COMMENT ON COLUMN candidate_notes.created_at IS "Horodatage UTC de création de la note";
 
 -- -------------------------
+-- Table: portals
+-- -------------------------
+CREATE TABLE portals (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_id uuid,
+  title text NOT NULL,
+  slug text NOT NULL UNIQUE,
+  description text,
+  hero_image_url text,
+  cta_text text,
+  cta_url text,
+  form_config jsonb,
+  settings jsonb,
+  visibility text DEFAULT 'public',
+  is_active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL
+);
+COMMENT ON TABLE portals IS "Portails publics / pages de candidature (ex: page carrière, page candidature dédiée)";
+COMMENT ON COLUMN portals.company_id IS "Référence optionnelle vers companies(id) — société propriétaire du portail";
+COMMENT ON COLUMN portals.title IS "Titre du portail (affiché en haut de la page)";
+COMMENT ON COLUMN portals.slug IS "Identifiant URL unique du portail (ex: 'global-candidate-portal')";
+COMMENT ON COLUMN portals.description IS "Brève description du portail";
+COMMENT ON COLUMN portals.hero_image_url IS "URL vers l'image principale (bannière) du portail";
+COMMENT ON COLUMN portals.cta_text IS "Texte du bouton d'appel à l'action (ex: 'Postuler')";
+COMMENT ON COLUMN portals.cta_url IS "URL cible du CTA si applicable";
+COMMENT ON COLUMN portals.form_config IS "Configuration JSON du formulaire de candidature (champs, règles, validations)";
+COMMENT ON COLUMN portals.settings IS "Paramètres JSON additionnels du portail";
+COMMENT ON COLUMN portals.visibility IS "Niveau de visibilité ('public'|'private'|'company')";
+COMMENT ON COLUMN portals.is_active IS "Indique si le portail est actif et visible";
+COMMENT ON COLUMN portals.created_at IS "Horodatage UTC de création";
+COMMENT ON COLUMN portals.updated_at IS "Horodatage UTC de la dernière mise à jour";
+
+-- -------------------------
 -- Table: dlq_entries
 -- -------------------------
 CREATE TABLE dlq_entries (
