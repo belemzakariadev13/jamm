@@ -1,5 +1,10 @@
+import { Injectable } from '@angular/core';
+
 export type ToastType = 'success' | 'error' | 'info';
 
+@Injectable({
+  providedIn: 'root'
+})
 export class ToastService {
   private container: HTMLElement | null = null;
 
