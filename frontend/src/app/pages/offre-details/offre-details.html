@@ -18,7 +18,7 @@
             <span class="material-symbols-outlined text-lg">share</span>
             <span class="ml-1">Share Job</span>
           </button>
-          <button (click)="generateDocument()" [disabled]="isGenerating" aria-label="Generate document" title="Generate PDF" class="px-4 py-2 bg-secondary text-white rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0 shadow-lg hover:bg-secondary/90 transition-colors">
+          <button (click)="generateDocument()" [disabled]="isGenerating" aria-label="Generate document" title="Generate PDF" class="px-4 py-2 bg-primary text-white rounded-lg font-bold text-sm flex items-center gap-2 flex-shrink-0 shadow-lg hover:bg-primary/90 transition-colors z-10">
             <span *ngIf="!isGenerating" class="material-symbols-outlined text-lg">picture_as_pdf</span>
             <span *ngIf="isGenerating" class="material-symbols-outlined animate-spin text-lg">autorenew</span>
             <span class="ml-1">Générer document</span>
