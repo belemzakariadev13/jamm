@@ -1,4 +1,5 @@
 import { Component, signal, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { AuthService } from './services/auth.service';
@@ -6,7 +7,7 @@ import { ToastService } from './services/toast.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -45,6 +46,13 @@ export class App implements OnInit {
     if (!this.auth.isAuthenticated()) {
       console.debug('[App] not authenticated');
     }
+  }
+
+  logout() {
+    this.auth.logout();
+    this.toast.show('Déconnecté', 'info');
+    this.showMenu = false;
+    this.router.navigate(['/connexion']);
   }
 }
 
