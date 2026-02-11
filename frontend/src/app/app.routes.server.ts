@@ -1,8 +1,9 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
+  // Keep SSR enabled only for active routes during progressive rollout.
   {
-    path: 'offres/:id',
+    path: 'connexion',
     renderMode: RenderMode.Server
   },
   {
