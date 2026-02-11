@@ -9,6 +9,7 @@ import { Pipeline } from './pages/pipeline/pipeline';
 import { Analytics } from './pages/analytics/analytics';
 import { Connexion } from './pages/connexion/connexion';
 import { Settings } from './pages/settings/settings';
+import { AuthGuard } from './guards/auth.guard';
 import { SettingsProfil } from './pages/settings-profil/settings-profil';
 import { SettingsCompany } from './pages/settings-company/settings-company';
 import { Portail } from './pages/portail/portail';
@@ -19,7 +20,7 @@ export const routes: Routes = [
     { path: 'connexion', component: Connexion },
 
     // Uncomment routes below progressively as you implement each page
-    // { path: 'dashboard', component: Dashboard },
+    { path: 'dashboard', component: Dashboard, canActivate: [AuthGuard] },
     // { path: 'offres-emplois', component: OffresEmplois },
     // { path: 'offres/:id', component: OffreDetails },
     // { path: 'offre-details', component: OffreDetails },

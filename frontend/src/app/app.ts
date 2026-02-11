@@ -1,6 +1,8 @@
 import { Component, signal, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { AuthService } from './services/auth.service';
+import { ToastService } from './services/toast.service';
 
 @Component({
   selector: 'app-root',
@@ -14,18 +16,24 @@ export class App implements OnInit {
   // true when viewing a detail route like /offres/:id
   isOffersDetail = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private auth: AuthService, private toast: ToastService) {}
 
   ngOnInit() {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       const url = (event as NavigationEnd).url;
-      this.showMenu = !(url.includes('/connexion') || url.includes('/portail'));
+      // Show the menu only when not on connexion and when authenticated
+      this.showMenu = !(url.includes('/connexion') || url.includes('/portail')) && this.auth.isAuthenticated();
       // Only consider the offers detail route (e.g. /offres/123)
       this.isOffersDetail = /^\/offres\/[^\/]+/.test(url);
-      console.debug('[App] nav ->', url, 'isOffersDetail=', this.isOffersDetail);
+      console.debug('[App] nav ->', url, 'isOffersDetail=', this.isOffersDetail, 'isAuth=', this.auth.isAuthenticated());
     });
+
+    // If user logs in from another tab, we can show a toast and refresh menu state on nav changes
+    if (!this.auth.isAuthenticated()) {
+      console.debug('[App] not authenticated');
+    }
   }
 }
 
