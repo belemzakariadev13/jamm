@@ -15,7 +15,11 @@ export class AuthService {
   private RECRUITER_KEY = 'gaya_recruiter';
 
   async login(email: string, password: string) {
-    const res = await fetch('/api/auth/login', {
+    // During local dev, call backend directly to avoid proxy issues. This is safe to remove
+    // once the frontend is served with a proxy (ng serve --proxy-config)
+    const apiBase = (typeof window !== 'undefined' && window.location.hostname === 'localhost') ? 'http://localhost:3000' : '';
+
+    const res = await fetch(`${apiBase}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -38,21 +42,41 @@ export class AuthService {
   }
 
   logout() {
-    localStorage.removeItem(this.ACCESS_KEY);
-    localStorage.removeItem(this.REFRESH_KEY);
-    localStorage.removeItem(this.RECRUITER_KEY);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.removeItem(this.ACCESS_KEY);
+        localStorage.removeItem(this.REFRESH_KEY);
+        localStorage.removeItem(this.RECRUITER_KEY);
+      }
+    } catch (e) {
+      // ignore when localStorage isn't available (SSR)
+    }
   }
 
   getAccessToken(): string | null {
-    return localStorage.getItem(this.ACCESS_KEY);
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return null;
+      return localStorage.getItem(this.ACCESS_KEY);
+    } catch (e) {
+      return null;
+    }
   }
 
   getRecruiter(): Recruiter | null {
-    const r = localStorage.getItem(this.RECRUITER_KEY);
-    return r ? JSON.parse(r) as Recruiter : null;
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return null;
+      const r = localStorage.getItem(this.RECRUITER_KEY);
+      return r ? JSON.parse(r) as Recruiter : null;
+    } catch (e) {
+      return null;
+    }
   }
 
   isAuthenticated(): boolean {
-    return !!this.getAccessToken();
+    try {
+      return !!this.getAccessToken();
+    } catch (e) {
+      return false;
+    }
   }
 }
