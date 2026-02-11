@@ -30,5 +30,5 @@ export const routes: Routes = [
         { path: 'company', component: SettingsCompany }
     ] },
     { path: 'connexion', component: Connexion },
-    { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+    { path: '', redirectTo: 'connexion', pathMatch: 'full' }
 ];
