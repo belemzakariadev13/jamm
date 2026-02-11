@@ -14,21 +14,27 @@ import { SettingsCompany } from './pages/settings-company/settings-company';
 import { Portail } from './pages/portail/portail';
 
 export const routes: Routes = [
-    { path: 'dashboard', component: Dashboard },
-    { path: 'offres-emplois', component: OffresEmplois },
-    { path: 'offres/:id', component: OffreDetails },
-    { path: 'offre-details', component: OffreDetails },
-    { path: 'creer-offre', component: CreerOffre },
-    { path: 'candidats', component: Candidats },
-    { path: 'details-candidats', component: DetailsCandidats },
-    { path: 'pipeline', component: Pipeline },
-    { path: 'analytics', component: Analytics },
-    { path: 'portail', component: Portail },
-    { path: 'settings', component: Settings, children: [
-        { path: '', redirectTo: 'profile', pathMatch: 'full' },
-        { path: 'profile', component: SettingsProfil },
-        { path: 'company', component: SettingsCompany }
-    ] },
+    // Only the login route is active to allow progressive setup of pages.
+    // To enable a page, uncomment its route below and test page-by-page.
     { path: 'connexion', component: Connexion },
+
+    // Uncomment routes below progressively as you implement each page
+    // { path: 'dashboard', component: Dashboard },
+    // { path: 'offres-emplois', component: OffresEmplois },
+    // { path: 'offres/:id', component: OffreDetails },
+    // { path: 'offre-details', component: OffreDetails },
+    // { path: 'creer-offre', component: CreerOffre },
+    // { path: 'candidats', component: Candidats },
+    // { path: 'details-candidats', component: DetailsCandidats },
+    // { path: 'pipeline', component: Pipeline },
+    // { path: 'analytics', component: Analytics },
+    // { path: 'portail', component: Portail },
+    // { path: 'settings', component: Settings, children: [
+    //     { path: '', redirectTo: 'profile', pathMatch: 'full' },
+    //     { path: 'profile', component: SettingsProfil },
+    //     { path: 'company', component: SettingsCompany }
+    // ] },
+
+    // Keep root redirect to login
     { path: '', redirectTo: 'connexion', pathMatch: 'full' }
 ];
