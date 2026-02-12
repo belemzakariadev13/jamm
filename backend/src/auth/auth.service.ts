@@ -12,6 +12,10 @@ export class AuthService {
   private readonly jwtExpiresIn = process.env.JWT_EXPIRES_IN ?? '1h';
   private readonly refreshTokenExpiresDays = Number(process.env.REFRESH_TOKEN_DAYS ?? 30);
 
+  getRefreshExpiresMs() {
+    return this.refreshTokenExpiresDays * 24 * 60 * 60 * 1000;
+  }
+
   constructor(private readonly prisma: PrismaService, private readonly db: DbService) {}
 
   async validateRecruiter(email: string, password: string): Promise<{ recruiter: any; error?: string }> {

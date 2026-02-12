@@ -20,8 +20,16 @@ async function basicAuthMiddleware(req: any, res: any, next: any) {
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Enable CORS
-  app.enableCors();
+  // Enable CORS with credentials so we can use HttpOnly refresh cookies
+  app.enableCors({ origin: true, credentials: true });
+
+  // Cookie parser (needed to read HttpOnly cookies)
+  try {
+    const cookieParser = require('cookie-parser');
+    app.use(cookieParser());
+  } catch (e) {
+    console.warn('cookie-parser not installed; refresh tokens via cookies will not work until cookie-parser is added');
+  }
 
   // Set global prefix for API routes
   app.setGlobalPrefix('api');

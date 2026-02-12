@@ -31,10 +31,27 @@ export class Connexion {
     }
     this.isLoading = true;
     try {
-      await this.auth.login(this.email, this.password);
+      const payload = await this.auth.login(this.email, this.password);
       this.toast.show('Connexion réussie — redirection...', 'success');
-      // redirect to dashboard (app routes are progressive; ensure dashboard is enabled when ready)
-      this.router.navigate(['/dashboard']);
+      // Prefer an explicit sessionStorage returnUrl (keeps URL clean). Fall back to query param if present.
+      try {
+        const stored = (typeof window !== 'undefined' && window.sessionStorage) ? window.sessionStorage.getItem('gaya_return_url') : null;
+        if (stored) {
+          window.sessionStorage.removeItem('gaya_return_url');
+          this.router.navigateByUrl(stored);
+          return;
+        }
+      } catch (e) {
+        // ignore
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const returnUrl = params.get('returnUrl');
+      if (returnUrl) {
+        this.router.navigateByUrl(returnUrl);
+      } else {
+        this.router.navigate(['/dashboard']);
+      }
     } catch (err: any) {
       this.toast.show(err.message || 'Échec de la connexion', 'error');
     } finally {
