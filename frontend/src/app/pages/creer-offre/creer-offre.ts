@@ -44,21 +44,35 @@ export class CreerOffre implements OnInit {
     }
 
     this.creating = true;
-    const token = this.auth.getAccessToken();
     try {
-      const res = await fetch('/api/jobs', {
+      const bodyPayload: any = {
+        title: this.title.trim(),
+        recruiterEmail: this.recruiterEmail || undefined,
+        rawDescription: this.rawDescription.trim(),
+        benchmarks: {},
+        contractType: this.contractType || undefined,
+        workLocation: this.workLocation || undefined,
+        workMode: this.workMode || undefined,
+      };
+
+      // If user specified an expiration date, send it as ISO string
+      if (this.expiresAt) {
+        try {
+          const d = new Date(this.expiresAt);
+          if (!isNaN(d.getTime())) bodyPayload.expiresAt = d.toISOString();
+        } catch (e) {
+          // ignore invalid date
+        }
+      }
+
+      const res = await this.auth.authenticatedFetch('/api/jobs', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {})
-        },
-        body: JSON.stringify({
-          title: this.title.trim(),
-          recruiterEmail: this.recruiterEmail || undefined,
-          rawDescription: this.rawDescription.trim(),
-          benchmarks: {}
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyPayload)
       });
+
+      console.log('[CreerOffre] create response status', res.status);
+
 
       console.log('[CreerOffre] create response status', res.status);
 
@@ -83,10 +97,10 @@ export class CreerOffre implements OnInit {
       this.recruiterEmail = '';
       // Navigate to offers list so it refreshes (try both short and long routes)
       try {
-        await this.router.navigate(['/offres']);
+        await this.router.navigate(['/offres'], { queryParams: { refetch: Date.now() } });
       } catch (navErr) {
         console.warn('Navigation to /offres failed, trying /offres-emplois', navErr);
-        try { await this.router.navigate(['/offres-emplois']); } catch (e) { console.error('Navigation failed', e); }
+        try { await this.router.navigate(['/offres-emplois'], { queryParams: { refetch: Date.now() } }); } catch (e) { console.error('Navigation failed', e); }
       }
     } catch (e: any) {
       console.error('Create job failed', e);

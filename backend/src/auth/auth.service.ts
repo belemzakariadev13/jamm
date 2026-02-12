@@ -19,17 +19,23 @@ export class AuthService {
   constructor(private readonly prisma: PrismaService, private readonly db: DbService) {}
 
   async validateRecruiter(email: string, password: string): Promise<{ recruiter: any; error?: string }> {
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { email } });
+    // Normalize inputs to avoid 401s due to leading/trailing spaces or email case
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    const normalizedPassword = (password || '').trim();
+
+    const recruiter = await this.prisma.recruiters.findUnique({ where: { email: normalizedEmail } });
     if (!recruiter) {
+      this.logger.warn(`Login failed: email not found -> ${normalizedEmail}`);
       return { recruiter: null, error: 'email_not_found' };
     }
     // Password in DB might be hashed or plain for legacy; try both
     const stored = recruiter.passwordHash ?? '';
-    const match = await bcrypt.compare(password, stored).catch(() => false);
-    const plainMatch = stored === password;
+    const match = await bcrypt.compare(normalizedPassword, stored).catch(() => false);
+    const plainMatch = stored === normalizedPassword;
     if (match || plainMatch) {
       return { recruiter };
     }
+    this.logger.warn(`Login failed: invalid password for email -> ${normalizedEmail}`);
     return { recruiter: null, error: 'invalid_password' };
   }
 

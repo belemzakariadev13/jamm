@@ -1,13 +1,10 @@
-<div class="pt-8 pr-4 pb-8 pl-4">
-  <div class="w-full ml-0 bg-slate-50 rounded-2xl p-6 space-y-6">
+<div class="pt-8 pr-11 pb-8 pl-11">
+  <div class="w-full ml-0 bg-slate-50 rounded-2xl p-6 space-y-6" *ngIf="isBrowser">
     <div class="flex items-center justify-between mb-6">
       <div>
         <h2 class="text-[32px] font-bold text-primary dark:text-white">Offres d'emploi</h2>
         <p class="text-slate-500 mt-1 text-sm">Gérez vos recrutements et suivez vos candidats.</p>
-      </div>
-    </div>
-
-    <!-- Search / Filters -->
+        <div class="mt-2 text-sm text-slate-500">Nombre d'offres récupérées : <strong>{{ jobs.length }}</strong></div>
     <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap items-center gap-3 mb-6">
       <div class="flex-1 min-w-[240px] bg-slate-50 rounded-xl px-4 py-3 flex items-center gap-3">
         <span class="material-symbols-outlined text-slate-400">search</span>
@@ -36,6 +33,7 @@
             </div>
 
             <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">{{ job.title }}</h3>
+            <div *ngIf="loading" class="mt-2 text-xs text-slate-400">Chargement des offres...</div>
             <div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
               <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">location_on</span> {{ job.location }}</span>
               <span class="w-1 h-1 rounded-full bg-slate-300"></span>
@@ -70,7 +68,7 @@
     </div>
 
     <div class="flex items-center justify-between pt-4 border-t border-slate-200 text-slate-500 text-sm mt-6">
-      <p>Affichage de 1 à {{ jobs.length }} sur 12 offres</p>
+      <p>Affichage de {{ jobs.length }} offres</p>
       <div class="flex gap-2">
         <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors disabled:opacity-50" disabled>
           <span class="material-symbols-outlined text-lg">chevron_left</span>

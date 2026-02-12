@@ -42,6 +42,14 @@ export class App implements OnInit {
       }
     });
 
+    // Try to refresh token on app startup so reloads don't require re-login if refresh token is present
+    this.auth.refreshIfNeeded().then(ok => {
+      console.debug('[App] refreshIfNeeded ->', ok);
+      // Update menu visibility after refresh attempt
+      const url = this.router.url || '';
+      this.showMenu = !(url.includes('/connexion') || url.includes('/portail')) && this.auth.isAuthenticated();
+    });
+
     // If user logs in from another tab, we can show a toast and refresh menu state on nav changes
     if (!this.auth.isAuthenticated()) {
       console.debug('[App] not authenticated');

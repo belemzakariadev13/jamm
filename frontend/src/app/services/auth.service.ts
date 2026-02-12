@@ -14,8 +14,16 @@ export class AuthService {
   private REFRESH_KEY = 'gaya_refresh_token';
   private RECRUITER_KEY = 'gaya_recruiter';
 
+  // Return the API base URL. In browser on localhost we point to the backend dev port, in SSR (no window) use API_URL env or localhost:3000
+  private getApiBase(): string {
+    if (typeof window === 'undefined') {
+      return (process.env['API_URL'] as string) || 'http://localhost:3000';
+    }
+    return (window.location.hostname === 'localhost') ? 'http://localhost:3000' : '';
+  }
+
   async login(email: string, password: string) {
-    const apiBase = (typeof window !== 'undefined' && window.location.hostname === 'localhost') ? 'http://localhost:3000' : '';
+    const apiBase = this.getApiBase();
 
     const res = await fetch(`${apiBase}/api/auth/login`, {
       method: 'POST',
@@ -35,8 +43,29 @@ export class AuthService {
 
   getRefreshToken(): string | null {
     try {
-      if (typeof window === 'undefined' || !window.localStorage) return null;
-      return localStorage.getItem(this.REFRESH_KEY);
+      if (typeof window === 'undefined') return null;
+      // First, try localStorage (legacy/tests)
+      try {
+        if (window.localStorage) {
+          const v = localStorage.getItem(this.REFRESH_KEY);
+          if (v) return v;
+        }
+      } catch (e) {
+        // ignore localStorage read errors
+      }
+
+      // Fallback: try reading cookie (for HttpOnly cookie-backed refresh we cannot read HttpOnly directly,
+      // but for tests and environments where cookie is non-HttpOnly we can detect it; the server will also
+      // accept the cookie when sending requests with credentials:'include')
+      try {
+        const cookies = (typeof document !== 'undefined' && document.cookie) ? document.cookie.split('; ') : [];
+        const found = cookies.find((c) => c.startsWith(this.REFRESH_KEY + '='));
+        if (found) return found.split('=')[1] || null;
+      } catch (e) {
+        // ignore
+      }
+
+      return null;
     } catch (e) {
       return null;
     }
@@ -64,6 +93,9 @@ export class AuthService {
     return payload.exp > (now + 60);
   }
 
+  // Promise used as a lock so only one refresh request runs at a time
+  private refreshingPromise: Promise<boolean> | null = null;
+
   async refreshIfNeeded(): Promise<boolean> {
     // if access token valid, nothing to do
     if (this.isAccessTokenValid()) {
@@ -71,29 +103,89 @@ export class AuthService {
       return true;
     }
 
-    const refresh = this.getRefreshToken();
-    console.debug('[AuthService] refreshIfNeeded: accessTokenPresent=', !!this.getAccessToken(), 'accessTokenValid=', this.isAccessTokenValid(), 'refreshTokenPresent=', !!refresh);
-    if (!refresh) {
-      console.debug('[AuthService] no refresh token available');
-      return false;
+    // If another refresh is in-flight, wait for it and return its outcome
+    if (this.refreshingPromise) {
+      console.debug('[AuthService] waiting for in-flight refresh');
+      return this.refreshingPromise;
     }
 
-    const apiBase = (typeof window !== 'undefined' && window.location.hostname === 'localhost') ? 'http://localhost:3000' : '';
-    try {
-      // Use cookie-based refresh: include credentials so browser sends HttpOnly cookie
-    const res = await fetch(`${apiBase}/api/auth/refresh`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' } });
-      if (!res.ok) {
-        console.debug('[AuthService] refresh failed with status', res.status);
+    console.debug('[AuthService] refreshIfNeeded: accessTokenPresent=', !!this.getAccessToken(), 'accessTokenValid=', this.isAccessTokenValid(), 'refreshTokenPresent=', !!this.getRefreshToken());
+
+    // Acquire the lock and perform the refresh
+    this.refreshingPromise = (async () => {
+      const apiBase = this.getApiBase();
+      try {
+        const res = await fetch(`${apiBase}/api/auth/refresh`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' } });
+        if (!res.ok) {
+          console.debug('[AuthService] refresh failed with status', res.status);
+          // Clear session and redirect to login in caller if needed
+          await this.logout();
+          return false;
+        }
+
+        // Attempt to parse JSON body (server should return new access token)
+        const payload = await res.json().catch(() => null);
+        if (!payload || !payload.accessToken) {
+          console.debug('[AuthService] refresh did not return access token');
+          await this.logout();
+          return false;
+        }
+
+        this.setSession(payload.accessToken, payload.refreshToken, payload.recruiter);
+        console.debug('[AuthService] refresh successful, new tokens set');
+        return true;
+      } catch (e) {
+        console.debug('[AuthService] refresh errored', e);
+        await this.logout();
         return false;
+      } finally {
+        // release lock
+        this.refreshingPromise = null;
       }
-      const payload = await res.json();
-      console.debug('[AuthService] refresh successful, new tokens set');
-      this.setSession(payload.accessToken, payload.refreshToken, payload.recruiter);
-      return true;
-    } catch (e) {
-      console.debug('[AuthService] refresh errored', e);
-      return false;
+    })();
+
+    return this.refreshingPromise;
+  }
+
+  // Force a refresh (used when an authenticated request receives 401), returns true if refresh succeeded
+  private async forceRefresh(): Promise<boolean> {
+    // If a refresh is already in flight, wait for it
+    if (this.refreshingPromise) return this.refreshingPromise;
+    // Otherwise call refreshIfNeeded which will attempt the refresh
+    return this.refreshIfNeeded();
+  }
+
+  // Wrapper to perform authenticated fetch requests that automatically refresh tokens and retry once on 401
+  async authenticatedFetch(input: RequestInfo, init?: RequestInit): Promise<Response> {
+    // Ensure we have a valid access token or try to refresh
+    await this.refreshIfNeeded();
+
+    const apiBase = this.getApiBase();
+
+    // Build headers and include credentials so cookie-based flows work
+    const headers = new Headers(init?.headers as any || {});
+    const access = this.getAccessToken();
+    if (access) headers.set('Authorization', `Bearer ${access}`);
+
+    const merged: RequestInit = { ...(init || {}), credentials: 'include', headers };
+    let res = await fetch(input instanceof Request ? input : (input.toString().startsWith('http') ? input : `${apiBase}${input}`), merged);
+
+    if (res.status !== 401) return res;
+
+    // On 401, try forcing a refresh and retry once
+    console.debug('[AuthService] authenticatedFetch: got 401, attempting forceRefresh');
+    const refreshed = await this.forceRefresh();
+    if (!refreshed) {
+      console.debug('[AuthService] authenticatedFetch: refresh failed, logging out');
+      await this.logout();
+      return res;
     }
+
+    // Retry with new token
+    const newAccess = this.getAccessToken();
+    if (newAccess) headers.set('Authorization', `Bearer ${newAccess}`);
+    merged.headers = headers;
+    return fetch(input instanceof Request ? input : (input.toString().startsWith('http') ? input : `${apiBase}${input}`), merged);
   }
 
   private setSession(accessToken: string, refreshToken: string | undefined, recruiter: Recruiter) {
@@ -104,7 +196,7 @@ export class AuthService {
 
   async logout() {
     try {
-      const apiBase = (typeof window !== 'undefined' && window.location.hostname === 'localhost') ? 'http://localhost:3000' : '';
+      const apiBase = this.getApiBase();
       await fetch(`${apiBase}/api/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' } }).catch(() => {});
     } catch (e) {
       // ignore

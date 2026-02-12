@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { QueueService } from '../queue/queue.service';
 import { JwtGuard } from '../auth/jwt.guard';
@@ -10,22 +10,51 @@ export class JobsController {
     private readonly queue: QueueService
   ) {}
 
-  @UseGuards(JwtGuard)
   @Get()
-  async list(@Request() req: any, @Query('page') page = '1', @Query('status') status?: string, @Query('recruiterEmail') recruiterEmail?: string) {
-    const p = Number(page);
-    const take = 20;
+  async list(@Request() req: any, @Query('page') page = '1', @Query('take') takeParam?: string, @Query('status') status?: string, @Query('recruiterEmail') recruiterEmail?: string, @Query('all') all?: string) {
+    const p = Number(page || '1');
+    const take = takeParam ? Number(takeParam) : 20;
     const skip = (p - 1) * take;
     const where: any = {};
 
-    // Filter by recruiter's company
-    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+    // If user is authenticated, filter by their company
+    let recruiter: any = null;
+    try {
+      if (req.user) {
+        recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+      } else {
+        recruiter = null;
+      }
+    } catch (e) {
+      recruiter = null;
+    }
+
     if (recruiter) {
       where.companyId = recruiter.companyId;
+    } else {
+      // Public listing: only show OPEN offers
+      where.status = 'OPEN';
     }
 
     if (status) where.status = status;
     if (recruiterEmail) where.recruiterEmail = recruiterEmail;
+
+    // If all=true is provided, return all matching offers without pagination
+    if (all && String(all).toLowerCase() === 'true') {
+      return this.prisma.jobOffers.findMany({
+        where,
+        include: {
+          company: true,
+          createdBy: true,
+          applications: {
+            include: {
+              candidate: true
+            }
+          }
+        },
+        orderBy: { createdAt: 'desc' }
+      });
+    }
 
     return this.prisma.jobOffers.findMany({
       skip,
@@ -65,7 +94,7 @@ export class JobsController {
     });
 
     if (!jobOffer || (recruiter && jobOffer.companyId !== recruiter.companyId)) {
-      throw new Error('Job offer not found or access denied');
+      throw new NotFoundException('Job offer not found or access denied');
     }
 
     return jobOffer;
@@ -78,10 +107,31 @@ export class JobsController {
     recruiterEmail?: string;
     rawDescription: string;
     benchmarks?: any;
+    contractType?: string;
+    workLocation?: string;
+    workMode?: string;
+    expiresAt?: string;
+    postedAt?: string;
   }, @Request() req: any) {
     const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
     if (!recruiter) {
       throw new Error('Recruiter not found');
+    }
+
+    // Parse dates safely
+    let expiresAt: Date | undefined = undefined;
+    if (body.expiresAt) {
+      const d = new Date(body.expiresAt);
+      if (!isNaN(d.getTime())) expiresAt = d;
+    }
+
+    let postedAt: Date | undefined = undefined;
+    if (body.postedAt) {
+      const p = new Date(body.postedAt);
+      if (!isNaN(p.getTime())) postedAt = p;
+    } else {
+      // default postedAt to now
+      postedAt = new Date();
     }
 
     return this.prisma.jobOffers.create({
@@ -92,7 +142,12 @@ export class JobsController {
         recruiterEmail: body.recruiterEmail,
         rawDescription: body.rawDescription,
         benchmarks: body.benchmarks || {},
-        status: 'OPEN'
+        status: 'OPEN',
+        contractType: body.contractType || undefined,
+        workLocation: body.workLocation || undefined,
+        workMode: body.workMode || undefined,
+        postedAt,
+        expiresAt
       },
       include: {
         company: true,
