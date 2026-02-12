@@ -15,7 +15,8 @@
         <label class="block text-sm font-bold text-primary dark:text-white" for="job-title">
             Intitulé de l'offre
         </label>
-        <input [(ngModel)]="title" name="title" class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text"/>
+        <input [(ngModel)]="title" name="title" class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text" required />
+        <div *ngIf="(title?.trim() || '').length === 0" class="text-xs text-red-600 mt-1">Le titre est requis.</div>
         </div>
         <!-- Field: Recruitment Email -->
         <div class="space-y-2">
@@ -100,7 +101,8 @@
             </button>
             </div>
             <!-- Content Area -->
-            <textarea [(ngModel)]="rawDescription" name="rawDescription" class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..."></textarea>
+            <textarea [(ngModel)]="rawDescription" name="rawDescription" class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..." required></textarea>
+            <div *ngIf="(rawDescription?.trim() || '').length === 0" class="text-xs text-red-600 mt-1">La description est requise.</div>
         </div>
         </div>
         <!-- Critères IA -->
@@ -121,7 +123,8 @@
         Annuler
     </button>
     <div class="flex items-center gap-3">
-        <button (click)="createJob()" [disabled]="creating" class="bg-accent-gold hover:bg-amber-400 disabled:opacity-50 text-slate-900 px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-accent-gold/20 transition-all">
+        <div class="mr-4 text-xs text-slate-500">Debug: title="{{title}}" | descLen={{rawDescription?.length || 0}} | creating={{creating}}</div>
+        <button (click)="onCreateClick($event)" [disabled]="creating || !title || !rawDescription" class="bg-accent-gold hover:bg-amber-400 disabled:opacity-50 text-slate-900 px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-accent-gold/20 transition-all" onclick="console.log('native click')">
         <span *ngIf="!creating">Créer</span>
         <span *ngIf="creating">Création...</span>
         <span class="material-symbols-outlined text-lg">add</span>

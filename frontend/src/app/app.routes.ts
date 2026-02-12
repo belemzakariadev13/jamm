@@ -21,6 +21,7 @@ export const routes: Routes = [
 
     // All application routes enabled (protected by AuthGuard where appropriate):
     { path: 'dashboard', component: Dashboard, canActivate: [AuthGuard] },
+    { path: 'offres', redirectTo: 'offres-emplois', pathMatch: 'full' },
     { path: 'offres-emplois', component: OffresEmplois, canActivate: [AuthGuard] },
     { path: 'offres/:id', component: OffreDetails, canActivate: [AuthGuard] },
     { path: 'offre-details', component: OffreDetails, canActivate: [AuthGuard] },

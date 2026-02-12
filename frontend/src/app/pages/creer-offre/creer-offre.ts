@@ -29,8 +29,17 @@ export class CreerOffre implements OnInit {
   ngOnInit(): void {}
 
   async createJob() {
-    if (!this.title || !this.rawDescription) {
+    console.log('[CreerOffre] createJob called', { title: this.title?.trim(), rawDescription: this.rawDescription?.trim() });
+
+    if (!this.title?.trim() || !this.rawDescription?.trim()) {
       this.toast.show('Le titre et la description sont requis', 'error');
+      return;
+    }
+
+    // Ensure user is authenticated
+    if (!this.auth.isAuthenticated()) {
+      this.toast.show('Vous devez être connecté pour créer une offre', 'error');
+      this.router.navigate(['/connexion']);
       return;
     }
 
@@ -44,29 +53,54 @@ export class CreerOffre implements OnInit {
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
-          title: this.title,
+          title: this.title.trim(),
           recruiterEmail: this.recruiterEmail || undefined,
-          rawDescription: this.rawDescription,
+          rawDescription: this.rawDescription.trim(),
           benchmarks: {}
         })
       });
 
+      console.log('[CreerOffre] create response status', res.status);
+
       if (!res.ok) {
+        if (res.status === 401) {
+          this.toast.show('Session expirée. Veuillez vous reconnecter.', 'error');
+          this.router.navigate(['/connexion']);
+          return;
+        }
         const txt = await res.text();
+        console.error('[CreerOffre] create failed body:', txt);
         throw new Error(txt || 'Erreur lors de la création');
       }
 
       const job = await res.json();
+      console.log('[CreerOffre] job created', job);
       this.createdJobId = job.id;
       this.toast.show('Offre créée avec succès', 'success');
-      // Navigate to offers list
-      this.router.navigate(['/offres']);
+      // Reset form fields so user can see cleared form
+      this.title = '';
+      this.rawDescription = '';
+      this.recruiterEmail = '';
+      // Navigate to offers list so it refreshes (try both short and long routes)
+      try {
+        await this.router.navigate(['/offres']);
+      } catch (navErr) {
+        console.warn('Navigation to /offres failed, trying /offres-emplois', navErr);
+        try { await this.router.navigate(['/offres-emplois']); } catch (e) { console.error('Navigation failed', e); }
+      }
     } catch (e: any) {
       console.error('Create job failed', e);
       this.toast.show(e.message || 'Erreur lors de la création', 'error');
     } finally {
+      // Ensure button resets
       this.creating = false;
     }
+  }
+
+  onCreateClick(e: Event) {
+    console.log('[CreerOffre] onCreateClick (wrapper) event', e);
+    this.toast.show('Clicked create (debug)', 'info');
+    this.createJob();
   }
 
   async deleteJob(id?: string) {
