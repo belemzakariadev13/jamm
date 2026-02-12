@@ -19,22 +19,22 @@ export const routes: Routes = [
     // To enable a page, uncomment its route below and test page-by-page.
     { path: 'connexion', component: Connexion },
 
-    // Uncomment routes below progressively as you implement each page
+    // All application routes enabled (protected by AuthGuard where appropriate):
     { path: 'dashboard', component: Dashboard, canActivate: [AuthGuard] },
-    // { path: 'offres-emplois', component: OffresEmplois },
-    // { path: 'offres/:id', component: OffreDetails },
-    // { path: 'offre-details', component: OffreDetails },
-    // { path: 'creer-offre', component: CreerOffre },
-    // { path: 'candidats', component: Candidats },
-    // { path: 'details-candidats', component: DetailsCandidats },
-    // { path: 'pipeline', component: Pipeline },
-    // { path: 'analytics', component: Analytics },
-    // { path: 'portail', component: Portail },
-    // { path: 'settings', component: Settings, children: [
-    //     { path: '', redirectTo: 'profile', pathMatch: 'full' },
-    //     { path: 'profile', component: SettingsProfil },
-    //     { path: 'company', component: SettingsCompany }
-    // ] },
+    { path: 'offres-emplois', component: OffresEmplois, canActivate: [AuthGuard] },
+    { path: 'offres/:id', component: OffreDetails, canActivate: [AuthGuard] },
+    { path: 'offre-details', component: OffreDetails, canActivate: [AuthGuard] },
+    { path: 'creer-offre', component: CreerOffre, canActivate: [AuthGuard] },
+    { path: 'candidats', component: Candidats, canActivate: [AuthGuard] },
+    { path: 'details-candidats', component: DetailsCandidats, canActivate: [AuthGuard] },
+    { path: 'pipeline', component: Pipeline, canActivate: [AuthGuard] },
+    { path: 'analytics', component: Analytics, canActivate: [AuthGuard] },
+    { path: 'portail', component: Portail, canActivate: [AuthGuard] },
+    { path: 'settings', component: Settings, canActivate: [AuthGuard], children: [
+        { path: '', redirectTo: 'profile', pathMatch: 'full' },
+        { path: 'profile', component: SettingsProfil },
+        { path: 'company', component: SettingsCompany }
+    ] },
 
     // Keep root redirect to login
     { path: '', redirectTo: 'connexion', pathMatch: 'full' }

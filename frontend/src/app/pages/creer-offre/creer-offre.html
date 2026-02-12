@@ -15,7 +15,7 @@
         <label class="block text-sm font-bold text-primary dark:text-white" for="job-title">
             Intitulé de l'offre
         </label>
-        <input class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text"/>
+        <input [(ngModel)]="title" name="title" class="font-body w-full px-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="job-title" placeholder="Ex: Senior Product Designer" type="text"/>
         </div>
         <!-- Field: Recruitment Email -->
         <div class="space-y-2">
@@ -24,7 +24,7 @@
         </label>
         <div class="relative">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
-            <input class="font-body w-full pl-11 pr-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="recruit-email" placeholder="recrutement@gaya.com" type="email"/>
+            <input [(ngModel)]="recruiterEmail" name="recruiterEmail" class="font-body w-full pl-11 pr-4 py-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400" id="recruit-email" placeholder="recrutement@gaya.com" type="email"/>
         </div>
         <p class="text-xs text-slate-500 font-body italic">L'adresse qui recevra les candidatures et les rapports IA de JAMM.</p>
         </div>
@@ -33,7 +33,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="space-y-2">
                 <label class="block text-sm font-bold text-primary dark:text-white" for="contract-type">Type de contrat</label>
-                <select id="contract-type" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
+                <select [(ngModel)]="contractType" name="contractType" id="contract-type" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
                     <option>CDI</option>
                     <option>CDD</option>
                     <option>Stage</option>
@@ -42,11 +42,11 @@
             </div>
             <div class="space-y-2">
                 <label class="block text-sm font-bold text-primary dark:text-white" for="work-location">Lieu de travail</label>
-                <input id="work-location" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Ex: Ouagadougou, Burkina Faso" type="text" />
+                <input [(ngModel)]="workLocation" name="workLocation" id="work-location" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Ex: Ouagadougou, Burkina Faso" type="text" />
             </div>
             <div class="space-y-2">
                 <label class="block text-sm font-bold text-primary dark:text-white" for="work-mode">Mode</label>
-                <select id="work-mode" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
+                <select [(ngModel)]="workMode" name="workMode" id="work-mode" class="block w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
                     <option>Plein temps</option>
                     <option>Remote</option>
                     <option>Hybride</option>
@@ -62,7 +62,7 @@
             </div>
             <div class="relative">
                 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-accent-gold text-xl">event</span>
-                <input id="expires-at" type="datetime-local" class="block w-full pl-11 pr-4 py-3.5 rounded-lg border-2 border-accent-gold/30 bg-white dark:bg-slate-800 text-text-main dark:text-white focus:ring-2 focus:ring-accent-gold/30 focus:border-accent-gold transition-all" />
+                <input [(ngModel)]="expiresAt" name="expiresAt" id="expires-at" type="datetime-local" class="block w-full pl-11 pr-4 py-3.5 rounded-lg border-2 border-accent-gold/30 bg-white dark:bg-slate-800 text-text-main dark:text-white focus:ring-2 focus:ring-accent-gold/30 focus:border-accent-gold transition-all" />
             </div>
             <p class="text-xs text-slate-500 italic">Sélectionnez la date et l'heure d'expiration de l'offre.</p>
         </div>
@@ -100,7 +100,7 @@
             </button>
             </div>
             <!-- Content Area -->
-            <textarea class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..."></textarea>
+            <textarea [(ngModel)]="rawDescription" name="rawDescription" class="font-body w-full min-h-[300px] p-4 border-none focus:ring-0 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 resize-y" placeholder="Décrivez les missions, le profil recherché et les avantages..."></textarea>
         </div>
         </div>
         <!-- Critères IA -->
@@ -117,14 +117,16 @@
     </div>
     <!-- Action Buttons Footer -->
     <div class="bg-slate-50 dark:bg-slate-800/30 px-8 py-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-    <button class="px-6 py-2.5 text-sm font-bold text-primary dark:text-white hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors">
+    <button (click)="router.navigate(['/offres'])" class="px-6 py-2.5 text-sm font-bold text-primary dark:text-white hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors">
         Annuler
     </button>
     <div class="flex items-center gap-3">
-        <button class="bg-accent-gold hover:bg-amber-400 text-slate-900 px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-accent-gold/20 transition-all">
-        Créer
+        <button (click)="createJob()" [disabled]="creating" class="bg-accent-gold hover:bg-amber-400 disabled:opacity-50 text-slate-900 px-8 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg shadow-accent-gold/20 transition-all">
+        <span *ngIf="!creating">Créer</span>
+        <span *ngIf="creating">Création...</span>
         <span class="material-symbols-outlined text-lg">add</span>
         </button>
+        <button *ngIf="createdJobId" (click)="deleteJob()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-colors">Supprimer l'offre créée</button>
     </div>
     </div>
     <!-- Quick Tips Sidebar Mockup (Floating info) -->
