@@ -38,6 +38,36 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     this.isBrowser = isPlatformBrowser(this.platformId);
 
+    // If server-render produced .group cards but client-side state is empty,
+    // read minimal job info from the DOM so the list doesn't disappear on hydration/refresh.
+    if (this.isBrowser && (!this.jobs || this.jobs.length === 0)) {
+      try {
+        const domJobs = Array.from(document.querySelectorAll('.group')) as HTMLElement[];
+        if (domJobs && domJobs.length) {
+          const parsed = domJobs.map(el => {
+            const titleEl = el.querySelector('h3');
+            const manageLink = el.querySelector('a[href*="/offres/"]') as HTMLAnchorElement | null;
+            const idFromHref = manageLink ? (manageLink.getAttribute('href') || '').split('/').pop() : null;
+            return {
+              id: idFromHref || `ssr-${Math.random().toString(36).slice(2,8)}`,
+              title: titleEl ? titleEl.textContent?.trim() : 'Offre',
+              location: el.querySelector('.material-symbols-outlined + span') ? (el.querySelector('.material-symbols-outlined + span') as HTMLElement).innerText : '—',
+              type: '—',
+              posted: '—',
+              candidates: 0,
+              newCandidates: 0,
+              rating: 0,
+              status: 'open',
+              statusLabel: 'Ouverte'
+            };
+          });
+          if (parsed.length > 0) {
+            this.jobs = parsed;
+          }
+        }
+      } catch (e) { /* non-fatal */ }
+    }
+
     // read pagination from query param if present
     this.route.queryParams.subscribe(params => {
       if (this.isBrowser && params) {

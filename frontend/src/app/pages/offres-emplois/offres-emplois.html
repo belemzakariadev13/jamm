@@ -97,7 +97,7 @@
 </div>
 <!-- Job Cards List -->
 <div class="flex flex-col gap-4">
-  <div *ngFor="let job of displayedJobs()" class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden" (click)="navigateToJob(job.id)" role="button" tabindex="0" (keydown.enter)="navigateToJob(job.id)">
+  <div *ngFor="let job of displayedJobs()" class="group w-full min-w-0 bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden" (click)="navigateToJob(job.id)" role="button" tabindex="0" (keydown.enter)="navigateToJob(job.id)">
     <div class="absolute left-0 top-0 bottom-0 w-1.5" [ngClass]="job.status === 'open' ? 'bg-green-500' : 'bg-slate-400'"></div>
     <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
       <div class="flex flex-col gap-3 flex-1">
