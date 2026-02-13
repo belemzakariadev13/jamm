@@ -108,8 +108,10 @@ CREATE TABLE candidates (
   avatar_url text,
   gaya_score double precision,
   skills jsonb,
-  latest_cv_url text
+  latest_cv_url text,
+  pipeline_state text NOT NULL DEFAULT 'Nouveau'
 );
+COMMENT ON COLUMN candidates.pipeline_state IS "État global du candidat dans le funnel (Nouveau | À évaluer | Préselectionnés | Entretien | Embauchés)";
 COMMENT ON TABLE candidates IS "Candidats (dossiers de postulants)";
 COMMENT ON COLUMN candidates.email IS "Email du candidat (utilisé pour contact et identifiant unique)";
 COMMENT ON COLUMN candidates.first_name IS "Prénom du candidat";
