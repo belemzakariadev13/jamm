@@ -16,6 +16,8 @@ export class OffreDetails implements OnInit {
   loading = true;
   candidates: any[] = [];
   selectedTab: string = 'overview';
+  editingSkills = false;
+  savingSkills = false;
 
   // Local mocks to match offres-emplois.ts for smooth demo
   private localMocks: any = {
@@ -313,6 +315,47 @@ export class OffreDetails implements OnInit {
       this.job.publishPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
       this.generateMessage = 'API unavailable - using sample document';
       this.isGenerating = false;
+    }
+  }
+
+  toggleSkillsEdit() {
+    this.editingSkills = !this.editingSkills;
+  }
+
+  async saveSkills() {
+    if (!this.job || !this.job.skills) return;
+
+    this.savingSkills = true;
+    try {
+      // Convert skills from display format (e.g., "50%") to API format (e.g., 50)
+      const skills = this.job.skills.map((s: any) => ({
+        name: s.name,
+        weight: parseInt(s.weight.toString().replace('%', ''))
+      }));
+
+      const res = await this.auth.authenticatedFetch(`/api/jobs/${this.job.id}/skills`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skills })
+      });
+
+      if (!res.ok) throw new Error('Failed to update skills');
+
+      this.toastService.show('Compétences mises à jour avec succès', 'success');
+      this.editingSkills = false;
+    } catch (e) {
+      console.error('Failed to save skills', e);
+      this.toastService.show('Erreur lors de la mise à jour des compétences', 'error');
+    } finally {
+      this.savingSkills = false;
+    }
+  }
+
+  updateSkillWeight(index: number, event: any) {
+    if (!this.job || !this.job.skills) return;
+    const value = parseInt(event.target.value);
+    if (value >= 0 && value <= 100) {
+      this.job.skills[index].weight = value + '%';
     }
   }
 }

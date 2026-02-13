@@ -243,6 +243,49 @@ export class JobsController {
   }
 
   @UseGuards(JwtGuard)
+  @Patch(':id/skills')
+  async updateSkills(
+    @Param('id') id: string,
+    @Body() body: { skills: Array<{ name: string; weight: number }> },
+    @Request() req: any
+  ) {
+    // Verify job belongs to user's company
+    const recruiter = await this.prisma.recruiters.findUnique({ where: { id: req.user.sub } });
+    const jobOffer = await this.prisma.jobOffers.findUnique({ where: { id } });
+
+    if (!jobOffer || (recruiter && jobOffer.companyId !== recruiter.companyId)) {
+      throw new NotFoundException('Job offer not found or access denied');
+    }
+
+    // Validate skills data
+    if (!Array.isArray(body.skills)) {
+      throw new Error('Skills must be an array');
+    }
+
+    for (const skill of body.skills) {
+      if (!skill.name || typeof skill.weight !== 'number') {
+        throw new Error('Each skill must have a name and weight');
+      }
+      if (skill.weight < 0 || skill.weight > 100) {
+        throw new Error('Weight must be between 0 and 100');
+      }
+    }
+
+    // Update skills using existing DbService method
+    await this.prisma.jobSkill.deleteMany({ where: { jobOfferId: id } });
+    const data = body.skills.map(s => ({ jobOfferId: id, name: s.name, weight: Math.round(s.weight) }));
+    await this.prisma.jobSkill.createMany({ data });
+
+    // Return updated job with skills
+    const updated = await this.prisma.jobOffers.findUnique({
+      where: { id },
+      include: { jobSkills: true }
+    });
+
+    return updated;
+  }
+
+  @UseGuards(JwtGuard)
   @Delete(':id')
   async delete(@Param('id') id: string, @Request() req: any) {
     // Check if user has access to this job offer
