@@ -197,7 +197,7 @@ export class AuthService {
   async logout() {
     try {
       const apiBase = this.getApiBase();
-      await fetch(`${apiBase}/api/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' } }).catch(() => {});
+      await fetch(`${apiBase}/api/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' } }).catch(() => { });
     } catch (e) {
       // ignore
     }

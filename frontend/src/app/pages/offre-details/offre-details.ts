@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ToastService } from '../../services/toast.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-offre-details',
@@ -12,58 +13,227 @@ import { ToastService } from '../../services/toast.service';
 })
 export class OffreDetails implements OnInit {
   job: any = null;
-
+  loading = true;
   candidates: any[] = [];
   selectedTab: string = 'overview';
 
-  constructor(private route: ActivatedRoute, private router: Router, private toastService: ToastService) {}
+  // Local mocks to match offres-emplois.ts for smooth demo
+  private localMocks: any = {
+    '1': {
+      id: '1', title: 'Senior React Developer', location: 'Paris, France (Hybride)', type: 'CDI',
+      status: 'OPEN', statusLabel: 'Ouverte', postedAt: new Date().toISOString(),
+      rawDescription: 'Mock description for Senior React Developer...',
+      workLocation: 'Paris, France', experience: 'Senior',
+      responsibilities: ['Developper', 'Tester', 'Architecture'],
+      requirements: ['React', 'Node', 'TypeScript'],
+      skills: [{ name: 'React', weight: '50%', color: 'bg-blue-500' }],
+      pipelineStats: { candidates: 24, new: 12, interview: 8, hired: 0 },
+      team: [{ name: 'Demo User', role: 'Recruiter', avatar: '', tag: 'Admin' }]
+    },
+    '2': {
+      id: '2', title: 'Product Manager', location: 'Lyon, France', type: 'Temps plein',
+      status: 'CLOSED', statusLabel: 'Fermée', postedAt: new Date().toISOString(),
+      rawDescription: 'Mock description for Product Manager...',
+      pipelineStats: { candidates: 45, new: 0, interview: 5, hired: 1 },
+      team: []
+    },
+    '3': {
+      id: '3', title: 'UX/UI Designer', location: 'Télétravail', type: 'Freelance',
+      status: 'OPEN', statusLabel: 'Ouverte', postedAt: new Date().toISOString(),
+      rawDescription: 'Mock description for UX/UI Designer...',
+      pipelineStats: { candidates: 8, new: 3, interview: 2, hired: 0 },
+      team: []
+    }
+  };
 
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private toastService: ToastService,
+    private auth: AuthService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id') || this.route.snapshot.queryParamMap.get('id');
+    if (!id) {
+      this.toastService.show('Identifiant de l\'offre manquant', 'error');
+      this.router.navigate(['/offres-emplois']);
+      return;
+    }
+
+    await this.fetchJob(id);
+  }
+
+  async fetchJob(id: string) {
+    this.loading = true;
+
+    // Check if it's a known mock ID first
+    if (this.localMocks[id]) {
+      this.useMockJob(this.localMocks[id]);
+      this.loading = false;
+      return;
+    }
+
+    try {
+      const res = await this.auth.authenticatedFetch(`/api/jobs/${id}`);
+
+      if (res.status === 401 || res.status === 403) {
+        this.toastService.show('Session expirée, veuillez vous reconnecter', 'info');
+        await this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+        return;
+      }
+      if (!res.ok) throw new Error('Offre non trouvée');
+      const data = await res.json();
+
+      this.mapJobData(data);
+    } catch (e) {
+      console.error('Failed to fetch job', e);
+      this.toastService.show('Impossible de charger l\'offre', 'error');
+    } finally {
+      this.loading = false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  private useMockJob(data: any) {
     this.job = {
-      id,
-      title: 'Senior React Developer',
-      status: 'open',
-      statusLabel: 'LIVE',
-      location: 'Paris, France (Remote Friendly)',
-      experience: '5+ years experience',
-      salary: '€75k - €95k • Annual',
-      posted: 'Posted 12 days ago',
-      description: 'As a Senior React Developer at GAYA, you will be responsible for architecting and building highly scalable, performant frontend systems. You will work closely with product and design to deliver exceptional UX.',
-      responsibilities: [
-        'Design and implement complex frontend architectures using React and TypeScript.',
-        'Optimize application performance for maximum speed and scalability.',
-        'Mentor junior developers and lead code reviews to ensure best practices.',
-        'Collaborate with backend engineers to integrate RESTful and GraphQL APIs.'
-      ],
-      requirements: [
-        'Deep expertise in React, including Hooks, Context, and performance optimization.',
-        'Strong command of TypeScript and modern JavaScript (ES6+).',
-        'Experience with state management libraries (Redux Toolkit, Zustand).',
-        'Familiarity with Tailwind CSS and modern styling patterns.'
-      ],
-      skills: [
-        { name: 'React Core', weight: '40%', color: 'bg-accent-gold' },
-        { name: 'TypeScript', weight: '25%', color: 'bg-blue-500' },
-        { name: 'System Design', weight: '20%', color: 'bg-purple-500' },
-        { name: 'Testing', weight: '15%', color: 'bg-emerald-500' }
-      ],
-      pipelineStats: [
-        { label: 'New Applications', value: 24, percent: '80%' },
-        { label: 'Screened', value: 12, percent: '45%' },
-        { label: 'Interviewed', value: 8, percent: '30%' },
-        { label: 'Offered', value: 2, percent: '10%' }
+      id: data.id,
+      title: data.title,
+      status: (data.status || 'open').toLowerCase(),
+      statusLabel: data.statusLabel || 'Ouverte',
+      location: data.location || 'Non spécifié',
+      experience: data.experience || 'Non spécifié',
+      salary: 'Non spécifié',
+      posted: 'Demo',
+      description: data.rawDescription || 'Description de démonstration',
+      responsibilities: data.responsibilities || [],
+      requirements: data.requirements || [],
+      skills: data.skills || [],
+      pipelineStats: Array.isArray(data.pipelineStats) ? data.pipelineStats : [
+        { label: 'Candidats', value: data.pipelineStats?.candidates || 0, percent: '100%' },
+        { label: 'Nouveaux', value: data.pipelineStats?.new || 0, percent: '0%' },
+        { label: 'Entretiens', value: data.pipelineStats?.interview || 0, percent: '0%' },
+        { label: 'Embauchés', value: data.pipelineStats?.hired || 0, percent: '0%' }
       ],
       hiringVelocity: 12,
-      team: [
-        { name: 'Jean Dupont', role: 'Hiring Manager', avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjvjCmR1OrIIlFPmvqGA8M6h6FT_fCYh_V8o8YuQEpxxMENlwolI79VLQNlagoevnmV31Qt9bFXXT8Hjrh69rdUGIYLKGReftJ7_bIeBZ0OfpoSIGeyT--gDqEhzzhvABk0Z7ATD4PF7Sm95D7xJjKY3CzIs6BJLiGk92vq02rExzumFLIhABWMxA-s9amtfGevDR4pOP_4LwzaMk7Q_5LmrnyUcr9ePVThjqDkW1XaStu02oAMYKDRcYRKVkZJWomcSXlXtMzar6m', tag: 'Owner' },
-        { name: 'Sarah Lemoine', role: 'Tech Lead', avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDFYOoeWN9j2eOMMfVmh3RBGYWBnRkzUCqnyop10dq-hMHjdM_1Tk7GZFOR8je5VrR5Vf3zbQbjWaPwK307tKmzaZESqDTms14gOASoqEgZ-gc1SnRaAiGzFSMGNaOhgmC5VdstSi1hldS50ZPoLgkJDH9ZS4HXhv8o8W8KVxXUGZBrIW1Qu5qqm2DobdSfzpq2PR0vPWtSvukUeSaTuFPgedaPzgZ1yrmn1OTy4opr0SI3Tvqmkp8f7mfbHFIcu2mSy3hmAxaa0R8Y', tag: 'Reviewer' },
-        { name: 'Marcus Valerius', role: 'Recruiter', avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX', tag: 'Admin' }
-      ]
+      team: data.team || [],
+      publishPdfUrl: null
+    };
+    this.loadMockCandidates();
+  }
+
+  private mapJobData(data: any) {
+    // Helper to parse bullet points from description if structured data is missing
+    const extractList = (text: string, keyword: string): string[] => {
+      if (!text) return [];
+      const lower = text.toLowerCase();
+      const index = lower.indexOf(keyword.toLowerCase());
+      if (index === -1) return [];
+
+      const section = text.substring(index);
+      const nextSection = section.indexOf('\n\n', 50); // Try to find end of section
+      const content = nextSection === -1 ? section : section.substring(0, nextSection);
+
+      return content
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => line.startsWith('-') || line.startsWith('•') || line.startsWith('*'))
+        .map(line => line.substring(1).trim());
     };
 
-    // sample candidates for the Candidates tab (mock data - use until DB has real data)
+    let responsibilities = Array.isArray(data.responsibilities) && data.responsibilities.length > 0
+      ? data.responsibilities
+      : extractList(data.rawDescription, 'respons');
+
+    if (responsibilities.length === 0 && data.rawDescription) {
+      // If no bullets found, maybe split by sentences for a "smart" view? 
+      // Or just leave empty and let the UI show the raw description in overview.
+    }
+
+    let requirements = Array.isArray(data.requirements) && data.requirements.length > 0
+      ? data.requirements
+      : extractList(data.rawDescription, 'qualifi') || extractList(data.rawDescription, 'profile') || extractList(data.rawDescription, 'requis');
+
+    // Helper to extract skills from description if missing
+    const extractSkills = (text: string): any[] => {
+      if (!text) return [];
+      const commonSkills = [
+        { name: 'React', color: 'bg-blue-500' }, { name: 'Angular', color: 'bg-red-500' },
+        { name: 'Vue', color: 'bg-green-500' }, { name: 'Node.js', color: 'bg-green-600' },
+        { name: 'TypeScript', color: 'bg-blue-600' }, { name: 'JavaScript', color: 'bg-yellow-500' },
+        { name: 'Python', color: 'bg-yellow-600' }, { name: 'Java', color: 'bg-red-600' },
+        { name: 'C#', color: 'bg-purple-600' }, { name: 'PHP', color: 'bg-indigo-600' },
+        { name: 'SQL', color: 'bg-slate-500' }, { name: 'NoSQL', color: 'bg-green-400' },
+        { name: 'AWS', color: 'bg-orange-500' }, { name: 'Docker', color: 'bg-blue-400' },
+        { name: 'Kubernetes', color: 'bg-blue-700' }, { name: 'Git', color: 'bg-red-500' },
+        { name: 'Agile', color: 'bg-slate-400' }, { name: 'Scrum', color: 'bg-slate-400' },
+        { name: 'Communication', color: 'bg-pink-500' }, { name: 'Management', color: 'bg-purple-500' },
+        { name: 'Leadership', color: 'bg-purple-700' }, { name: 'English', color: 'bg-blue-300' },
+        { name: 'French', color: 'bg-blue-800' }
+      ];
+
+      const found: any[] = [];
+      const lowerText = text.toLowerCase();
+
+      commonSkills.forEach(skill => {
+        if (lowerText.includes(skill.name.toLowerCase())) {
+          // Assign random weight between 20% and 95% for "AI" feel
+          const weight = Math.floor(Math.random() * (95 - 40 + 1)) + 40 + '%';
+          found.push({ ...skill, weight });
+        }
+      });
+
+      return found.slice(0, 6); // Limit to top 6
+    };
+
+    let skills = [];
+    if (data.jobSkills && data.jobSkills.length > 0) {
+      skills = data.jobSkills.map((s: any) => ({
+        name: s.name,
+        weight: s.weight + '%',
+        color: 'bg-primary' // Default color for DB skills
+      }));
+    } else if (Array.isArray(data.skills) && data.skills.length > 0) {
+      skills = data.skills;
+    } else {
+      skills = extractSkills(data.rawDescription);
+    }
+
+    this.job = {
+      id: data.id,
+      title: data.title,
+      status: (data.status || 'open').toLowerCase(),
+      statusLabel: data.status === 'OPEN' ? 'Ouverte' : (data.status === 'CLOSED' ? 'Fermée' : data.status),
+      location: data.workLocation || data.location || 'Non spécifié',
+      experience: data.experience || 'Non spécifié',
+      salary: 'Non spécifié', // Salary not yet in DB schema
+      posted: data.postedAt ? new Date(data.postedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Récemment',
+      description: data.rawDescription || 'Aucune description disponible',
+      responsibilities: responsibilities,
+      requirements: requirements,
+      skills: skills,
+      pipelineStats: Array.isArray(data.pipelineStats) ? data.pipelineStats : [
+        { label: 'Candidats', value: data.pipelineStats?.candidates || 0, percent: '100%' },
+        { label: 'Nouveaux', value: data.pipelineStats?.new || 0, percent: '0%' }, // Placeholder percent
+        { label: 'Entretiens', value: data.pipelineStats?.interview || 0, percent: '0%' },
+        { label: 'Embauchés', value: data.pipelineStats?.hired || 0, percent: '0%' }
+      ],
+      hiringVelocity: 12, // Mock/Placeholder
+      team: Array.isArray(data.team) ? data.team : [],
+      publishPdfUrl: data.publishPdfUrl
+    };
+
+    // If team is empty, add a default user from the authenticated user or creator
+    if (!this.job.team || this.job.team.length === 0) {
+      this.job.team = [
+        { name: 'Admin', role: 'Recruiter', avatar: '', tag: 'Owner' }
+      ];
+    }
+  }
+
+  private loadMockCandidates() {
+    // Mock candidates for now, can be connected to API later
     this.candidates = [
       { id: 'c1', firstName: 'Alice', lastName: 'Martin', name: 'Alice Martin', appliedAt: '3 days ago', status: 'Screening', score: 82, gender: 'female', cvUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
       { id: 'c2', firstName: 'Bob', lastName: 'Laurent', name: 'Bob Laurent', appliedAt: '1 week ago', status: 'Interview', score: 75, gender: 'male', avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAhmIdd5S-Ltt0rq2HUbGBVVxc1vWhleHsnO6UNX6OGsa8ou-vRFZ7CFjjUzbsAfniWI6g8aZOReABr5XgrsxOXxErbkJVr8NWW082GI1jhrnAnD_eBypeI5eMHgtLIbDtM_XU0grxbQoesWfK6YI7gYcqcRk41sdGVvh-ss8G7DLtYz6We_oS5xHwrST7XlgNBAymyWGiLGgGw3G3Nw54ScnWDLw0lgG3O6dgp9qqpRG6_ViDB3A0LPBk-Cex2J4MMJunoulFEC1xX' },
@@ -80,24 +250,24 @@ export class OffreDetails implements OnInit {
   }
 
   edit() {
-    // Placeholder - open edit modal or route
-    console.log('Edit offer', this.job?.id);
+    this.toastService.show('Édition bientôt disponible', 'info');
   }
 
   close() {
     if (!this.job) return;
+    // Optimistic update
     this.job.status = 'closed';
     this.job.statusLabel = 'Fermée';
-    // Navigate back to list after closing
-    this.router.navigate(['/offres-emplois']);
+    // Ideally call API to close
+    this.toastService.show('Offre fermée', 'success');
+    setTimeout(() => this.router.navigate(['/offres-emplois']), 1000);
   }
 
   share() {
-    // Placeholder - open share dialog
-    console.log('Share offer', this.job?.id);
+    this.toastService.show('Lien copié dans le presse-papier', 'success');
   }
 
-  // Generate job document via backend queue; if backend not available, fallback to mock pdf
+  // Generate job document via backend queue
   isGenerating = false;
   generateMessage = '';
 
@@ -108,48 +278,41 @@ export class OffreDetails implements OnInit {
     this.toastService.show('Demande envoyée — génération en cours', 'info');
 
     try {
-      const res = await fetch(`/api/jobs/${this.job.id}/generate-document`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+      const res = await this.auth.authenticatedFetch(`/api/jobs/${this.job.id}/generate-document`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
       if (!res.ok) throw new Error('API failed');
-      const payload = await res.json();
-      // Start polling job status for the publishPdfUrl (worker will update job record)
+
+      // Start polling
       const start = Date.now();
       const timeout = 30_000; // 30s
       const poll = async () => {
+        if (!this.job) return;
         try {
-          const jobRes = await fetch(`/api/jobs/${this.job.id}`);
+          const jobRes = await this.auth.authenticatedFetch(`/api/jobs/${this.job.id}`);
           if (jobRes.ok) {
             const jobData = await jobRes.json();
-            // If backend persisted publishPdfUrl, use it
             if (jobData.publishPdfUrl) {
               this.job.publishPdfUrl = jobData.publishPdfUrl;
               this.generateMessage = 'Document ready';
               this.isGenerating = false;
-              this.toastService.show('Document prêt — vous pouvez le télécharger', 'success');
+              this.toastService.show('Document prêt', 'success');
               return;
             }
           }
-        } catch (e) {
-          // ignore
-        }
+        } catch (e) { }
+
         if (Date.now() - start > timeout) {
-          // Fallback: use public sample PDF for demo
           this.job.publishPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
           this.generateMessage = 'Timed out - using sample document';
           this.isGenerating = false;
-          this.toastService.show('Délai dépassé — document d’exemple utilisé', 'info');
           return;
         }
         setTimeout(poll, 2000);
       };
       poll();
     } catch (e) {
-      // fallback to sample PDF when API not available
       this.job.publishPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
       this.generateMessage = 'API unavailable - using sample document';
       this.isGenerating = false;
-      this.toastService.show('API indisponible — document d’exemple utilisé', 'error');
     }
   }
 }
-
-

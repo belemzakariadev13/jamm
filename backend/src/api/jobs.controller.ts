@@ -2,6 +2,7 @@ import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Re
 import { PrismaService } from '../prisma/prisma.service';
 import { QueueService } from '../queue/queue.service';
 import { JwtGuard } from '../auth/jwt.guard';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt.guard';
 
 @Controller('jobs')
 export class JobsController {
@@ -10,6 +11,7 @@ export class JobsController {
     private readonly queue: QueueService
   ) { }
 
+  @UseGuards(OptionalJwtAuthGuard)
   @Get()
   async list(@Request() req: any, @Query('page') page = '1', @Query('take') takeParam?: string, @Query('status') status?: string, @Query('recruiterEmail') recruiterEmail?: string, @Query('all') all?: string) {
     const p = Number(page || '1');
@@ -50,7 +52,7 @@ export class JobsController {
             select: {
               id: true,
               status: true,
-              createdAt: true
+              receivedAt: true
             }
           }
         },
@@ -85,7 +87,7 @@ export class JobsController {
           select: {
             id: true,
             status: true,
-            createdAt: true
+            receivedAt: true
           }
         }
       },
