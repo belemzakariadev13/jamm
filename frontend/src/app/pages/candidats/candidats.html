@@ -130,205 +130,47 @@
             </div>
         </div>
         <!-- Grid -->
-        <div [ngClass]="showFilters ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-6'">
-            <!-- Card 1 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6" [ngClass]="{'xl:grid-cols-3 2xl:grid-cols-5': !showFilters}">
+            <article *ngFor="let c of candidates" class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
                 <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
                     <span class="material-symbols-outlined">bookmark_add</span>
                 </div>
                 <div class="flex flex-col items-center text-center">
                     <div class="relative mb-4">
                         <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 92%, #e5e9eb 0%); padding: 3px;">
+                        <div class="size-20 rounded-full flex items-center justify-center bg-white" [style.background]="'conic-gradient(#C5A365 ' + c.score + '%, #e5e9eb 0%)'" style="padding: 3px;">
                             <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">92<span class="text-xs align-top text-primary">%</span></span>
+                                <span class="text-xl font-bold text-slate-900 dark:text-white">{{c.score}}<span class="text-xs align-top text-primary">%</span></span>
                                 <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
                             </div>
                         </div>
                     </div>
-                    <div class="size-16 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
-                        <img class="w-full h-full object-cover" data-alt="Alice Martin headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs2dc2M80JvKaPfFqlSn46Q_nwFa3b9BQ-sQpAMxSmFO2hpLYph632bjIG7FqMskrnXXL3VsAU6ECTpuOAR_sbQsrER_wT1ZbyXzj7XS-XdVWCaPUYOtSYICq6JH5e9UYVjoBvmYGv1Boah3xdZHYhXqjv8B7700mVsKKvyAqQPBElR7lzWr_szm4fmyVL5aeARb4bOitIJvLqjD5qJYcI6DofKNjaKNhuZqbpzGv8rj9nca4lyogYmzHU5MZdh6C7nnX22pG5KyJ_"/>
+                    
+                    <div *ngIf="c.img" class="size-16 rounded-full flex items-center justify-center text-xl font-bold mb-3 overflow-hidden bg-gray-100">
+                        <img class="w-full h-full object-cover" [src]="c.img" [alt]="c.name">
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Alice Martin</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Senior Frontend Dev</p>
+                    <div *ngIf="!c.img" class="size-16 rounded-full flex items-center justify-center text-xl font-bold mb-3"
+                         [ngClass]="{
+                            'bg-blue-100 text-blue-800': c.color === 'blue',
+                            'bg-purple-100 text-purple-800': c.color === 'purple',
+                            'bg-emerald-100 text-emerald-800': c.color === 'emerald',
+                            'bg-orange-100 text-orange-800': c.color === 'orange',
+                            'bg-rose-100 text-rose-800': c.color === 'rose',
+                            'bg-indigo-100 text-indigo-800': c.color === 'indigo'
+                         }">
+                        <span class="text-xl">{{c.initials}}</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{c.name}}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">{{c.role}}</p>
                     <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
                         <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        London, UK • 5y Exp
+                        {{c.location}} <span *ngIf="c.exp">• {{c.exp}}</span>
                     </div>
                     <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">React</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">TypeScript</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Node</span>
-                    </div>
-                    <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                        View Profile
-                    </a>
-                </div>
-            </article>
-            <!-- Card 2 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
-                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined">bookmark_add</span>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 87%, #e5e9eb 0%); padding: 3px;">
-                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">87<span class="text-xs align-top text-primary">%</span></span>
-                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="size-16 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
-                        <img class="w-full h-full object-cover" data-alt="Marcus Johnson headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0A3XoIHx-6GjADVzTWIReOZsdbvipFOyzshwTTYbz29636sf6qAjshX_fYx6IYgVfvBnEUF7cQ8TM9mrAdZGxNNqi_dahx7IoJHD-jzitrNHDdEcbP3LUzwyb8SxU9tzjj9uk8mwzhhzCqZOx9D6TyYLDKITpK1R8HFS2de6aIv7ibbJyxV1JHwFU3OuBb1SwWBDga0ydJ-clsDFxg7HoyA6-_-fMnYWJbE7Rhw43KhrzgpAmY0cwFUIoQOMsuv4kx52oFiqmMzuG"/>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Marcus Johnson</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Product Designer</p>
-                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
-                        <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        Berlin, DE • 4y Exp
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Figma</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Prototyping</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">UI/UX</span>
-                    </div>
-                    <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                        View Profile
-                    </a>
-                </div>
-            </article>
-            <!-- Card 3 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
-                <div class="absolute top-4 right-4 text-primary cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined fill-current">bookmark</span>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 79%, #e5e9eb 0%); padding: 3px;">
-                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">79<span class="text-xs align-top text-primary">%</span></span>
-                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="size-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-bold mb-3">
-                        <span class="text-xl">ES</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Elena Silva</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Backend Engineer</p>
-                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
-                        <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        Madrid, ES • 3y Exp
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Python</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Django</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">AWS</span>
-                    </div>
-                    <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                        View Profile
-                    </a>
-                </div>
-            </article>
-            <!-- Card 4 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
-                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined">bookmark_add</span>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 95%, #e5e9eb 0%); padding: 3px;">
-                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">95<span class="text-xs align-top text-primary">%</span></span>
-                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="size-16 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
-                        <img class="w-full h-full object-cover" data-alt="David Kim headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjWU3scrL2cemhHStVuYn2E09ODZLXIabl-miRUmndYzOCyJhk-T36vKdtAGuvCfEuVth3jogbJYuesirVbp9QQQ6HSuKJN2yiALsxWDYybnZ3k-kWtcWCuDi5wkxd_DnSFCyh5t3mnoSPE2smU5RAMNuUI83y4lC2a_iL9Dt7KAeuIuSeM7LZdOiRzCbLjEY3e2cu4RDBZ5F-MEcYOJSp7npMiz2GDm_vOTfjPClog_gQGYFN2wxCggVSMq5-LbsMuTERFWL_XfJ"/>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">David Kim</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Full Stack Dev</p>
-                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
-                        <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        Remote • 6y Exp
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">React</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Go</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Postgres</span>
-                    </div>
-                    <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                        View Profile
-                    </a>
-                </div>
-            </article>
-            <!-- Card 5 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
-                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined">bookmark_add</span>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 74%, #e5e9eb 0%); padding: 3px;">
-                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">74<span class="text-xs align-top text-primary">%</span></span>
-                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="size-16 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-xl font-bold mb-3 overflow-hidden">
-                        <img class="w-full h-full object-cover" data-alt="Sarah Chen headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiK3WrbiDn3v_R8ESoEOi755-muCwYDmjDBnmTfI5TvGbbSAr9AWW7Mi6L-pvwGVh7EtddmjJd_qL5wHb13PUSg3r7NuXfFwYXGZdblA29iaFF8sQBsuaJNWB-8OOnoz0CqKOIA_qIzm_OuhONfwftW5mV4NgZNX9350T5u26ZuoBGfxSoCqSL4QuABnuP72cd8COS4ZwKIsmgDlX7B_ivV9s-n9wTzxn5Z3020zsXc9vB6mBTcoGyQFFK1H4eQ8A7oDPX4KkqSUbh"/>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Sarah Chen</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">Product Manager</p>
-                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
-                        <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        New York, USA • 7y Exp
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Agile</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Strategy</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Jira</span>
-                    </div>
-                    <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
-                        View Profile
-                    </a>
-                </div>
-            </article>
-            <!-- Card 6 -->
-            <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-primary/10 relative">
-                <div class="absolute top-4 right-4 text-gray-300 hover:text-primary cursor-pointer transition-colors">
-                    <span class="material-symbols-outlined">bookmark_add</span>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-4">
-                        <!-- Conic Gradient Ring for Score -->
-                        <div class="size-20 rounded-full flex items-center justify-center bg-white" style="background: conic-gradient(#C5A365 82%, #e5e9eb 0%); padding: 3px;">
-                            <div class="size-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center flex-col">
-                                <span class="text-xl font-bold text-slate-900 dark:text-white">82<span class="text-xs align-top text-primary">%</span></span>
-                                <span class="text-[9px] uppercase tracking-widest text-gray-500 font-bold">GAYA</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="size-16 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl font-bold mb-3">
-                        <span class="text-xl">MJ</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mike Jones</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">DevOps Engineer</p>
-                    <div class="flex items-center gap-1 text-xs text-gray-400 mb-4">
-                        <span class="material-symbols-outlined text-[14px]">location_on</span>
-                        London, UK • 4y Exp
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 mb-6 w-full">
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Docker</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">K8s</span>
-                        <span class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">Terraform</span>
+                        <span *ngFor="let s of c.skills" class="px-2.5 py-1 rounded bg-background-light text-primary text-xs font-bold dark:bg-primary/20 dark:text-blue-100">
+                            {{s}}
+                        </span>
                     </div>
                     <a routerLink="/details-candidats" class="w-full py-2.5 rounded-lg border border-card-border text-sm font-bold text-slate-900 hover:border-primary hover:text-primary hover:bg-background-light transition-all dark:border-slate-800 dark:text-white dark:hover:bg-primary/20">
                         View Profile

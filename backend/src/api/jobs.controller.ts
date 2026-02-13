@@ -8,7 +8,7 @@ export class JobsController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly queue: QueueService
-  ) {}
+  ) { }
 
   @Get()
   async list(@Request() req: any, @Query('page') page = '1', @Query('take') takeParam?: string, @Query('status') status?: string, @Query('recruiterEmail') recruiterEmail?: string, @Query('all') all?: string) {
@@ -41,22 +41,40 @@ export class JobsController {
 
     // If all=true is provided, return all matching offers without pagination
     if (all && String(all).toLowerCase() === 'true') {
-      return this.prisma.jobOffers.findMany({
+      const jobs = await this.prisma.jobOffers.findMany({
         where,
         include: {
           company: true,
           createdBy: true,
           applications: {
-            include: {
-              candidate: true
+            select: {
+              id: true,
+              status: true,
+              createdAt: true
             }
           }
         },
         orderBy: { createdAt: 'desc' }
       });
+
+      return jobs.map(job => {
+        const total = job.applications.length;
+        const isNew = (s: string) => ['new', 'nouveau', 'pending'].includes((s || '').toLowerCase());
+        const newCount = job.applications.filter(a => isNew(a.status)).length;
+
+        return {
+          ...job,
+          pipelineStats: {
+            candidates: total,
+            new: newCount,
+            interview: 0,
+            hired: job.applications.filter(a => (a.status || '').toLowerCase() === 'hired').length
+          }
+        };
+      });
     }
 
-    return this.prisma.jobOffers.findMany({
+    const jobs = await this.prisma.jobOffers.findMany({
       skip,
       take,
       where,
@@ -64,12 +82,34 @@ export class JobsController {
         company: true,
         createdBy: true,
         applications: {
-          include: {
-            candidate: true
+          select: {
+            id: true,
+            status: true,
+            createdAt: true
           }
         }
       },
       orderBy: { createdAt: 'desc' }
+    });
+
+    // Enrich with calculated stats
+    return jobs.map(job => {
+      const total = job.applications.length;
+      // Assume 'NEW' or 'NOUVEAU' is the status for new cands. 
+      // Also check if created recently if status is ambiguous? No, stick to status.
+      // Case insensitive check for 'new', 'nouveau', or 'pending'
+      const isNew = (s: string) => ['new', 'nouveau', 'pending'].includes((s || '').toLowerCase());
+      const newCount = job.applications.filter(a => isNew(a.status)).length;
+
+      return {
+        ...job,
+        pipelineStats: {
+          candidates: total,
+          new: newCount,
+          interview: 0, // Placeholder for now or implement logic if stages are known
+          hired: job.applications.filter(a => (a.status || '').toLowerCase() === 'hired').length
+        }
+      };
     });
   }
 
@@ -97,7 +137,15 @@ export class JobsController {
       throw new NotFoundException('Job offer not found or access denied');
     }
 
-    return jobOffer;
+    return {
+      ...jobOffer,
+      pipelineStats: {
+        candidates: jobOffer.applications.length,
+        new: jobOffer.applications.filter(a => ['new', 'nouveau', 'pending'].includes((a.status || '').toLowerCase())).length,
+        interview: 0,
+        hired: jobOffer.applications.filter(a => (a.status || '').toLowerCase() === 'hired').length
+      }
+    };
   }
 
   @UseGuards(JwtGuard)

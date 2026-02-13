@@ -25,13 +25,13 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
 
   // Local mock templates appended after API jobs when present
   private localTemplates = [
-    { id: '1', title: 'Senior React Developer', location: 'Paris, France (Hybride)', type: 'CDI', posted: 'Publié le 12 Oct', candidates: 24, newCandidates: 12, rating: 4.8, status: 'open', statusLabel: 'Ouverte' },
-    { id: '2', title: 'Product Manager', location: 'Lyon, France', type: 'Temps plein', posted: 'Publié le 05 Sept', candidates: 45, newCandidates: 0, rating: 4.6, status: 'closed', statusLabel: 'Fermée' },
-    { id: '3', title: 'UX/UI Designer', location: 'Télétravail', type: 'Freelance', posted: 'Publié hier', candidates: 8, newCandidates: 3, rating: 4.5, status: 'open', statusLabel: 'Ouverte' }
+    { id: '1', title: 'Senior React Developer', location: 'Paris, France (Hybride)', type: 'CDI', mode: 'Hybride', posted: 'Publié le 12 Oct', candidates: 24, newCandidates: 12, rating: 4.8, status: 'open', statusLabel: 'Ouverte' },
+    { id: '2', title: 'Product Manager', location: 'Lyon, France', type: 'Temps plein', mode: 'Présentiel', posted: 'Publié le 05 Sept', candidates: 45, newCandidates: 0, rating: 4.6, status: 'closed', statusLabel: 'Fermée' },
+    { id: '3', title: 'UX/UI Designer', location: 'Télétravail', type: 'Freelance', mode: 'Télétravail', posted: 'Publié hier', candidates: 8, newCandidates: 3, rating: 4.5, status: 'open', statusLabel: 'Ouverte' }
   ];
 
 
-  constructor(private auth: AuthService, private toast: ToastService, private router: Router, private route: ActivatedRoute, private cdr: ChangeDetectorRef, private ngZone: NgZone, private appRef: ApplicationRef, @Inject(PLATFORM_ID) private platformId: any) {}
+  constructor(private auth: AuthService, private toast: ToastService, private router: Router, private route: ActivatedRoute, private cdr: ChangeDetectorRef, private ngZone: NgZone, private appRef: ApplicationRef, @Inject(PLATFORM_ID) private platformId: any) { }
 
   private routerSub?: Subscription;
 
@@ -49,7 +49,7 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
             const manageLink = el.querySelector('a[href*="/offres/"]') as HTMLAnchorElement | null;
             const idFromHref = manageLink ? (manageLink.getAttribute('href') || '').split('/').pop() : null;
             return {
-              id: idFromHref || `ssr-${Math.random().toString(36).slice(2,8)}`,
+              id: idFromHref || `ssr-${Math.random().toString(36).slice(2, 8)}`,
               title: titleEl ? titleEl.textContent?.trim() : 'Offre',
               location: el.querySelector('.material-symbols-outlined + span') ? (el.querySelector('.material-symbols-outlined + span') as HTMLElement).innerText : '—',
               type: '—',
@@ -120,7 +120,9 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
         id: j.id,
         title: j.title || 'Sans titre',
         location: j.workLocation || j.location || '—',
-        type: j.workMode || j.type || '—',
+        // Show contract type (CDI/CDD/Stage) and surface the work mode (Télétravail/Hybride/Présentiel)
+        type: j.contractType ? `${j.contractType}` : (j.type || '—'),
+        mode: j.workMode || '—',
         posted: j.postedAt ? new Date(j.postedAt).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' }) : 'Publié récemment',
         candidates: j.pipelineStats?.candidates || 0,
         newCandidates: j.pipelineStats?.new || 0,
@@ -143,12 +145,12 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
           await firstValueFrom(this.appRef.isStable.pipe(filter(v => !!v), take(1)));
           this.ngZone.run(() => {
             this.jobs = merged;
-            try { this.cdr.detectChanges(); } catch (e) {}
-            try { this.appRef.tick(); } catch(e) {}
+            try { this.cdr.detectChanges(); } catch (e) { }
+            try { this.appRef.tick(); } catch (e) { }
             // As a safety, schedule another detection/tick shortly after to handle hydration timing edge cases
             setTimeout(() => {
-              try { this.cdr.detectChanges(); } catch (e) {}
-              try { this.appRef.tick(); } catch(e) {}
+              try { this.cdr.detectChanges(); } catch (e) { }
+              try { this.appRef.tick(); } catch (e) { }
             }, 50);
 
             // Fallback for stubborn hydration: if after a short delay no .group nodes are present, inject a safe minimal DOM
@@ -163,7 +165,7 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
                     container.innerHTML = this.jobs.map(j => {
                       const statusBarClass = (j.status === 'open') ? 'bg-green-500' : 'bg-slate-400';
                       const statusBadge = (j.status === 'open') ? 'bg-green-50 text-green-700 border border-green-100' : 'bg-slate-100 text-slate-600 border border-slate-200';
-                      return `\n  <div class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 relative overflow-hidden cursor-pointer">\n    <div class="absolute left-0 top-0 bottom-0 w-1.5 ${statusBarClass}"></div>\n    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">\n      <div class="flex-1">\n        <div class="flex items-center gap-3 mb-2">\n          <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${statusBadge}">${escape(j.statusLabel || '')}</span>\n          <span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">\n            <span class="material-symbols-outlined text-[14px]">star</span> ${escape(String(j.rating || 0))}\n          </span>\n        </div>\n        <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">${escape(j.title)}</h3>\n        <div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">location_on</span> ${escape(j.location || '—')}</span>\n          <span class="w-1 h-1 rounded-full bg-slate-300"></span>\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">schedule</span> ${escape(j.posted || '')}</span>\n          <span class="w-1 h-1 rounded-full bg-slate-300"></span>\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">work</span> ${escape(j.type || '—')}</span>\n        </div>\n      </div>\n\n      <div class="flex items-center gap-6 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">\n        <div class="flex items-center gap-6 w-full md:w-auto md:mr-20">\n          <div class="flex flex-col items-center md:mr-4">\n            <span class="text-2xl font-bold text-slate-900">${escape(String(j.candidates || 0))}</span>\n            <span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>\n          </div>\n          <div class="flex flex-col items-center relative md:mr-2">\n            ${j.newCandidates && j.newCandidates > 0 ? '<div class="absolute -top-2 -right-1.5 size-2.5 rounded-full bg-orange-500 animate-pulse"></div>' : ''}\n            <span class="text-2xl font-bold text-orange-500">${escape(String(j.newCandidates || 0))}</span>\n            <span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>\n          </div>\n          <div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>\n        </div>\n      </div>\n    </div>\n\n    <div class="absolute right-6 bottom-6 md:top-6 md:bottom-auto opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center gap-2">\n      <a href="/offres/${escape(j.id)}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors">Gérer</a>\n      <button title="Supprimer l'offre" aria-label="Delete job" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-colors">\n        <span class="material-symbols-outlined">delete</span>\n      </button>\n    </div>\n  </div>`;
+                      return `\n  <div class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 relative overflow-hidden cursor-pointer">\n    <div class="absolute left-0 top-0 bottom-0 w-1.5 ${statusBarClass}"></div>\n    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">\n      <div class="flex-1">\n        <div class="flex items-center gap-3 mb-2">\n          <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${statusBadge}">${escape(j.statusLabel || '')}</span>\n          <span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">\n            <span class="material-symbols-outlined text-[14px]">star</span> ${escape(String(j.rating || 0))}\n          </span>\n        </div>\n        <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">${escape(j.title)}</h3>\n        <div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">location_on</span> ${escape(j.location || '—')}</span>\n          <span class="w-1 h-1 rounded-full bg-slate-300"></span>\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">schedule</span> ${escape(j.posted || '')}</span>\n          <span class="w-1 h-1 rounded-full bg-slate-300"></span>\n          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">work</span> ${escape(j.type || '—')}${j.mode ? ' • ' + escape(j.mode) : ''}</span>\n        </div>\n      </div>\n\n      <div class="flex items-center gap-6 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">\n        <div class="flex items-center gap-6 w-full md:w-auto md:mr-20">\n          <div class="flex flex-col items-center md:mr-4">\n            <span class="text-2xl font-bold text-slate-900">${escape(String(j.candidates || 0))}</span>\n            <span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>\n          </div>\n          <div class="flex flex-col items-center relative md:mr-2">\n            ${j.newCandidates && j.newCandidates > 0 ? '<div class="absolute -top-2 -right-1.5 size-2.5 rounded-full bg-orange-500 animate-pulse"></div>' : ''}\n            <span class="text-2xl font-bold text-orange-500">${escape(String(j.newCandidates || 0))}</span>\n            <span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>\n          </div>\n          <div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>\n        </div>\n      </div>\n    </div>\n\n    <div class="absolute right-6 bottom-6 md:top-6 md:bottom-auto opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center gap-2">\n      <a href="/offres/${escape(j.id)}" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors">Gérer</a>\n      <button title="Supprimer l'offre" aria-label="Delete job" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-colors">\n        <span class="material-symbols-outlined">delete</span>\n      </button>\n    </div>\n  </div>`;
                     }).join('');
                     const countEl = document.querySelector('div.mt-2 strong');
                     if (countEl) countEl.textContent = String(this.jobs.length);
@@ -176,11 +178,11 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
           // Fallback: assign directly if waiting for stability fails
           this.ngZone.run(() => {
             this.jobs = merged;
-            try { this.cdr.detectChanges(); } catch (e) {}
-            try { this.appRef.tick(); } catch(e) {}
+            try { this.cdr.detectChanges(); } catch (e) { }
+            try { this.appRef.tick(); } catch (e) { }
             setTimeout(() => {
-              try { this.cdr.detectChanges(); } catch (e) {}
-              try { this.appRef.tick(); } catch(e) {}
+              try { this.cdr.detectChanges(); } catch (e) { }
+              try { this.appRef.tick(); } catch (e) { }
             }, 50);
           });
         }
@@ -207,18 +209,21 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
   }
 
   async deleteJob(id: string) {
-    const ok = confirm('Voulez-vous vraiment supprimer cette offre ?');
-    if (!ok) return;
+    if (typeof window !== 'undefined' && !confirm('Voulez-vous vraiment supprimer cette offre ?')) return;
 
-    const token = this.auth.getAccessToken();
     try {
       const res = await this.auth.authenticatedFetch(`/api/jobs/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Suppression échouée');
-      // remove from local list
+
+      // Update local state
       this.jobs = this.jobs.filter(j => j.id !== id);
-      // adjust current page if necessary
+
+      // Adjust pagination if needed
       if (this.currentPage > this.totalPages()) this.currentPage = this.totalPages();
+
       this.toast.show('Offre supprimée', 'success');
+      // Force UI update
+      this.cdr.detectChanges();
     } catch (e: any) {
       console.error('Delete failed', e);
       this.toast.show(e.message || 'Erreur lors de la suppression', 'error');

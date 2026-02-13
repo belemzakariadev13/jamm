@@ -1,13 +1,25 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
+import { isPlatformServer } from '@angular/common';
 import { AuthService } from '../services/auth.service';
 import { ToastService } from '../services/toast.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
-  constructor(private auth: AuthService, private router: Router, private toast: ToastService) {}
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+    private toast: ToastService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
 
   async canActivate(): Promise<boolean> {
+    // If running on the server (SSR), always allow access. 
+    // The client will take over and perform the actual check.
+    if (isPlatformServer(this.platformId)) {
+      return true;
+    }
+
     // Try to refresh the token if necessary
     const ok = await this.auth.refreshIfNeeded();
     if (ok) return true;
