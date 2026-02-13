@@ -19,6 +19,10 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
   jobs: any[] = [];
   isBrowser = false;
 
+  // Pagination
+  pageSize = 10;
+  currentPage = 1;
+
   // Local mock templates appended after API jobs when present
   private localTemplates = [
     { id: '1', title: 'Senior React Developer', location: 'Paris, France (Hybride)', type: 'CDI', posted: 'Publié le 12 Oct', candidates: 24, newCandidates: 12, rating: 4.8, status: 'open', statusLabel: 'Ouverte' },
@@ -33,16 +37,19 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.isBrowser = isPlatformBrowser(this.platformId);
+
+    // read pagination from query param if present
+    this.route.queryParams.subscribe(params => {
+      if (this.isBrowser && params) {
+        const page = parseInt(params['page'], 10);
+        if (!isNaN(page) && page > 0) this.currentPage = page;
+        if (params['refetch']) this.fetchJobs();
+      }
+    });
+
     if (this.isBrowser) {
       this.fetchJobs();
     }
-
-    // Re-fetch when query param changes (used to force refresh after creating a job)
-    this.route.queryParams.subscribe(params => {
-      if (this.isBrowser && params && params['refetch']) {
-        this.fetchJobs();
-      }
-    });
 
     // When navigating back to this route, ensure jobs are fetched and rendered
     this.routerSub = this.router.events.subscribe(evt => {
@@ -153,6 +160,10 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
       }
 
       console.debug('[Offres] final jobs length', this.jobs.length);
+
+      // clamp current page if necessary after loading jobs
+      if (this.currentPage > this.totalPages()) this.currentPage = this.totalPages();
+
       // In zone-less / hydration scenario change detection might not run automatically after async operations
       // Ensure view is updated
       try { this.cdr.detectChanges(); } catch (err) { /* ignore in environments where cdr isn't available */ }
@@ -175,6 +186,8 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
       if (!res.ok) throw new Error('Suppression échouée');
       // remove from local list
       this.jobs = this.jobs.filter(j => j.id !== id);
+      // adjust current page if necessary
+      if (this.currentPage > this.totalPages()) this.currentPage = this.totalPages();
       this.toast.show('Offre supprimée', 'success');
     } catch (e: any) {
       console.error('Delete failed', e);
@@ -185,4 +198,33 @@ export class OffresEmplois implements OnInit, AfterViewInit, OnDestroy {
   navigateToJob(id: string) {
     this.router.navigate(['/offres', id]);
   }
+
+  /* ---------- Pagination helpers ---------- */
+  displayedJobs() {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.jobs.slice(start, start + this.pageSize);
+  }
+
+  totalPages() {
+    return Math.max(1, Math.ceil((this.jobs?.length || 0) / this.pageSize));
+  }
+
+  pagesArray() {
+    return Array.from({ length: this.totalPages() }, (_, i) => i + 1);
+  }
+
+  setPage(p: number) {
+    const next = Math.min(Math.max(1, p), this.totalPages());
+    if (next === this.currentPage) return;
+    this.currentPage = next;
+    // reflect in URL for deep-linking
+    try { this.router.navigate([], { relativeTo: this.route, queryParams: { page: this.currentPage }, queryParamsHandling: 'merge' }); } catch (e) { /* ignore */ }
+  }
+
+  prevPage() { if (this.currentPage > 1) this.setPage(this.currentPage - 1); }
+  nextPage() { if (this.currentPage < this.totalPages()) this.setPage(this.currentPage + 1); }
+
+  displayStart() { return this.jobs.length === 0 ? 0 : (this.currentPage - 1) * this.pageSize + 1; }
+  displayEnd() { return Math.min(this.jobs.length, this.currentPage * this.pageSize); }
 }
+

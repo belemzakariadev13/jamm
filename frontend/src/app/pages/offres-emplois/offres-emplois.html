@@ -1,85 +1,168 @@
-<div class="pt-8 pr-11 pb-8 pl-11">
-  <div class="w-full ml-0 bg-slate-50 rounded-2xl p-6 space-y-6" *ngIf="isBrowser">
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h2 class="text-[32px] font-bold text-primary dark:text-white">Offres d'emploi</h2>
-        <p class="text-slate-500 mt-1 text-sm">Gérez vos recrutements et suivez vos candidats.</p>
-        <div class="mt-2 text-sm text-slate-500">Nombre d'offres récupérées : <strong>{{ jobs.length }}</strong></div>
-    <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap items-center gap-3 mb-6">
-      <div class="flex-1 min-w-[240px] bg-slate-50 rounded-xl px-4 py-3 flex items-center gap-3">
-        <span class="material-symbols-outlined text-slate-400">search</span>
-        <input class="bg-transparent border-none outline-none w-full text-slate-700 placeholder:text-slate-400 text-sm" placeholder="Rechercher par poste, mot-clé ou lieu..." type="text"/>
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAYA ATS - Offres d'emploi</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#104065",
+                        "sidebar-dark": "#001D25",
+                        "accent-gold": "#D4AF37",
+                        "background-light": "#F8F9FC",
+                        "background-dark": "#121a20",
+                        "card-border": "#E2E8F0",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, .nav-text, .kpi-val {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-right: 4px solid #D4AF37;
+            color: #D4AF37 !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Background decoration -->
+<div class="absolute top-0 right-0 hidden md:block md:w-1/3 h-64 bg-gradient-to-bl from-primary/5 to-transparent pointer-events-none"></div>
+<div class="p-10 space-y-8 overflow-y-auto">
+<div class="w-full max-w-none mx-0 flex flex-col gap-8">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h2 class="text-3xl font-bold text-slate-800 tracking-tight">Offres d'emploi</h2>
+<p class="text-slate-500 mt-1 text-sm">Gérez vos recrutements et suivez vos candidats.</p>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap items-center gap-2">
+<!-- Search -->
+<div class="flex-1 min-w-[280px] bg-slate-50 rounded-xl px-4 py-3 flex items-center gap-3 focus-within:ring-2 ring-primary/10 transition-all">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none outline-none w-full text-slate-700 placeholder:text-slate-400 text-sm font-medium" placeholder="Rechercher par poste, mot-clé ou lieu..." type="text"/>
+</div>
+<!-- Divider -->
+<div class="w-px h-8 bg-slate-200 mx-1 hidden md:block"></div>
+<!-- Filters -->
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 px-1 md:px-0">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Statut: Tout</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Lieu: Tous</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors whitespace-nowrap">
+<span class="text-sm font-medium">Date: Ce mois-ci</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Job Cards List -->
+<div class="flex flex-col gap-4">
+  <div *ngFor="let job of displayedJobs()" class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 cursor-pointer relative overflow-hidden" (click)="navigateToJob(job.id)" role="button" tabindex="0" (keydown.enter)="navigateToJob(job.id)">
+    <div class="absolute left-0 top-0 bottom-0 w-1.5" [ngClass]="job.status === 'open' ? 'bg-green-500' : 'bg-slate-400'"></div>
+    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+      <div class="flex flex-col gap-3 flex-1">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider" [ngClass]="job.status === 'open' ? 'bg-green-50 text-green-700 border border-green-100' : 'bg-slate-100 text-slate-600 border border-slate-200'">{{ job.statusLabel }}</span>
+          <span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">
+            <span class="material-symbols-outlined text-[14px] fill-1">star</span> {{ job.rating }}
+          </span>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">{{ job.title }}</h3>
+          <div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">location_on</span> {{ job.location }}</span>
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">schedule</span> {{ job.posted }}</span>
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">work</span> {{ job.type }}</span>
+          </div>
+        </div>
       </div>
-      <div class="flex gap-2">
-        <button class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-700 text-sm">Statut: Tout</button>
-        <button class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-700 text-sm">Lieu: Tous</button>
-        <button class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-700 text-sm">Date: Ce mois-ci</button>
+
+      <div class="flex items-center gap-6 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
+        <div class="flex flex-col items-center">
+          <span class="text-2xl font-bold text-slate-900">{{ job.candidates }}</span>
+          <span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>
+        </div>
+        <div class="flex flex-col items-center relative">
+          <div *ngIf="job.newCandidates && job.newCandidates > 0" class="absolute -top-2 -right-3 size-2.5 rounded-full bg-orange-500 animate-pulse"></div>
+          <span class="text-2xl font-bold text-orange-500">{{ job.newCandidates }}</span>
+          <span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>
+        </div>
+        <div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>
+        <button class="hidden md:flex items-center justify-center size-10 rounded-xl hover:bg-slate-50 text-slate-400 hover:text-primary transition-colors" (click)="$event.stopPropagation(); navigateToJob(job.id)">
+          <span class="material-symbols-outlined">more_vert</span>
+        </button>
       </div>
     </div>
 
-    <div class="flex flex-col gap-4">
-      <div *ngFor="let job of jobs" (click)="navigateToJob(job.id)" class="group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-transparent hover:border-primary/10 transition-all duration-300 relative overflow-hidden cursor-pointer" role="link" tabindex="0" (keydown.enter)="navigateToJob(job.id)">
-        <div class="absolute left-0 top-0 bottom-0 w-1.5" [ngClass]="{
-            'bg-green-500': job.status==='open',
-            'bg-slate-400': job.status==='closed'
-          }"></div>
-        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-          <div class="flex-1">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider" [ngClass]="{ 'bg-green-50 text-green-700 border border-green-100': job.status==='open', 'bg-slate-100 text-slate-600 border border-slate-200': job.status==='closed' }">{{ job.statusLabel }}</span>
-              <span class="flex items-center gap-1 text-amber-500 text-xs font-bold bg-amber-50 px-2 py-1 rounded-lg border border-amber-100">
-                <span class="material-symbols-outlined text-[14px]">star</span> {{ job.rating }}
-              </span>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">{{ job.title }}</h3>
-            <div *ngIf="loading" class="mt-2 text-xs text-slate-400">Chargement des offres...</div>
-            <div class="flex items-center gap-4 mt-2 text-slate-500 text-sm">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">location_on</span> {{ job.location }}</span>
-              <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">schedule</span> {{ job.posted }}</span>
-              <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">work</span> {{ job.type }}</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-6 w-full md:w-auto border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
-            <div class="flex items-center gap-6 w-full md:w-auto md:mr-20">
-          <div class="flex flex-col items-center md:mr-4">
-              <span class="text-2xl font-bold text-slate-900">{{ job.candidates }}</span>
-              <span class="text-xs text-slate-500 font-medium uppercase tracking-wide">Candidats</span>
-            </div>
-            <div class="flex flex-col items-center relative md:mr-2">
-              <div class="absolute -top-2 -right-1.5 size-2.5 rounded-full bg-orange-500 animate-pulse" *ngIf="job.newCandidates>0"></div>
-              <span class="text-2xl font-bold text-orange-500">{{ job.newCandidates }}</span>
-              <span class="text-xs text-orange-500/80 font-bold uppercase tracking-wide">Nouveaux</span>
-            </div>
-            <div class="hidden md:block w-px h-10 bg-slate-200 mx-2"></div>
-          </div>
-        </div>
-
-        <div class="absolute right-6 bottom-6 md:top-6 md:bottom-auto opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center gap-2">
-          <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors">Gérer</button>
-          <button (click)="$event.stopPropagation(); deleteJob(job.id)" title="Supprimer l'offre" aria-label="Delete job" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-colors">
-            <span class="material-symbols-outlined">delete</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex items-center justify-between pt-4 border-t border-slate-200 text-slate-500 text-sm mt-6">
-      <p>Affichage de {{ jobs.length }} offres</p>
-      <div class="flex gap-2">
-        <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors disabled:opacity-50" disabled>
-          <span class="material-symbols-outlined text-lg">chevron_left</span>
-        </button>
-        <button class="size-8 rounded-lg flex items-center justify-center bg-primary text-white font-bold shadow-md shadow-primary/20">1</button>
-        <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">2</button>
-        <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">3</button>
-        <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors">
-          <span class="material-symbols-outlined text-lg">chevron_right</span>
-        </button>
-      </div>
+    <div class="absolute right-6 bottom-6 md:top-6 md:bottom-auto opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center gap-2">
+      <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg transition-colors" (click)="$event.stopPropagation(); navigateToJob(job.id)">Gérer</button>
+      <button title="Supprimer l'offre" aria-label="Delete job" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-colors" (click)="$event.stopPropagation(); deleteJob(job.id)">
+        <span class="material-symbols-outlined">delete</span>
+      </button>
     </div>
   </div>
+
+  <div *ngIf="!jobs || jobs.length === 0" class="text-center py-12 text-slate-500">Aucune offre à afficher.</div>
 </div>
+<!-- Pagination / Footer -->
+<div class="flex items-center justify-between pt-4 border-t border-slate-200 text-slate-500 text-sm">
+  <p>Affichage de {{ displayStart() }} à {{ displayEnd() }} sur {{ jobs.length }} offres</p>
+  <div class="flex gap-2 items-center">
+    <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors disabled:opacity-50" [disabled]="currentPage === 1" (click)="prevPage()">
+      <span class="material-symbols-outlined text-lg">chevron_left</span>
+    </button>
+    <ng-container *ngFor="let p of pagesArray()">
+      <button class="size-8 rounded-lg flex items-center justify-center" [ngClass]="{ 'bg-primary text-white font-bold shadow-md shadow-primary/20': p === currentPage, 'hover:bg-slate-100': p !== currentPage }" (click)="setPage(p)">{{ p }}</button>
+    </ng-container>
+    <button class="size-8 rounded-lg flex items-center justify-center hover:bg-slate-100 transition-colors" [disabled]="currentPage === totalPages()" (click)="nextPage()">
+      <span class="material-symbols-outlined text-lg">chevron_right</span>
+    </button>
+  </div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
