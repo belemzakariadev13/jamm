@@ -18,6 +18,7 @@ export class OffreDetails implements OnInit {
   selectedTab: string = 'overview';
   editingSkills = false;
   savingSkills = false;
+  parseInt = parseInt; // Expose parseInt for template use
 
   // Local mocks to match offres-emplois.ts for smooth demo
   private localMocks: any = {
